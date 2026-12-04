@@ -42,7 +42,7 @@ export function recipeCard(r, { mk } = {}) {
     <div class="ph">${(r.photos || []).length ? `<img alt="" data-photo="${esc(r.photos[0])}" loading="lazy">` : icon(r.category === 'side' ? 'bowl' : r.category === 'snack' ? 'jar' : 'pot')}</div>
     ${isFav(r) ? `<span class="fav chip accent">${icon('heart')}<span class="sr-only">House favorite</span></span>` : ''}
     <div class="body">
-      <h3>${esc(r.title)}</h3>
+      <h2>${esc(r.title)}</h2>
       ${r.tagline ? `<div class="tag">${esc(r.tagline)}</div>` : ''}
       <div class="row small muted">${dots(r.gooMeter || 3)}<span>${GOO_LABELS[r.gooMeter || 3]}</span>${r.heat ? `<span aria-hidden="true">·</span>${dots(r.heat, 5, 'heat')}<span class="sr-only">Heat ${r.heat} of 5</span>` : ''}${rating ? `<span aria-hidden="true">·</span>${starsDisplay(rating.avg)}` : ''}</div>
       <div class="stats">${statusChip(r)}${chips.join('')}${chk ? `<span class="chip warn" title="Things to measure next time">${icon('ruler')} ${chk} to measure</span>` : ''}</div>

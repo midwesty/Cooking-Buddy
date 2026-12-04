@@ -153,8 +153,8 @@ fieldset { border: 1px solid var(--border); border-radius: var(--radius-sm); pad
 .check { display: flex; align-items: center; gap: .6rem; min-height: var(--tap); cursor: pointer; }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 999px; }
 .seg button { min-height: 38px; padding: .2rem .85rem; border-radius: 999px; border: 0; background: transparent; font-weight: 700; cursor: pointer; color: var(--text); }
-.seg button[aria-pressed="true"] { background: var(--surface); box-shadow: var(--shadow); color: var(--accent); }
-[data-contrast="high"] .seg button[aria-pressed="true"] { outline: 2px solid currentColor; }
+.seg button[aria-pressed="true"], .seg button[aria-checked="true"] { background: var(--surface); box-shadow: var(--shadow); color: var(--accent); }
+[data-contrast="high"] .seg button[aria-pressed="true"], [data-contrast="high"] .seg button[aria-checked="true"] { outline: 2px solid currentColor; }
 
 .searchbar { position: relative; }
 .searchbar svg { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--muted); pointer-events: none; }
@@ -167,7 +167,7 @@ fieldset { border: 1px solid var(--border); border-radius: var(--radius-sm); pad
 .rcard .ph img { width: 100%; height: 100%; object-fit: cover; }
 .rcard .ph svg { width: 64px; height: 64px; color: var(--border-strong); }
 .rcard .body { padding: .85rem 1rem 1rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
-.rcard h3 { margin: 0; font-size: 1.08rem; }
+.rcard h2, .rcard h3 { margin: 0; font-size: 1.08rem; }
 .rcard .tag { color: var(--muted); font-size: .9rem; font-style: var(--label-style); }
 .rcard .stats { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; padding-top: .4rem; }
 .rcard .fav { position: absolute; top: .6rem; right: .6rem; }
@@ -196,7 +196,7 @@ fieldset { border: 1px solid var(--border); border-radius: var(--radius-sm); pad
 .ing-list li:last-child { border-bottom: 0; }
 .ing-list .amt { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .ing-list .note { display: block; color: var(--muted); font-size: .84rem; }
-.ing-list .maybe { opacity: .75; }
+.ing-list .maybe > span:nth-child(2) { font-style: italic; }
 .conf { display: inline-flex; width: 1.25rem; height: 1.25rem; border-radius: 50%; align-items: center; justify-content: center; font-size: .72rem; font-weight: 800; }
 .conf.approx { background: var(--warn-soft); color: var(--warn); }
 .conf.unknown { background: var(--danger-soft); color: var(--danger); }
