@@ -1,0 +1,880 @@
+{
+ "aisle": "frozen",
+ "items": [
+  {
+   "id": "edamame",
+   "name": "edamame (frozen, shelled)",
+   "aliases": [
+    "edamame",
+    "soybeans"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 121,
+    "protein": 12,
+    "fat": 5.2,
+    "satFat": 0.6,
+    "carbs": 9,
+    "fiber": 5.2,
+    "sugar": 2.2,
+    "sodium": 6
+   },
+   "gramsPerCup": 155,
+   "countUnits": {
+    "bag": 340
+   },
+   "allergens": [
+    "soy"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-broccoli",
+   "name": "frozen broccoli",
+   "aliases": [
+    "broccoli florets",
+    "broccoli"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 28,
+    "protein": 3,
+    "fat": 0.3,
+    "satFat": 0,
+    "carbs": 5.4,
+    "fiber": 3,
+    "sugar": 1.5,
+    "sodium": 24
+   },
+   "gramsPerCup": 85,
+   "countUnits": {
+    "bag": 340
+   },
+   "allergens": [],
+   "subs": [
+    "broccoli",
+    "frozen-green-beans"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "broccoli",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-butternut",
+   "name": "frozen butternut squash",
+   "aliases": [
+    "frozen squash cubes"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 40,
+    "protein": 1,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 10,
+    "fiber": 1.5,
+    "sugar": 2,
+    "sodium": 4
+   },
+   "gramsPerCup": 140,
+   "countUnits": {
+    "bag": 340
+   },
+   "allergens": [],
+   "subs": [
+    "butternut"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "butternut",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-cauliflower",
+   "name": "frozen cauliflower",
+   "aliases": [
+    "frozen cauliflower florets",
+    "riced cauliflower"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 24,
+    "protein": 1.9,
+    "fat": 0.3,
+    "satFat": 0,
+    "carbs": 4.7,
+    "fiber": 2.3,
+    "sugar": 2,
+    "sodium": 30
+   },
+   "gramsPerCup": 120,
+   "countUnits": {
+    "bag": 340
+   },
+   "allergens": [],
+   "subs": [
+    "cauliflower",
+    "frozen-broccoli"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.6,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "cauliflower",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-chicken-nuggets",
+   "name": "frozen chicken nuggets",
+   "aliases": [
+    "chicken nuggets",
+    "chicken tenders frozen"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 270,
+    "protein": 14,
+    "fat": 16,
+    "satFat": 3,
+    "carbs": 18,
+    "fiber": 1,
+    "sugar": 1,
+    "sodium": 520
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 17
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 2,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-corn",
+   "name": "frozen corn",
+   "aliases": [
+    "corn kernels",
+    "sweet corn"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 88,
+    "protein": 3,
+    "fat": 0.8,
+    "satFat": 0.1,
+    "carbs": 20,
+    "fiber": 2.1,
+    "sugar": 3,
+    "sodium": 1
+   },
+   "gramsPerCup": 136,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [
+    "canned-corn"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.2,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "corn",
+    "qty": 1.5,
+    "unit": "cup"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-okra",
+   "name": "frozen cut okra",
+   "aliases": [
+    "frozen okra"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 30,
+    "protein": 1.7,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 6.6,
+    "fiber": 2.2,
+    "sugar": 1.2,
+    "sodium": 3
+   },
+   "gramsPerCup": 115,
+   "countUnits": {
+    "bag": 340
+   },
+   "allergens": [],
+   "subs": [
+    "okra"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.8,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "okra",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-onion",
+   "name": "frozen diced onion",
+   "aliases": [
+    "frozen chopped onions",
+    "frozen onions"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 28,
+    "protein": 0.8,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 6.5,
+    "fiber": 1.6,
+    "sugar": 3,
+    "sodium": 8
+   },
+   "gramsPerCup": 140,
+   "countUnits": {
+    "bag": 340
+   },
+   "allergens": [],
+   "subs": [
+    "yellow-onion"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.8,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "onion",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-dumplings",
+   "name": "frozen dumplings",
+   "aliases": [
+    "potstickers",
+    "gyoza"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 200,
+    "protein": 8,
+    "fat": 6,
+    "satFat": 2,
+    "carbs": 28,
+    "fiber": 1.5,
+    "sugar": 2,
+    "sodium": 550
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 25
+   },
+   "allergens": [
+    "wheat",
+    "soy"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 24,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-fries",
+   "name": "frozen french fries",
+   "aliases": [
+    "french fries",
+    "fries"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 150,
+    "protein": 2.3,
+    "fat": 5,
+    "satFat": 1,
+    "carbs": 24,
+    "fiber": 2,
+    "sugar": 0.3,
+    "sodium": 300
+   },
+   "gramsPerCup": 100,
+   "countUnits": {
+    "bag": 907
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 2,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-green-beans",
+   "name": "frozen green beans",
+   "aliases": [
+    "green beans",
+    "cut green beans"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 33,
+    "protein": 1.8,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 7.6,
+    "fiber": 3,
+    "sugar": 1.4,
+    "sodium": 3
+   },
+   "gramsPerCup": 110,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [
+    "frozen-broccoli",
+    "frozen-mixed-veg"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.2,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "green-beans",
+    "qty": 1.75,
+    "unit": "cup"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-hash-browns",
+   "name": "frozen hash browns",
+   "aliases": [
+    "shredded hash browns",
+    "diced hash browns",
+    "potatoes obrien"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 82,
+    "protein": 1.9,
+    "fat": 0.6,
+    "satFat": 0.1,
+    "carbs": 18,
+    "fiber": 1.6,
+    "sugar": 0.5,
+    "sodium": 30
+   },
+   "gramsPerCup": 156,
+   "countUnits": {
+    "bag": 907
+   },
+   "allergens": [],
+   "subs": [
+    "russet-potato"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 2,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-meatballs",
+   "name": "frozen meatballs",
+   "aliases": [
+    "meatballs"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 290,
+    "protein": 14,
+    "fat": 21,
+    "satFat": 8,
+    "carbs": 10,
+    "fiber": 1,
+    "sugar": 2,
+    "sodium": 700
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 28
+   },
+   "allergens": [
+    "wheat",
+    "milk"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 2,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-berries",
+   "name": "frozen mixed berries",
+   "aliases": [
+    "frozen berries",
+    "frozen blueberries",
+    "frozen strawberries"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 48,
+    "protein": 0.7,
+    "fat": 0.3,
+    "satFat": 0,
+    "carbs": 11.5,
+    "fiber": 3.5,
+    "sugar": 7,
+    "sodium": 1
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [
+    "blueberries"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-mixed-veg",
+   "name": "frozen mixed vegetables",
+   "aliases": [
+    "mixed vegetables",
+    "mixed veggies"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 65,
+    "protein": 2.9,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 13,
+    "fiber": 4,
+    "sugar": 3,
+    "sodium": 47
+   },
+   "gramsPerCup": 135,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.3,
+    "qty": 1,
+    "unit": "bag",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "pearl-onions",
+   "name": "frozen pearl onions",
+   "aliases": [
+    "pearl onions"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 35,
+    "protein": 0.9,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 8,
+    "fiber": 1.4,
+    "sugar": 3.5,
+    "sodium": 10
+   },
+   "gramsPerCup": 140,
+   "countUnits": {
+    "bag": 397
+   },
+   "allergens": [],
+   "subs": [
+    "yellow-onion"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 14,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-peas",
+   "name": "frozen peas",
+   "aliases": [
+    "peas",
+    "green peas"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 77,
+    "protein": 5,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 14,
+    "fiber": 5,
+    "sugar": 5,
+    "sodium": 108
+   },
+   "gramsPerCup": 134,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.3,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "peas",
+    "qty": 1.5,
+    "unit": "cup"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-pie-veg",
+   "name": "frozen peas & carrots",
+   "aliases": [
+    "peas and carrots"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 53,
+    "protein": 3.4,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 11,
+    "fiber": 3.5,
+    "sugar": 4,
+    "sodium": 70
+   },
+   "gramsPerCup": 135,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [
+    "frozen-mixed-veg"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.3,
+    "qty": 1,
+    "unit": "bag",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-peppers",
+   "name": "frozen pepper & onion strips",
+   "aliases": [
+    "fajita vegetables",
+    "frozen bell peppers",
+    "pepper stir fry"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 26,
+    "protein": 0.9,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 5.8,
+    "fiber": 1.6,
+    "sugar": 3.2,
+    "sodium": 10
+   },
+   "gramsPerCup": 120,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [
+    "green-bell-pepper"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "bag",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-carrots",
+   "name": "frozen sliced carrots",
+   "aliases": [
+    "frozen carrots",
+    "crinkle cut carrots"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 37,
+    "protein": 0.6,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 8,
+    "fiber": 3.5,
+    "sugar": 4,
+    "sodium": 68
+   },
+   "gramsPerCup": 128,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [
+    "carrot"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.3,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "carrots",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-soup-veg",
+   "name": "frozen soup vegetables",
+   "aliases": [
+    "vegetables for soup",
+    "soup mix vegetables"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 50,
+    "protein": 2,
+    "fat": 0.3,
+    "satFat": 0,
+    "carbs": 10.5,
+    "fiber": 2.8,
+    "sugar": 3,
+    "sodium": 40
+   },
+   "gramsPerCup": 135,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [
+    "frozen-mixed-veg"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.8,
+    "qty": 1,
+    "unit": "bag",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-spinach",
+   "name": "frozen spinach",
+   "aliases": [
+    "chopped frozen spinach"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 29,
+    "protein": 3.6,
+    "fat": 0.6,
+    "satFat": 0.1,
+    "carbs": 4.8,
+    "fiber": 3.7,
+    "sugar": 0.6,
+    "sodium": 74
+   },
+   "gramsPerCup": 156,
+   "countUnits": {
+    "bag": 340
+   },
+   "allergens": [],
+   "subs": [
+    "spinach",
+    "kale"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "bag",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "spinach",
+    "qty": 10,
+    "unit": "oz"
+   },
+   "keepsDays": 240
+  },
+  {
+   "id": "frozen-stirfry",
+   "name": "frozen stir-fry vegetables",
+   "aliases": [
+    "stir fry blend",
+    "asian vegetables"
+   ],
+   "category": "frozen",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 30,
+    "protein": 1.8,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 6,
+    "fiber": 2.2,
+    "sugar": 2.5,
+    "sodium": 30
+   },
+   "gramsPerCup": 110,
+   "countUnits": {
+    "bag": 454
+   },
+   "allergens": [],
+   "subs": [
+    "frozen-mixed-veg"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "bag",
+    "source": "estimate"
+   },
+   "keepsDays": 240
+  }
+ ]
+}

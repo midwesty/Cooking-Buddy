@@ -1,0 +1,496 @@
+{
+ "aisle": "bread & bakery",
+ "items": [
+  {
+   "id": "bagels",
+   "name": "bagels",
+   "aliases": [
+    "bagel"
+   ],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 257,
+    "protein": 10,
+    "fat": 1.6,
+    "satFat": 0.5,
+    "carbs": 50,
+    "fiber": 2.1,
+    "sugar": 5,
+    "sodium": 440
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 105
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 6,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "breadcrumbs",
+   "name": "breadcrumbs",
+   "aliases": [
+    "bread crumbs",
+    "italian breadcrumbs"
+   ],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 395,
+    "protein": 13,
+    "fat": 5.3,
+    "satFat": 1.2,
+    "carbs": 72,
+    "fiber": 4.5,
+    "sugar": 6.2,
+    "sodium": 730
+   },
+   "gramsPerCup": 108,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [
+    "panko",
+    "crackers"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 15,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "corn-tortillas",
+   "name": "corn tortillas",
+   "aliases": [],
+   "category": "bread & bakery",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 218,
+    "protein": 5.7,
+    "fat": 2.9,
+    "satFat": 0.4,
+    "carbs": 45,
+    "fiber": 6.3,
+    "sugar": 0.9,
+    "sodium": 45
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 26
+   },
+   "allergens": [],
+   "subs": [
+    "tortillas"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 30,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 14
+  },
+  {
+   "id": "croutons",
+   "name": "croutons",
+   "aliases": [],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 465,
+    "protein": 11,
+    "fat": 18,
+    "satFat": 5,
+    "carbs": 64,
+    "fiber": 5,
+    "sugar": 4,
+    "sodium": 1100
+   },
+   "gramsPerCup": 30,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [
+    "stuffing-cubes"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 5,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "dinner-rolls",
+   "name": "dinner rolls",
+   "aliases": [
+    "rolls"
+   ],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 310,
+    "protein": 9,
+    "fat": 6,
+    "satFat": 1.5,
+    "carbs": 53,
+    "fiber": 2,
+    "sugar": 7,
+    "sodium": 500
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 28
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 12,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "english-muffins",
+   "name": "English muffins",
+   "aliases": [],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 227,
+    "protein": 8.9,
+    "fat": 1.7,
+    "satFat": 0.3,
+    "carbs": 44,
+    "fiber": 3.5,
+    "sugar": 3.5,
+    "sodium": 400
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 57
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 6,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "hamburger-buns",
+   "name": "hamburger buns",
+   "aliases": [
+    "buns"
+   ],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 279,
+    "protein": 9.5,
+    "fat": 4.3,
+    "satFat": 1,
+    "carbs": 50,
+    "fiber": 2.2,
+    "sugar": 6.5,
+    "sodium": 480
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 50
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 8,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "hot-dog-buns",
+   "name": "hot dog buns",
+   "aliases": [],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 279,
+    "protein": 9.5,
+    "fat": 4.3,
+    "satFat": 1,
+    "carbs": 50,
+    "fiber": 2.2,
+    "sugar": 6.5,
+    "sodium": 480
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 43
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 8,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "naan",
+   "name": "naan",
+   "aliases": [],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 290,
+    "protein": 9,
+    "fat": 6,
+    "satFat": 1.5,
+    "carbs": 50,
+    "fiber": 2,
+    "sugar": 4,
+    "sodium": 450
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 90
+   },
+   "allergens": [
+    "wheat",
+    "milk"
+   ],
+   "subs": [
+    "pita"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 4,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "panko",
+   "name": "panko breadcrumbs",
+   "aliases": [
+    "panko"
+   ],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 390,
+    "protein": 12,
+    "fat": 3,
+    "satFat": 0.5,
+    "carbs": 78,
+    "fiber": 3,
+    "sugar": 3,
+    "sodium": 200
+   },
+   "gramsPerCup": 60,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [
+    "breadcrumbs"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "pita",
+   "name": "pita bread",
+   "aliases": [
+    "pita"
+   ],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 275,
+    "protein": 9,
+    "fat": 1.2,
+    "satFat": 0.2,
+    "carbs": 56,
+    "fiber": 2.2,
+    "sugar": 1.3,
+    "sodium": 536
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 60
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [
+    "naan",
+    "tortillas"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 6,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "biscuit-dough",
+   "name": "refrigerated biscuit dough",
+   "aliases": [
+    "canned biscuits",
+    "biscuits"
+   ],
+   "category": "bread & bakery",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 300,
+    "protein": 6,
+    "fat": 12,
+    "satFat": 3.5,
+    "carbs": 42,
+    "fiber": 1,
+    "sugar": 4,
+    "sodium": 950
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 57
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 8,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 14
+  },
+  {
+   "id": "pie-crust",
+   "name": "refrigerated pie crust",
+   "aliases": [
+    "pie crust"
+   ],
+   "category": "bread & bakery",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 430,
+    "protein": 4,
+    "fat": 25,
+    "satFat": 10,
+    "carbs": 48,
+    "fiber": 1,
+    "sugar": 4,
+    "sodium": 400
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 230
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 2,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 14
+  },
+  {
+   "id": "wheat-bread",
+   "name": "whole wheat bread",
+   "aliases": [
+    "wheat bread"
+   ],
+   "category": "bread & bakery",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 252,
+    "protein": 12,
+    "fat": 3.5,
+    "satFat": 0.7,
+    "carbs": 43,
+    "fiber": 6,
+    "sugar": 6,
+    "sodium": 450
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "slice": 32
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [
+    "bread"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 20,
+    "unit": "slice",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  }
+ ]
+}

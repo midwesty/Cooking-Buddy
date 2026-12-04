@@ -1,0 +1,384 @@
+{
+ "aisle": "oils & vinegars",
+ "items": [
+  {
+   "id": "cider-vinegar",
+   "name": "apple cider vinegar",
+   "aliases": [
+    "cider vinegar",
+    "vinegar"
+   ],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 21,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0.9,
+    "fiber": 0,
+    "sugar": 0.4,
+    "sodium": 5
+   },
+   "gramsPerCup": 239,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 32,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "avocado-oil",
+   "name": "avocado oil",
+   "aliases": [],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 884,
+    "protein": 0,
+    "fat": 100,
+    "satFat": 11.6,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 0
+   },
+   "gramsPerCup": 218,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "olive-oil",
+    "canola-oil"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 16.9,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "bacon-grease",
+   "name": "bacon grease",
+   "aliases": [
+    "bacon drippings"
+   ],
+   "category": "oils & vinegars",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 898,
+    "protein": 0,
+    "fat": 99.5,
+    "satFat": 39,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 150
+   },
+   "gramsPerCup": 205,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "butter",
+    "canola-oil"
+   ],
+   "tags": []
+  },
+  {
+   "id": "balsamic",
+   "name": "balsamic vinegar",
+   "aliases": [
+    "balsamic vinegar"
+   ],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 88,
+    "protein": 0.5,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 17,
+    "fiber": 0,
+    "sugar": 15,
+    "sodium": 23
+   },
+   "gramsPerCup": 255,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "red-wine-vinegar"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 16.9,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "canola-oil",
+   "name": "canola oil",
+   "aliases": [
+    "vegetable oil",
+    "cooking oil"
+   ],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 884,
+    "protein": 0,
+    "fat": 100,
+    "satFat": 7.4,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 0
+   },
+   "gramsPerCup": 218,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "olive-oil"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 48,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "coconut-oil",
+   "name": "coconut oil",
+   "aliases": [],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 892,
+    "protein": 0,
+    "fat": 99,
+    "satFat": 82,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 0
+   },
+   "gramsPerCup": 218,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "butter",
+    "canola-oil"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 14,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cooking-spray",
+   "name": "cooking spray",
+   "aliases": [
+    "nonstick spray",
+    "pam"
+   ],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 792,
+    "protein": 0,
+    "fat": 88,
+    "satFat": 7,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 0
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "canola-oil"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 6,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "A one-second spray is about 7 calories."
+  },
+  {
+   "id": "olive-oil",
+   "name": "olive oil",
+   "aliases": [
+    "extra virgin olive oil",
+    "evoo"
+   ],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 884,
+    "protein": 0,
+    "fat": 100,
+    "satFat": 14,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 2
+   },
+   "gramsPerCup": 216,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "canola-oil"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 33.8,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "red-wine-vinegar",
+   "name": "red wine vinegar",
+   "aliases": [],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 19,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0.3,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 8
+   },
+   "gramsPerCup": 239,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cider-vinegar",
+    "balsamic"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 16,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "rice-vinegar",
+   "name": "rice vinegar",
+   "aliases": [
+    "rice wine vinegar"
+   ],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 18,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 2
+   },
+   "gramsPerCup": 239,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cider-vinegar"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 12,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "sesame-oil",
+   "name": "toasted sesame oil",
+   "aliases": [
+    "sesame oil"
+   ],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 884,
+    "protein": 0,
+    "fat": 100,
+    "satFat": 14,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 0
+   },
+   "gramsPerCup": 218,
+   "countUnits": {},
+   "allergens": [
+    "sesame"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 5,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "white-vinegar",
+   "name": "white vinegar",
+   "aliases": [
+    "distilled vinegar"
+   ],
+   "category": "oils & vinegars",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 18,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0.04,
+    "fiber": 0,
+    "sugar": 0.04,
+    "sodium": 2
+   },
+   "gramsPerCup": 238,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cider-vinegar"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 32,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  }
+ ]
+}

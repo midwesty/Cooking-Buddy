@@ -1,7 +1,7 @@
 // App state: bundled data (catalog, featured recipes, equipment) + everything the user saved on this device.
 import { db } from './store.js';
 import { buildCatalogIndex, newId, slug, resolveRef } from './convert.js';
-import { today } from './ui.js';
+import { today, addDays } from './ui.js';
 
 export const DEFAULT_SETTINGS = {
   theme: 'cozy', contrast: 'normal', font: 'default', spacing: 'normal', scale: 1, motion: 'auto', targets: 'normal',
@@ -20,7 +20,7 @@ const LEVELS = {
 
 const listeners = new Set();
 export const S = {
-  catalog: null, equipmentCatalog: [], safety: null, collection: null,
+  aisles: [], catalog: null, equipmentCatalog: [], safety: null, collection: null,
   featured: [], userRecipes: [], recipes: new Map(),
   logs: [], cabinet: [], prices: [], people: [], kitchen: [], shopping: [], receiptDict: [],
   settings: { ...DEFAULT_SETTINGS },
@@ -33,8 +33,10 @@ export function emit(what) { for (const fn of listeners) try { fn(what); } catch
 async function getJSON(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
 
 export async function load() {
-  const [ing, rec, eq, safety] = await Promise.all([getJSON('data/ingredients.json'), getJSON('data/recipes.json'), getJSON('data/equipment.json'), getJSON('data/food-safety.json')]);
-  S.catalog = buildCatalogIndex(ing.items);
+  const [idx, rec, eq, safety] = await Promise.all([getJSON('data/ingredients/index.json'), getJSON('data/recipes.json'), getJSON('data/equipment.json'), getJSON('data/food-safety.json')]);
+  const aisles = await Promise.all(idx.files.map(f => getJSON('data/ingredients/' + f.file)));
+  S.aisles = idx.aisles;
+  S.catalog = buildCatalogIndex(aisles.flatMap(a => a.items));
   S.equipmentCatalog = eq.items;
   S.safety = safety;
   S.collection = rec.collection;
@@ -183,9 +185,11 @@ export async function deletePerson(id) { await db.del('people', id); S.people = 
 
 // ---------- cabinet ----------
 export async function saveCabinetItem(it) {
+  const isNew = !it.id;
   if (!it.id) it.id = newId('c');
   if (!it.addedOn) it.addedOn = today();
   if (!it.ref && it.name && !it.recipeId) it.ref = resolveRef(it.name, S.catalog);
+  if (isNew && !it.useBy && !it.recipeId && it.ref) { const k = S.catalog.byId.get(it.ref)?.keepsDays; const z = S.catalog.byId.get(it.ref)?.storage; if (k && (it.zone === 'fridge' || it.zone === 'freezer')) it.useBy = addDays(it.addedOn || today(), it.zone === 'freezer' && z !== 'freezer' ? 120 : k); }
   await db.put('cabinet', it);
   const i = S.cabinet.findIndex(x => x.id === it.id);
   if (i >= 0) S.cabinet[i] = it; else S.cabinet.push(it);

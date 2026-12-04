@@ -2,6 +2,7 @@
 import { S, ctx, stockOf, avgRating, logsFor, feature } from './state.js';
 import { calcRecipe, mid, needsChecking } from './calc.js';
 import { norm } from './convert.js';
+import { convert, displayQty, unitLabel, fmtNum } from './units.js';
 
 // ---------- calc cache ----------
 const cache = new Map();
@@ -12,26 +13,76 @@ export function calcFor(r, scale = 1) {
 }
 export function clearCalcCache() { cache.clear(); }
 
+// ---------- forms: same ingredient, different form ----------
+// e.g. garlic cloves / jarred minced garlic / garlic powder. Each catalog item can carry
+// form: { family, qty, unit } = "this much of me equals one unit of the family".
+export function formSiblings(ref) {
+  const it = S.catalog.byId.get(ref);
+  if (!it || !it.form) return [];
+  return S.catalog.items.filter(x => x.id !== ref && x.form && x.form.family === it.form.family);
+}
+// Convert an amount of one form into another form. Returns {qty, unit, how} or null.
+export function convertForm(qty, unit, fromRef, toRef) {
+  const a = S.catalog.byId.get(fromRef), b = S.catalog.byId.get(toRef);
+  if (!a?.form || !b?.form || a.form.family !== b.form.family || qty == null) return null;
+  const inA = convert(qty, unit, a.form.unit, a);
+  if (inA == null) return null;
+  const fam = inA / a.form.qty;
+  const nice = displayQty(fam * b.form.qty, b.form.unit, S.settings.units);
+  return { qty: nice.qty, unit: nice.unit, how: b.form.how || '' };
+}
+export function formAmountText(ing, toRef, scale = 1) {
+  const c = convertForm(ing.qty != null ? ing.qty * scale : (ing.qtyMax != null ? ing.qtyMax * scale : null), ing.unit, ing.ref, toRef);
+  if (!c) return '';
+  const u = unitLabel(c.unit, c.qty);
+  return `${fmtNum(c.qty)}${u ? ' ' + u : ''}`;
+}
+// What do we have for this recipe ingredient?
+// kind: 'have' (exact) | 'form' (same thing, different form) | 'swap' (different ingredient that works) | null
+export function haveFor(ing) {
+  if (!ing.ref) return { kind: null };
+  if (ing.ref === 'water') return { kind: 'have', status: 'have' };
+  const st = stockOf(ing.ref);
+  if (st) return { kind: 'have', status: st };
+  if (!ing.exactForm) {
+    for (const sib of formSiblings(ing.ref)) { const s2 = stockOf(sib.id); if (s2) return { kind: 'form', status: s2, item: sib, amount: formAmountText(ing, sib.id), how: sib.form.how || '' }; }
+  }
+  const item = S.catalog.byId.get(ing.ref);
+  for (const sid of item?.subs || []) {
+    const s3 = stockOf(sid);
+    if (s3 && !(item.form && S.catalog.byId.get(sid)?.form?.family === item.form.family)) return { kind: 'swap', status: s3, item: S.catalog.byId.get(sid) };
+  }
+  return { kind: null };
+}
+export const isSpice = item => item?.category === 'spices & seasonings';
+
 // ---------- what can I make ----------
 const MINOR_GROUPS = new Set(['spice', 'finish', 'topping']);
 export function makeability(r) {
-  const missing = [], minorMissing = [], subs = [], low = [];
+  const missing = [], minorMissing = [], subs = [], forms = [], low = [];
   for (const ing of r.ingredients || []) {
     if (ing.optional || ing.maybe || !ing.ref || ing.ref === 'water') continue;
-    const st = stockOf(ing.ref);
-    if (st === 'have' || st === 'low') { if (st === 'low') low.push(ing); continue; }
-    // try substitutes the cabinet has
+    const h = haveFor(ing);
+    if (h.kind === 'have') { if (h.status === 'low') low.push(ing); continue; }
+    if (h.kind === 'form') { forms.push({ ing, item: h.item, amount: h.amount, how: h.how }); continue; }
+    if (h.kind === 'swap') { subs.push({ ing, sub: h.item }); continue; }
     const item = S.catalog.byId.get(ing.ref);
-    const sub = (item?.subs || []).find(s => stockOf(s));
-    if (sub) { subs.push({ ing, sub: S.catalog.byId.get(sub) }); continue; }
-    const minor = MINOR_GROUPS.has(ing.group) || item?.category === 'spices';
+    const minor = MINOR_GROUPS.has(ing.group) || isSpice(item);
     (minor ? minorMissing : missing).push(ing);
   }
   const n = missing.length;
-  const tier = n === 0 ? 'now' : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
-  return { tier, missing, minorMissing, subs, low };
+  const tier = n === 0 ? (subs.length ? 'swap' : 'now') : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
+  return { tier, missing, minorMissing, subs, forms, low };
 }
-export const TIER_LABEL = { now: 'Make it now', one: 'Missing 1 thing', two: 'Missing 2 things', more: 'Need a shopping trip' };
+export const TIER_LABEL = { now: 'Make it now', swap: 'Make it now with a swap', one: 'Missing 1 thing', two: 'Missing 2 things', more: 'Need a shopping trip' };
+export const TIER_ORDER = ['now', 'swap', 'one', 'two', 'more'];
+// Does the shopping list need this ingredient? (respects forms; swaps still listed)
+export function needToBuy(ing) {
+  if (!ing.ref || ing.ref === 'water' || S.catalog.byId.get(ing.ref)?.staple) return false;
+  if (!S.cabinet.some(c => !c.recipeId)) return true;
+  const h = haveFor(ing);
+  return !(h.kind === 'have' && h.status === 'have') && h.kind !== 'form';
+}
 export const hasCabinet = () => S.cabinet.some(c => !c.recipeId);
 
 // ---------- search & filters ----------
@@ -117,7 +168,7 @@ export function searchRecipes(f) {
     if (f.allergens.length && r.ingredients.some(i => counts(i) && (S.catalog.byId.get(i.ref)?.allergens || []).some(a => f.allergens.includes(a)))) continue;
     if (f.hidAvoid && avoid.length && r.ingredients.some(i => counts(i) && avoid.some(a => norm(i.name).includes(a)))) continue;
     let mk = null;
-    if (hasCabinet()) { mk = makeability(r); if (f.makeNow && mk.tier !== 'now') continue; }
+    if (hasCabinet()) { mk = makeability(r); if (f.makeNow && mk.tier !== 'now' && mk.tier !== 'swap') continue; }
     res.push({ r, c, score, mk, cps });
   }
   const sorters = {
@@ -140,7 +191,7 @@ const nz = (v, d = 1e9) => v == null || isNaN(v) ? (d === -1 ? -1e9 : d) : v;
 export function isFav(r) { return !!(r.favorite || (S.settings.favorites || []).includes(r.id)); }
 const fav = r => (isFav(r) ? 2 : 0) + (r.status === 'staple' ? 1 : 0);
 const statusRank = r => r.inProgress ? 3 : ({ staple: 0, testing: 1, idea: 2 }[r.status] ?? 1);
-const tierRank = mk => mk ? ({ now: 0, one: 1, two: 2, more: 3 }[mk.tier]) : 4;
+const tierRank = mk => mk ? ({ now: 0, swap: 1, one: 2, two: 3, more: 4 }[mk.tier]) : 5;
 export function lastCook(r) { const l = logsFor(r.id)[0]; return l ? l.date || '' : ''; }
 
 // ---------- freezer/fridge meals ----------

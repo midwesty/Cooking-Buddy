@@ -1,0 +1,36 @@
+{
+ "aisle": "other",
+ "items": [
+  {
+   "id": "water",
+   "name": "water",
+   "aliases": [],
+   "category": "other",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 0,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 0
+   },
+   "gramsPerCup": 237,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "free"
+   ],
+   "price": {
+    "amount": 0,
+    "qty": 1,
+    "unit": "cup",
+    "source": "estimate"
+   },
+   "staple": true
+  }
+ ]
+}

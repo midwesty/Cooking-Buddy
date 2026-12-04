@@ -5068,8 +5068,9 @@
      "optional": false,
      "maybe": false,
      "confidence": "confirmed",
-     "note": "",
-     "substitutes": []
+     "note": "Use powder — fresh or jarred garlic would clump and burn.",
+     "substitutes": [],
+     "exactForm": true
     },
     {
      "id": "i8",
@@ -5098,8 +5099,9 @@
      "optional": false,
      "maybe": false,
      "confidence": "confirmed",
-     "note": "",
-     "substitutes": []
+     "note": "Use dried — fresh onion would make it soggy.",
+     "substitutes": [],
+     "exactForm": true
     },
     {
      "id": "i10",

@@ -1,0 +1,1486 @@
+{
+ "aisle": "condiments & sauces",
+ "items": [
+  {
+   "id": "alfredo-sauce",
+   "name": "Alfredo sauce (jarred)",
+   "aliases": [
+    "alfredo"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 160,
+    "protein": 2.5,
+    "fat": 15,
+    "satFat": 7,
+    "carbs": 4,
+    "fiber": 0,
+    "sugar": 1,
+    "sodium": 700
+   },
+   "gramsPerCup": 250,
+   "countUnits": {
+    "jar": 425
+   },
+   "allergens": [
+    "milk"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 15,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "bbq-sauce",
+   "name": "barbecue sauce",
+   "aliases": [
+    "bbq sauce",
+    "barbeque sauce"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 172,
+    "protein": 0.8,
+    "fat": 0.6,
+    "satFat": 0.1,
+    "carbs": 41,
+    "fiber": 0.9,
+    "sugar": 33,
+    "sodium": 1000
+   },
+   "gramsPerCup": 286,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 18,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "pesto",
+   "name": "basil pesto",
+   "aliases": [
+    "pesto"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 430,
+    "protein": 5,
+    "fat": 43,
+    "satFat": 7,
+    "carbs": 6,
+    "fiber": 1.5,
+    "sugar": 1,
+    "sodium": 800
+   },
+   "gramsPerCup": 250,
+   "countUnits": {
+    "jar": 170
+   },
+   "allergens": [
+    "milk",
+    "treenut"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 6,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "beef-base",
+   "name": "beef bouillon base",
+   "aliases": [
+    "beef base",
+    "beef bouillon"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 210,
+    "protein": 14,
+    "fat": 8,
+    "satFat": 2,
+    "carbs": 20,
+    "fiber": 0,
+    "sugar": 12,
+    "sodium": 11000
+   },
+   "gramsPerCup": 288,
+   "countUnits": {
+    "jar": 227
+   },
+   "allergens": [],
+   "subs": [
+    "beef-broth"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "beef-stock",
+    "qty": 1,
+    "unit": "tsp",
+    "how": "plus 1 cup water"
+   }
+  },
+  {
+   "id": "gravy-mix",
+   "name": "brown gravy mix",
+   "aliases": [
+    "gravy mix",
+    "gravy packet"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 340,
+    "protein": 9,
+    "fat": 5,
+    "satFat": 2,
+    "carbs": 64,
+    "fiber": 1,
+    "sugar": 6,
+    "sodium": 6000
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "packet": 25
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "buffalo-sauce",
+   "name": "buffalo wing sauce",
+   "aliases": [
+    "wing sauce",
+    "frank's buffalo"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 40,
+    "protein": 0.3,
+    "fat": 3.5,
+    "satFat": 0.6,
+    "carbs": 1.5,
+    "fiber": 0.5,
+    "sugar": 0.5,
+    "sodium": 2800
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "hot-sauce"
+   ],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 3.0,
+    "qty": 12,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "chicken-base",
+   "name": "chicken bouillon base",
+   "aliases": [
+    "better than bouillon chicken base",
+    "better than bouillon",
+    "chicken base",
+    "chicken bouillon",
+    "bouillon"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 210,
+    "protein": 16,
+    "fat": 8,
+    "satFat": 2,
+    "carbs": 16,
+    "fiber": 0,
+    "sugar": 16,
+    "sodium": 11300
+   },
+   "gramsPerCup": 288,
+   "countUnits": {
+    "jar": 227
+   },
+   "allergens": [],
+   "subs": [
+    "chicken-broth"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "About 1 tsp per cup of water. Refrigerate after opening.",
+   "form": {
+    "family": "chicken-stock",
+    "qty": 1,
+    "unit": "tsp",
+    "how": "plus 1 cup water"
+   }
+  },
+  {
+   "id": "chicken-cubes",
+   "name": "chicken bouillon cubes",
+   "aliases": [
+    "bouillon cubes",
+    "chicken bouillon granules",
+    "chicken stock cubes"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 270,
+    "protein": 15,
+    "fat": 14,
+    "satFat": 4,
+    "carbs": 22,
+    "fiber": 0,
+    "sugar": 5,
+    "sodium": 23000
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 4
+   },
+   "allergens": [],
+   "subs": [
+    "chicken-base",
+    "chicken-broth"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 25,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "note": "1 cube + 1 cup water ≈ 1 cup broth.",
+   "form": {
+    "family": "chicken-stock",
+    "qty": 1,
+    "unit": "whole",
+    "how": "plus 1 cup water"
+   }
+  },
+  {
+   "id": "chili-crisp",
+   "name": "chili crisp",
+   "aliases": [
+    "chili oil",
+    "lao gan ma"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 630,
+    "protein": 4,
+    "fat": 65,
+    "satFat": 8,
+    "carbs": 8,
+    "fiber": 3,
+    "sugar": 2,
+    "sodium": 800
+   },
+   "gramsPerCup": 230,
+   "countUnits": {},
+   "allergens": [
+    "soy"
+   ],
+   "subs": [],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 8.0,
+    "qty": 7.4,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "chili-garlic-sauce",
+   "name": "chili-garlic sauce",
+   "aliases": [
+    "spicy garlic sauce",
+    "sriracha",
+    "garlic chili sauce"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 93,
+    "protein": 1.9,
+    "fat": 0.9,
+    "satFat": 0.1,
+    "carbs": 19,
+    "fiber": 2.2,
+    "sugar": 15,
+    "sodium": 2100
+   },
+   "gramsPerCup": 255,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 3.5,
+    "qty": 17,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "chili-garlic",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "dijon",
+   "name": "Dijon mustard",
+   "aliases": [
+    "dijon mustard"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 66,
+    "protein": 4,
+    "fat": 4,
+    "satFat": 0.2,
+    "carbs": 6,
+    "fiber": 3,
+    "sugar": 1.8,
+    "sodium": 1300
+   },
+   "gramsPerCup": 250,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "yellow-mustard"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "dill-pickles",
+   "name": "dill pickles",
+   "aliases": [
+    "pickles",
+    "pickle spears"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 12,
+    "protein": 0.5,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 2.3,
+    "fiber": 1,
+    "sugar": 1.1,
+    "sodium": 875
+   },
+   "gramsPerCup": 143,
+   "countUnits": {
+    "whole": 65
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 24,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "fish-sauce",
+   "name": "fish sauce",
+   "aliases": [],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 35,
+    "protein": 5,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 3.6,
+    "fiber": 0,
+    "sugar": 3.6,
+    "sodium": 7850
+   },
+   "gramsPerCup": 290,
+   "countUnits": {},
+   "allergens": [
+    "fish"
+   ],
+   "subs": [
+    "soy-sauce"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 7,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "onion-soup-mix",
+   "name": "French onion soup mix",
+   "aliases": [
+    "onion soup mix",
+    "dry onion soup mix"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 312,
+    "protein": 7,
+    "fat": 1,
+    "satFat": 0.2,
+    "carbs": 68,
+    "fiber": 3,
+    "sugar": 10,
+    "sodium": 7600
+   },
+   "gramsPerCup": 128,
+   "countUnits": {
+    "packet": 28
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "packet",
+    "source": "estimate"
+   },
+   "note": "Very salty. Check the label for allergens."
+  },
+  {
+   "id": "gochujang",
+   "name": "gochujang",
+   "aliases": [
+    "korean chili paste"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 220,
+    "protein": 5,
+    "fat": 2,
+    "satFat": 0.3,
+    "carbs": 46,
+    "fiber": 3,
+    "sugar": 20,
+    "sodium": 2600
+   },
+   "gramsPerCup": 290,
+   "countUnits": {},
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "subs": [
+    "chili-garlic-sauce"
+   ],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 6.0,
+    "qty": 17.6,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "hoisin",
+   "name": "hoisin sauce",
+   "aliases": [
+    "hoisin"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 220,
+    "protein": 3.3,
+    "fat": 3.4,
+    "satFat": 0.6,
+    "carbs": 44,
+    "fiber": 2.8,
+    "sugar": 27,
+    "sodium": 1600
+   },
+   "gramsPerCup": 258,
+   "countUnits": {},
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 8.5,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "honey-mustard",
+   "name": "honey mustard",
+   "aliases": [],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 230,
+    "protein": 1,
+    "fat": 15,
+    "satFat": 2,
+    "carbs": 22,
+    "fiber": 0.5,
+    "sugar": 18,
+    "sodium": 600
+   },
+   "gramsPerCup": 250,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "dijon",
+    "honey"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "hot-sauce",
+   "name": "hot sauce",
+   "aliases": [
+    "green habanero hot sauce",
+    "habanero hot sauce",
+    "louisiana hot sauce",
+    "tabasco"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 11,
+    "protein": 0.5,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 1.8,
+    "fiber": 0.3,
+    "sugar": 1.3,
+    "sodium": 2600
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 2.5,
+    "qty": 12,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "italian-dressing",
+   "name": "Italian dressing",
+   "aliases": [],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 240,
+    "protein": 0.4,
+    "fat": 21,
+    "satFat": 3,
+    "carbs": 11,
+    "fiber": 0,
+    "sugar": 9,
+    "sodium": 1700
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 16,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "ketchup",
+   "name": "ketchup",
+   "aliases": [
+    "catsup"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 101,
+    "protein": 1,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 27,
+    "fiber": 0.3,
+    "sugar": 22,
+    "sodium": 907
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 32,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "lemon-juice",
+   "name": "lemon juice",
+   "aliases": [
+    "bottled lemon juice"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 22,
+    "protein": 0.4,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 6.9,
+    "fiber": 0.3,
+    "sugar": 2.5,
+    "sodium": 1
+   },
+   "gramsPerCup": 244,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "lemon",
+    "lime-juice",
+    "pickle-juice"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 15,
+    "unit": "fl oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "lemon",
+    "qty": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "id": "lime-juice",
+   "name": "lime juice",
+   "aliases": [],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 25,
+    "protein": 0.4,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 8.4,
+    "fiber": 0.4,
+    "sugar": 1.7,
+    "sodium": 2
+   },
+   "gramsPerCup": 244,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "lemon-juice"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 15,
+    "unit": "fl oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "lime",
+    "qty": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "id": "liquid-smoke",
+   "name": "liquid smoke",
+   "aliases": [],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 0,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 50
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "smoked-paprika"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 4,
+    "unit": "fl oz",
+    "source": "estimate"
+   },
+   "note": "Very strong — start with ¼ tsp."
+  },
+  {
+   "id": "marinara",
+   "name": "marinara sauce",
+   "aliases": [
+    "pasta sauce",
+    "spaghetti sauce",
+    "marinara",
+    "jarred pasta sauce"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 50,
+    "protein": 1.4,
+    "fat": 1.5,
+    "satFat": 0.2,
+    "carbs": 8,
+    "fiber": 2,
+    "sugar": 5,
+    "sodium": 400
+   },
+   "gramsPerCup": 250,
+   "countUnits": {
+    "jar": 680
+   },
+   "allergens": [],
+   "subs": [
+    "crushed-tomatoes",
+    "tomato-sauce"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "jar",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "mayo",
+   "name": "mayonnaise",
+   "aliases": [
+    "mayo",
+    "mayonnaise"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 680,
+    "protein": 1,
+    "fat": 75,
+    "satFat": 11.7,
+    "carbs": 0.6,
+    "fiber": 0,
+    "sugar": 0.6,
+    "sodium": 635
+   },
+   "gramsPerCup": 220,
+   "countUnits": {},
+   "allergens": [
+    "egg"
+   ],
+   "subs": [
+    "greek-yogurt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 30,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "oyster-sauce",
+   "name": "oyster sauce",
+   "aliases": [],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 51,
+    "protein": 1.4,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 11,
+    "fiber": 0.3,
+    "sugar": 0,
+    "sodium": 2733
+   },
+   "gramsPerCup": 288,
+   "countUnits": {},
+   "allergens": [
+    "shellfish"
+   ],
+   "subs": [
+    "hoisin",
+    "soy-sauce"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 9,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "pickle-juice",
+   "name": "pickle juice",
+   "aliases": [
+    "pickle brine",
+    "dill pickle juice"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 5,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 1,
+    "fiber": 0,
+    "sugar": 0.5,
+    "sodium": 1300
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "lemon-juice",
+    "cider-vinegar"
+   ],
+   "tags": []
+  },
+  {
+   "id": "horseradish",
+   "name": "prepared horseradish",
+   "aliases": [
+    "horseradish"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 48,
+    "protein": 1.2,
+    "fat": 0.7,
+    "satFat": 0.1,
+    "carbs": 11,
+    "fiber": 3.3,
+    "sugar": 8,
+    "sodium": 420
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "ranch",
+   "name": "ranch dressing",
+   "aliases": [
+    "ranch"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 430,
+    "protein": 1,
+    "fat": 45,
+    "satFat": 7,
+    "carbs": 6,
+    "fiber": 0,
+    "sugar": 4,
+    "sodium": 900
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [
+    "egg",
+    "milk"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 16,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "salsa",
+   "name": "salsa",
+   "aliases": [
+    "chunky salsa",
+    "picante sauce"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 36,
+    "protein": 1.5,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 7,
+    "fiber": 1.9,
+    "sugar": 4,
+    "sodium": 600
+   },
+   "gramsPerCup": 260,
+   "countUnits": {
+    "jar": 454
+   },
+   "allergens": [],
+   "subs": [
+    "rotel"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "salsa-verde",
+   "name": "salsa verde",
+   "aliases": [
+    "green salsa",
+    "tomatillo salsa"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 40,
+    "protein": 1,
+    "fat": 1,
+    "satFat": 0.1,
+    "carbs": 6,
+    "fiber": 1.5,
+    "sugar": 3,
+    "sodium": 550
+   },
+   "gramsPerCup": 260,
+   "countUnits": {
+    "jar": 454
+   },
+   "allergens": [],
+   "subs": [
+    "green-chiles"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "soy-sauce",
+   "name": "soy sauce",
+   "aliases": [
+    "tamari"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 53,
+    "protein": 8,
+    "fat": 0.6,
+    "satFat": 0.1,
+    "carbs": 5,
+    "fiber": 0.8,
+    "sugar": 0.4,
+    "sodium": 5500
+   },
+   "gramsPerCup": 255,
+   "countUnits": {},
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 15,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "steak-sauce",
+   "name": "steak sauce",
+   "aliases": [
+    "a1"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 100,
+    "protein": 1,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 24,
+    "fiber": 0.5,
+    "sugar": 18,
+    "sodium": 1300
+   },
+   "gramsPerCup": 280,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "worcestershire"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 10,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "sweet-chili-sauce",
+   "name": "sweet chili sauce",
+   "aliases": [
+    "thai sweet chili sauce"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 230,
+    "protein": 0.5,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 55,
+    "fiber": 1,
+    "sugar": 50,
+    "sodium": 1400
+   },
+   "gramsPerCup": 300,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 10,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "relish",
+   "name": "sweet pickle relish",
+   "aliases": [
+    "relish"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 130,
+    "protein": 0.4,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 35,
+    "fiber": 1.1,
+    "sugar": 29,
+    "sodium": 811
+   },
+   "gramsPerCup": 245,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 10,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "tahini",
+   "name": "tahini",
+   "aliases": [],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 595,
+    "protein": 17,
+    "fat": 54,
+    "satFat": 7.5,
+    "carbs": 21,
+    "fiber": 9.3,
+    "sugar": 0.5,
+    "sodium": 115
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [
+    "sesame"
+   ],
+   "subs": [
+    "peanut-butter"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "teriyaki",
+   "name": "teriyaki sauce",
+   "aliases": [
+    "teriyaki"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 89,
+    "protein": 5.9,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 16,
+    "fiber": 0.1,
+    "sugar": 14,
+    "sodium": 3800
+   },
+   "gramsPerCup": 288,
+   "countUnits": {},
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "subs": [
+    "soy-sauce"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 10,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "curry-paste",
+   "name": "Thai red curry paste",
+   "aliases": [
+    "red curry paste",
+    "thai curry paste"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 100,
+    "protein": 2,
+    "fat": 2,
+    "satFat": 0,
+    "carbs": 13,
+    "fiber": 3,
+    "sugar": 7,
+    "sodium": 2600
+   },
+   "gramsPerCup": 240,
+   "countUnits": {
+    "jar": 113
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 4,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "Some brands contain shrimp or fish. Check the label."
+  },
+  {
+   "id": "tomato-paste-tube",
+   "name": "tomato paste (tube)",
+   "aliases": [],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 90,
+    "protein": 4.5,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 19,
+    "fiber": 4,
+    "sugar": 12,
+    "sodium": 200
+   },
+   "gramsPerCup": 262,
+   "countUnits": {
+    "tube": 128
+   },
+   "allergens": [],
+   "subs": [
+    "tomato-paste"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 4.5,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "tomato-paste",
+    "qty": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "id": "veg-base",
+   "name": "vegetable bouillon base",
+   "aliases": [
+    "vegetable base",
+    "veggie bouillon",
+    "vegetable bouillon"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 200,
+    "protein": 6,
+    "fat": 8,
+    "satFat": 1,
+    "carbs": 26,
+    "fiber": 2,
+    "sugar": 14,
+    "sodium": 11000
+   },
+   "gramsPerCup": 288,
+   "countUnits": {
+    "jar": 227
+   },
+   "allergens": [],
+   "subs": [
+    "vegetable-broth"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "About 1 tsp per cup of water.",
+   "form": {
+    "family": "veg-stock",
+    "qty": 1,
+    "unit": "tsp",
+    "how": "plus 1 cup water"
+   }
+  },
+  {
+   "id": "miso",
+   "name": "white miso paste",
+   "aliases": [
+    "miso"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 198,
+    "protein": 12,
+    "fat": 6,
+    "satFat": 1,
+    "carbs": 26,
+    "fiber": 5.4,
+    "sugar": 6,
+    "sodium": 3730
+   },
+   "gramsPerCup": 275,
+   "countUnits": {},
+   "allergens": [
+    "soy"
+   ],
+   "subs": [
+    "chicken-base"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 7.0,
+    "qty": 14,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "worcestershire",
+   "name": "Worcestershire sauce",
+   "aliases": [
+    "worcestershire"
+   ],
+   "category": "condiments & sauces",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 78,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 19.5,
+    "fiber": 0,
+    "sugar": 10,
+    "sodium": 980
+   },
+   "gramsPerCup": 275,
+   "countUnits": {},
+   "allergens": [
+    "fish"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 10,
+    "unit": "fl oz",
+    "source": "estimate"
+   },
+   "note": "Usually contains anchovies."
+  },
+  {
+   "id": "yellow-mustard",
+   "name": "yellow mustard",
+   "aliases": [
+    "mustard"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 60,
+    "protein": 3.7,
+    "fat": 3.3,
+    "satFat": 0.2,
+    "carbs": 5.8,
+    "fiber": 4,
+    "sugar": 0.9,
+    "sodium": 1100
+   },
+   "gramsPerCup": 250,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "dijon"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 20,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "mustard",
+    "qty": 1,
+    "unit": "tbsp"
+   }
+  }
+ ]
+}

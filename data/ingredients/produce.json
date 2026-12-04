@@ -1,0 +1,2888 @@
+{
+ "aisle": "produce",
+ "items": [
+  {
+   "id": "acorn-squash",
+   "name": "acorn squash",
+   "aliases": [],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 40,
+    "protein": 0.8,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 10,
+    "fiber": 1.5,
+    "sugar": 2,
+    "sodium": 3
+   },
+   "gramsPerCup": 140,
+   "countUnits": {
+    "whole": 600
+   },
+   "allergens": [],
+   "subs": [
+    "butternut"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 45
+  },
+  {
+   "id": "anaheim",
+   "name": "Anaheim pepper",
+   "aliases": [
+    "anaheim"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 20,
+    "protein": 0.9,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 4.6,
+    "fiber": 1.7,
+    "sugar": 2.4,
+    "sodium": 3
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "whole": 45
+   },
+   "allergens": [],
+   "subs": [
+    "poblano",
+    "green-chiles"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 0.5,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "chiles",
+    "qty": 2,
+    "unit": "whole",
+    "how": "roasted and chopped"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "arugula",
+   "name": "arugula",
+   "aliases": [
+    "rocket"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 25,
+    "protein": 2.6,
+    "fat": 0.7,
+    "satFat": 0.1,
+    "carbs": 3.7,
+    "fiber": 1.6,
+    "sugar": 2,
+    "sodium": 27
+   },
+   "gramsPerCup": 20,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "spinach"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 5
+  },
+  {
+   "id": "asparagus",
+   "name": "asparagus",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 20,
+    "protein": 2.2,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 3.9,
+    "fiber": 2.1,
+    "sugar": 1.9,
+    "sodium": 2
+   },
+   "gramsPerCup": 134,
+   "countUnits": {
+    "bunch": 450
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "avocado",
+   "name": "avocado",
+   "aliases": [
+    "avocados"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 160,
+    "protein": 2,
+    "fat": 15,
+    "satFat": 2.1,
+    "carbs": 8.5,
+    "fiber": 6.7,
+    "sugar": 0.7,
+    "sodium": 7
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "whole": 150
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 4
+  },
+  {
+   "id": "bean-sprouts",
+   "name": "bean sprouts",
+   "aliases": [
+    "mung bean sprouts"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 30,
+    "protein": 3,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 5.9,
+    "fiber": 1.8,
+    "sugar": 4.1,
+    "sodium": 6
+   },
+   "gramsPerCup": 104,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "beets",
+   "name": "beets",
+   "aliases": [
+    "beet"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 43,
+    "protein": 1.6,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 9.6,
+    "fiber": 2.8,
+    "sugar": 6.8,
+    "sodium": 78
+   },
+   "gramsPerCup": 136,
+   "countUnits": {
+    "whole": 82
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "bok-choy",
+   "name": "bok choy",
+   "aliases": [
+    "baby bok choy"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 13,
+    "protein": 1.5,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 2.2,
+    "fiber": 1,
+    "sugar": 1.2,
+    "sodium": 65
+   },
+   "gramsPerCup": 70,
+   "countUnits": {
+    "head": 400
+   },
+   "allergens": [],
+   "subs": [
+    "napa-cabbage",
+    "spinach"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "brussels-sprouts",
+   "name": "Brussels sprouts",
+   "aliases": [
+    "brussels sprouts"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 43,
+    "protein": 3.4,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 9,
+    "fiber": 3.8,
+    "sugar": 2.2,
+    "sodium": 25
+   },
+   "gramsPerCup": 88,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "butternut",
+   "name": "butternut squash",
+   "aliases": [
+    "butternut"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 45,
+    "protein": 1,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 12,
+    "fiber": 2,
+    "sugar": 2.2,
+    "sodium": 4
+   },
+   "gramsPerCup": 140,
+   "countUnits": {
+    "whole": 1200
+   },
+   "allergens": [],
+   "subs": [
+    "sweet-potato",
+    "frozen-butternut"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.3,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "butternut",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 60
+  },
+  {
+   "id": "carrot",
+   "name": "carrots",
+   "aliases": [
+    "carrot",
+    "carrot sticks",
+    "julienne carrots",
+    "matchstick carrots",
+    "baby carrots"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 41,
+    "protein": 0.9,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 9.6,
+    "fiber": 2.8,
+    "sugar": 4.7,
+    "sodium": 69
+   },
+   "gramsPerCup": 128,
+   "countUnits": {
+    "whole": 61
+   },
+   "allergens": [],
+   "subs": [
+    "frozen-mixed-veg"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "carrots",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 21
+  },
+  {
+   "id": "cauliflower",
+   "name": "cauliflower",
+   "aliases": [
+    "cauliflower florets"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 25,
+    "protein": 1.9,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 5,
+    "fiber": 2,
+    "sugar": 1.9,
+    "sodium": 30
+   },
+   "gramsPerCup": 107,
+   "countUnits": {
+    "whole": 600
+   },
+   "allergens": [],
+   "subs": [
+    "frozen-cauliflower",
+    "broccoli"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "cauliflower",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "celery",
+   "name": "celery",
+   "aliases": [
+    "celery stalks",
+    "celery ribs"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 14,
+    "protein": 0.7,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 3,
+    "fiber": 1.6,
+    "sugar": 1.3,
+    "sodium": 80
+   },
+   "gramsPerCup": 101,
+   "countUnits": {
+    "whole": 40,
+    "stalk": 40,
+    "bunch": 450
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "keepsDays": 14
+  },
+  {
+   "id": "celery-root",
+   "name": "celery root",
+   "aliases": [
+    "celeriac"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 42,
+    "protein": 1.5,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 9.2,
+    "fiber": 1.8,
+    "sugar": 1.6,
+    "sodium": 100
+   },
+   "gramsPerCup": 156,
+   "countUnits": {
+    "whole": 400
+   },
+   "allergens": [],
+   "subs": [
+    "celery",
+    "russet-potato"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "cherry-tomatoes",
+   "name": "cherry tomatoes",
+   "aliases": [
+    "grape tomatoes"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 18,
+    "protein": 0.9,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 3.9,
+    "fiber": 1.2,
+    "sugar": 2.6,
+    "sodium": 5
+   },
+   "gramsPerCup": 149,
+   "countUnits": {
+    "pint": 300
+   },
+   "allergens": [],
+   "subs": [
+    "tomato"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "pint",
+    "source": "estimate"
+   },
+   "keepsDays": 14
+  },
+  {
+   "id": "cilantro",
+   "name": "cilantro",
+   "aliases": [
+    "fresh cilantro",
+    "coriander leaves"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 23,
+    "protein": 2.1,
+    "fat": 0.5,
+    "satFat": 0,
+    "carbs": 3.7,
+    "fiber": 2.8,
+    "sugar": 0.9,
+    "sodium": 46
+   },
+   "gramsPerCup": 16,
+   "countUnits": {
+    "bunch": 50
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 0.79,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "coleslaw-mix",
+   "name": "coleslaw mix",
+   "aliases": [
+    "shredded cabbage",
+    "slaw mix"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 25,
+    "protein": 1.3,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 5.8,
+    "fiber": 2.5,
+    "sugar": 3.2,
+    "sodium": 18
+   },
+   "gramsPerCup": 70,
+   "countUnits": {
+    "bag": 397
+   },
+   "allergens": [],
+   "subs": [
+    "green-cabbage"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 14,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "collards",
+   "name": "collard greens",
+   "aliases": [
+    "collards"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 32,
+    "protein": 3,
+    "fat": 0.6,
+    "satFat": 0.1,
+    "carbs": 5.4,
+    "fiber": 4,
+    "sugar": 0.5,
+    "sodium": 17
+   },
+   "gramsPerCup": 36,
+   "countUnits": {
+    "bunch": 350
+   },
+   "allergens": [],
+   "subs": [
+    "kale",
+    "swiss-chard"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "cucumber",
+   "name": "cucumber",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 15,
+    "protein": 0.7,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 3.6,
+    "fiber": 0.5,
+    "sugar": 1.7,
+    "sodium": 2
+   },
+   "gramsPerCup": 119,
+   "countUnits": {
+    "whole": 300
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 0.8,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "eggplant",
+   "name": "eggplant",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 25,
+    "protein": 1,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 5.9,
+    "fiber": 3,
+    "sugar": 3.5,
+    "sodium": 2
+   },
+   "gramsPerCup": 82,
+   "countUnits": {
+    "whole": 450
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "tofu",
+   "name": "extra-firm tofu",
+   "aliases": [
+    "tofu"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 144,
+    "protein": 15.8,
+    "fat": 8.7,
+    "satFat": 1.3,
+    "carbs": 2.8,
+    "fiber": 2.3,
+    "sugar": 0.6,
+    "sodium": 14
+   },
+   "gramsPerCup": 252,
+   "countUnits": {
+    "block": 397
+   },
+   "allergens": [
+    "soy"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "block",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "fennel",
+   "name": "fennel bulb",
+   "aliases": [
+    "fennel"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 31,
+    "protein": 1.2,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 7.3,
+    "fiber": 3.1,
+    "sugar": 3.9,
+    "sodium": 52
+   },
+   "gramsPerCup": 87,
+   "countUnits": {
+    "whole": 230
+   },
+   "allergens": [],
+   "subs": [
+    "celery"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "basil",
+   "name": "fresh basil",
+   "aliases": [
+    "basil leaves"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 23,
+    "protein": 3.2,
+    "fat": 0.6,
+    "satFat": 0,
+    "carbs": 2.7,
+    "fiber": 1.6,
+    "sugar": 0.3,
+    "sodium": 4
+   },
+   "gramsPerCup": 24,
+   "countUnits": {
+    "bunch": 30
+   },
+   "allergens": [],
+   "subs": [
+    "dried-basil"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "basil",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   "keepsDays": 5
+  },
+  {
+   "id": "broccoli",
+   "name": "fresh broccoli",
+   "aliases": [
+    "broccoli crowns"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 34,
+    "protein": 2.8,
+    "fat": 0.4,
+    "satFat": 0,
+    "carbs": 6.6,
+    "fiber": 2.6,
+    "sugar": 1.7,
+    "sodium": 33
+   },
+   "gramsPerCup": 91,
+   "countUnits": {
+    "whole": 350
+   },
+   "allergens": [],
+   "subs": [
+    "frozen-broccoli"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "broccoli",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "chives",
+   "name": "fresh chives",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 30,
+    "protein": 3.3,
+    "fat": 0.7,
+    "satFat": 0.1,
+    "carbs": 4.4,
+    "fiber": 2.5,
+    "sugar": 1.9,
+    "sodium": 3
+   },
+   "gramsPerCup": 48,
+   "countUnits": {
+    "bunch": 25
+   },
+   "allergens": [],
+   "subs": [
+    "green-onion"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "dill",
+   "name": "fresh dill",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 43,
+    "protein": 3.5,
+    "fat": 1.1,
+    "satFat": 0.1,
+    "carbs": 7,
+    "fiber": 2.1,
+    "sugar": 0,
+    "sodium": 61
+   },
+   "gramsPerCup": 9,
+   "countUnits": {
+    "bunch": 30
+   },
+   "allergens": [],
+   "subs": [
+    "dried-dill"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "dill",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "ginger",
+   "name": "fresh ginger",
+   "aliases": [
+    "ginger root"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 80,
+    "protein": 1.8,
+    "fat": 0.8,
+    "satFat": 0.2,
+    "carbs": 18,
+    "fiber": 2,
+    "sugar": 1.7,
+    "sodium": 13
+   },
+   "gramsPerCup": 96,
+   "countUnits": {
+    "whole": 30
+   },
+   "allergens": [],
+   "subs": [
+    "ground-ginger"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "ginger",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "green-beans",
+   "name": "fresh green beans",
+   "aliases": [
+    "string beans"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 31,
+    "protein": 1.8,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 7,
+    "fiber": 2.7,
+    "sugar": 3.3,
+    "sodium": 6
+   },
+   "gramsPerCup": 110,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "frozen-green-beans",
+    "canned-green-beans"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "green-beans",
+    "qty": 1.75,
+    "unit": "cup",
+    "how": "trimmed and cut"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "mint",
+   "name": "fresh mint",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 44,
+    "protein": 3.3,
+    "fat": 0.7,
+    "satFat": 0.2,
+    "carbs": 8.4,
+    "fiber": 6.8,
+    "sugar": 0,
+    "sodium": 30
+   },
+   "gramsPerCup": 24,
+   "countUnits": {
+    "bunch": 30
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "okra",
+   "name": "fresh okra",
+   "aliases": [
+    "okra"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 33,
+    "protein": 1.9,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 7.5,
+    "fiber": 3.2,
+    "sugar": 1.5,
+    "sodium": 7
+   },
+   "gramsPerCup": 100,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "frozen-okra"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "okra",
+    "qty": 1,
+    "unit": "cup"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "fresh-oregano",
+   "name": "fresh oregano",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 265,
+    "protein": 9,
+    "fat": 4.3,
+    "satFat": 1.6,
+    "carbs": 69,
+    "fiber": 43,
+    "sugar": 4,
+    "sodium": 25
+   },
+   "gramsPerCup": 24,
+   "countUnits": {
+    "bunch": 15
+   },
+   "allergens": [],
+   "subs": [
+    "oregano"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "oregano",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "fresh-rosemary",
+   "name": "fresh rosemary",
+   "aliases": [
+    "rosemary sprigs"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 131,
+    "protein": 3.3,
+    "fat": 5.9,
+    "satFat": 2.8,
+    "carbs": 21,
+    "fiber": 14,
+    "sugar": 0,
+    "sodium": 26
+   },
+   "gramsPerCup": 24,
+   "countUnits": {
+    "bunch": 15
+   },
+   "allergens": [],
+   "subs": [
+    "rosemary"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "rosemary",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "fresh-sage",
+   "name": "fresh sage",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 100,
+    "protein": 3.5,
+    "fat": 4,
+    "satFat": 2,
+    "carbs": 20,
+    "fiber": 12,
+    "sugar": 1.7,
+    "sodium": 11
+   },
+   "gramsPerCup": 24,
+   "countUnits": {
+    "bunch": 15
+   },
+   "allergens": [],
+   "subs": [
+    "dried-sage"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "sage",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "spinach",
+   "name": "fresh spinach",
+   "aliases": [
+    "baby spinach"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 23,
+    "protein": 2.9,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 3.6,
+    "fiber": 2.2,
+    "sugar": 0.4,
+    "sodium": 79
+   },
+   "gramsPerCup": 30,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "frozen-spinach",
+    "kale"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "spinach",
+    "qty": 16,
+    "unit": "oz"
+   },
+   "keepsDays": 5
+  },
+  {
+   "id": "fresh-thyme",
+   "name": "fresh thyme",
+   "aliases": [
+    "thyme sprigs"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 101,
+    "protein": 5.6,
+    "fat": 1.7,
+    "satFat": 0.5,
+    "carbs": 24,
+    "fiber": 14,
+    "sugar": 0,
+    "sodium": 9
+   },
+   "gramsPerCup": 24,
+   "countUnits": {
+    "bunch": 15
+   },
+   "allergens": [],
+   "subs": [
+    "thyme"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "thyme",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "garlic",
+   "name": "garlic",
+   "aliases": [
+    "garlic cloves",
+    "fresh garlic",
+    "minced garlic"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 149,
+    "protein": 6.4,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 33,
+    "fiber": 2.1,
+    "sugar": 1,
+    "sodium": 17
+   },
+   "gramsPerCup": 136,
+   "countUnits": {
+    "clove": 3,
+    "whole": 40
+   },
+   "allergens": [],
+   "subs": [
+    "garlic-powder"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "garlic",
+    "qty": 1,
+    "unit": "clove"
+   },
+   "keepsDays": 60
+  },
+  {
+   "id": "ginger-paste",
+   "name": "ginger paste",
+   "aliases": [
+    "ginger puree"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 90,
+    "protein": 1.5,
+    "fat": 3,
+    "satFat": 0.3,
+    "carbs": 14,
+    "fiber": 1.5,
+    "sugar": 2,
+    "sodium": 400
+   },
+   "gramsPerCup": 240,
+   "countUnits": {
+    "tube": 113
+   },
+   "allergens": [],
+   "subs": [
+    "ginger",
+    "ground-ginger"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 4,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "ginger",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "green-bell-pepper",
+   "name": "green bell pepper",
+   "aliases": [
+    "green pepper"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 20,
+    "protein": 0.9,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 4.6,
+    "fiber": 1.7,
+    "sugar": 2.4,
+    "sodium": 3
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "whole": 150
+   },
+   "allergens": [],
+   "subs": [
+    "yellow-bell-pepper"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 0.8,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "green-cabbage",
+   "name": "green cabbage",
+   "aliases": [
+    "cabbage",
+    "head of cabbage"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 25,
+    "protein": 1.3,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 5.8,
+    "fiber": 2.5,
+    "sugar": 3.2,
+    "sodium": 18
+   },
+   "gramsPerCup": 89,
+   "countUnits": {
+    "whole": 1000
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 0.7,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 30
+  },
+  {
+   "id": "green-onion",
+   "name": "green onions",
+   "aliases": [
+    "scallions",
+    "green onion"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 32,
+    "protein": 1.8,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 7.3,
+    "fiber": 2.6,
+    "sugar": 2.3,
+    "sodium": 16
+   },
+   "gramsPerCup": 100,
+   "countUnits": {
+    "whole": 15,
+    "bunch": 100
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 0.8,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "habanero",
+   "name": "habanero pepper",
+   "aliases": [
+    "habanero"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 40,
+    "protein": 1.9,
+    "fat": 0.4,
+    "satFat": 0,
+    "carbs": 8.8,
+    "fiber": 1.5,
+    "sugar": 5.3,
+    "sodium": 7
+   },
+   "gramsPerCup": 100,
+   "countUnits": {
+    "whole": 8
+   },
+   "allergens": [],
+   "subs": [
+    "serrano",
+    "cayenne"
+   ],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 0.25,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "iceberg",
+   "name": "iceberg lettuce",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 14,
+    "protein": 0.9,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 3,
+    "fiber": 1.2,
+    "sugar": 2,
+    "sodium": 10
+   },
+   "gramsPerCup": 72,
+   "countUnits": {
+    "head": 750
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.8,
+    "qty": 1,
+    "unit": "head",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "jalapeno",
+   "name": "jalapeño",
+   "aliases": [
+    "jalapeno",
+    "jalapenos"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 29,
+    "protein": 0.9,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 6.5,
+    "fiber": 2.8,
+    "sugar": 4.1,
+    "sodium": 3
+   },
+   "gramsPerCup": 90,
+   "countUnits": {
+    "whole": 14
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 0.1,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "jicama",
+   "name": "jicama",
+   "aliases": [],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 38,
+    "protein": 0.7,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 8.8,
+    "fiber": 4.9,
+    "sugar": 1.8,
+    "sodium": 4
+   },
+   "gramsPerCup": 130,
+   "countUnits": {
+    "whole": 650
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 14
+  },
+  {
+   "id": "kale",
+   "name": "kale",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 35,
+    "protein": 2.9,
+    "fat": 1.5,
+    "satFat": 0.2,
+    "carbs": 4.4,
+    "fiber": 4.1,
+    "sugar": 1,
+    "sodium": 53
+   },
+   "gramsPerCup": 21,
+   "countUnits": {
+    "bunch": 200
+   },
+   "allergens": [],
+   "subs": [
+    "spinach"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "leek",
+   "name": "leeks",
+   "aliases": [
+    "leek"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 61,
+    "protein": 1.5,
+    "fat": 0.3,
+    "satFat": 0,
+    "carbs": 14,
+    "fiber": 1.8,
+    "sugar": 3.9,
+    "sodium": 20
+   },
+   "gramsPerCup": 89,
+   "countUnits": {
+    "whole": 90
+   },
+   "allergens": [],
+   "subs": [
+    "yellow-onion",
+    "green-onion"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "lemongrass",
+   "name": "lemongrass",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 99,
+    "protein": 1.8,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 25,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 6
+   },
+   "gramsPerCup": 67,
+   "countUnits": {
+    "whole": 20
+   },
+   "allergens": [],
+   "subs": [
+    "lemon"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 2,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "minced-garlic-jar",
+   "name": "minced garlic (jarred)",
+   "aliases": [
+    "jarred garlic",
+    "garlic in a jar",
+    "minced garlic jar",
+    "chopped garlic"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 110,
+    "protein": 5,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 24,
+    "fiber": 1.5,
+    "sugar": 1,
+    "sodium": 300
+   },
+   "gramsPerCup": 230,
+   "countUnits": {
+    "jar": 227
+   },
+   "allergens": [],
+   "subs": [
+    "garlic",
+    "garlic-powder"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "Refrigerate after opening.",
+   "form": {
+    "family": "garlic",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "mushrooms",
+   "name": "mushrooms",
+   "aliases": [
+    "white mushrooms",
+    "cremini"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 22,
+    "protein": 3.1,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 3.3,
+    "fiber": 1,
+    "sugar": 2,
+    "sodium": 5
+   },
+   "gramsPerCup": 70,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 6
+  },
+  {
+   "id": "napa-cabbage",
+   "name": "napa cabbage",
+   "aliases": [
+    "chinese cabbage"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 16,
+    "protein": 1.2,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 3.2,
+    "fiber": 1.2,
+    "sugar": 1.4,
+    "sodium": 9
+   },
+   "gramsPerCup": 76,
+   "countUnits": {
+    "whole": 900
+   },
+   "allergens": [],
+   "subs": [
+    "green-cabbage",
+    "bok-choy"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "parsley",
+   "name": "parsley",
+   "aliases": [
+    "fresh parsley"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 36,
+    "protein": 3,
+    "fat": 0.8,
+    "satFat": 0.1,
+    "carbs": 6.3,
+    "fiber": 3.3,
+    "sugar": 0.9,
+    "sodium": 56
+   },
+   "gramsPerCup": 60,
+   "countUnits": {
+    "bunch": 60
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 0.99,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "parsley",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "parsnip",
+   "name": "parsnips",
+   "aliases": [
+    "parsnip"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 75,
+    "protein": 1.2,
+    "fat": 0.3,
+    "satFat": 0,
+    "carbs": 18,
+    "fiber": 4.9,
+    "sugar": 4.8,
+    "sodium": 10
+   },
+   "gramsPerCup": 133,
+   "countUnits": {
+    "whole": 170
+   },
+   "allergens": [],
+   "subs": [
+    "carrot"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "poblano",
+   "name": "poblano pepper",
+   "aliases": [
+    "poblano",
+    "poblanos"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 20,
+    "protein": 0.9,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 4.6,
+    "fiber": 1.7,
+    "sugar": 2.4,
+    "sodium": 3
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "whole": 100
+   },
+   "allergens": [],
+   "subs": [
+    "green-bell-pepper"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 0.6,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "portobello",
+   "name": "portobello mushrooms",
+   "aliases": [
+    "portobello"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 22,
+    "protein": 2.1,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 3.9,
+    "fiber": 1.3,
+    "sugar": 2.5,
+    "sodium": 9
+   },
+   "gramsPerCup": 86,
+   "countUnits": {
+    "whole": 85
+   },
+   "allergens": [],
+   "subs": [
+    "mushrooms"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "radish",
+   "name": "radishes",
+   "aliases": [
+    "radish"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 16,
+    "protein": 0.7,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 3.4,
+    "fiber": 1.6,
+    "sugar": 1.9,
+    "sodium": 39
+   },
+   "gramsPerCup": 116,
+   "countUnits": {
+    "bunch": 200
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.2,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "red-bell-pepper",
+   "name": "red bell pepper",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 31,
+    "protein": 1,
+    "fat": 0.3,
+    "satFat": 0,
+    "carbs": 6,
+    "fiber": 2.1,
+    "sugar": 4.2,
+    "sodium": 4
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "whole": 120
+   },
+   "allergens": [],
+   "subs": [
+    "yellow-bell-pepper",
+    "green-bell-pepper"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.2,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "red-cabbage",
+   "name": "red cabbage",
+   "aliases": [
+    "purple cabbage"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 31,
+    "protein": 1.4,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 7.4,
+    "fiber": 2.1,
+    "sugar": 3.8,
+    "sodium": 27
+   },
+   "gramsPerCup": 89,
+   "countUnits": {
+    "whole": 900
+   },
+   "allergens": [],
+   "subs": [
+    "green-cabbage"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 0.9,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 30
+  },
+  {
+   "id": "red-onion",
+   "name": "red onion",
+   "aliases": [
+    "purple onion"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 40,
+    "protein": 1.1,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 9.3,
+    "fiber": 1.7,
+    "sugar": 4.2,
+    "sodium": 4
+   },
+   "gramsPerCup": 160,
+   "countUnits": {
+    "whole": 150
+   },
+   "allergens": [],
+   "subs": [
+    "yellow-onion"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.3,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "onion",
+    "qty": 1,
+    "unit": "whole"
+   },
+   "keepsDays": 30
+  },
+  {
+   "id": "red-potato",
+   "name": "red potatoes",
+   "aliases": [
+    "red potato",
+    "new potatoes",
+    "baby potatoes"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 70,
+    "protein": 1.9,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 16,
+    "fiber": 1.7,
+    "sugar": 1.3,
+    "sodium": 18
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "whole": 170
+   },
+   "allergens": [],
+   "subs": [
+    "yukon-potato"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.2,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 21
+  },
+  {
+   "id": "romaine",
+   "name": "romaine lettuce",
+   "aliases": [
+    "romaine",
+    "lettuce"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 17,
+    "protein": 1.2,
+    "fat": 0.3,
+    "satFat": 0,
+    "carbs": 3.3,
+    "fiber": 2.1,
+    "sugar": 1.2,
+    "sodium": 8
+   },
+   "gramsPerCup": 47,
+   "countUnits": {
+    "head": 600
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "head",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "russet-potato",
+   "name": "russet potatoes",
+   "aliases": [
+    "russet potato",
+    "potatoes",
+    "potato",
+    "baking potatoes"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 79,
+    "protein": 2.1,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 18,
+    "fiber": 1.3,
+    "sugar": 0.6,
+    "sodium": 6
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "whole": 213
+   },
+   "allergens": [],
+   "subs": [
+    "yukon-potato",
+    "potato-flakes"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 0.6,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 30
+  },
+  {
+   "id": "rutabaga",
+   "name": "rutabaga",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 37,
+    "protein": 1.1,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 8.6,
+    "fiber": 2.3,
+    "sugar": 4.5,
+    "sodium": 12
+   },
+   "gramsPerCup": 140,
+   "countUnits": {
+    "whole": 700
+   },
+   "allergens": [],
+   "subs": [
+    "turnip"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.3,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "salad-greens",
+   "name": "salad greens mix",
+   "aliases": [
+    "spring mix",
+    "mixed greens"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 20,
+    "protein": 1.8,
+    "fat": 0.3,
+    "satFat": 0,
+    "carbs": 3.5,
+    "fiber": 2,
+    "sugar": 0.5,
+    "sodium": 30
+   },
+   "gramsPerCup": 30,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 5
+  },
+  {
+   "id": "serrano",
+   "name": "serrano pepper",
+   "aliases": [
+    "serrano"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 32,
+    "protein": 1.7,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 6.7,
+    "fiber": 3.7,
+    "sugar": 3.8,
+    "sodium": 10
+   },
+   "gramsPerCup": 105,
+   "countUnits": {
+    "whole": 6
+   },
+   "allergens": [],
+   "subs": [
+    "jalapeno"
+   ],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "shallot",
+   "name": "shallots",
+   "aliases": [
+    "shallot"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 72,
+    "protein": 2.5,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 17,
+    "fiber": 3.2,
+    "sugar": 8,
+    "sodium": 12
+   },
+   "gramsPerCup": 160,
+   "countUnits": {
+    "whole": 30
+   },
+   "allergens": [],
+   "subs": [
+    "yellow-onion",
+    "red-onion"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 14
+  },
+  {
+   "id": "shiitake",
+   "name": "shiitake mushrooms",
+   "aliases": [
+    "shiitake"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 34,
+    "protein": 2.2,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 6.8,
+    "fiber": 2.5,
+    "sugar": 2.4,
+    "sodium": 9
+   },
+   "gramsPerCup": 72,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "mushrooms"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "spaghetti-squash",
+   "name": "spaghetti squash",
+   "aliases": [],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 31,
+    "protein": 0.6,
+    "fat": 0.6,
+    "satFat": 0.1,
+    "carbs": 7,
+    "fiber": 1.5,
+    "sugar": 2.8,
+    "sodium": 17
+   },
+   "gramsPerCup": 101,
+   "countUnits": {
+    "whole": 1200
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.2,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 45
+  },
+  {
+   "id": "snap-peas",
+   "name": "sugar snap peas",
+   "aliases": [
+    "snow peas",
+    "snap peas"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 42,
+    "protein": 2.8,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 7.6,
+    "fiber": 2.6,
+    "sugar": 4,
+    "sodium": 4
+   },
+   "gramsPerCup": 98,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "frozen-peas"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "corn-cob",
+   "name": "sweet corn on the cob",
+   "aliases": [
+    "corn on the cob",
+    "ear of corn"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 86,
+    "protein": 3.3,
+    "fat": 1.4,
+    "satFat": 0.3,
+    "carbs": 19,
+    "fiber": 2,
+    "sugar": 6.3,
+    "sodium": 15
+   },
+   "gramsPerCup": 145,
+   "countUnits": {
+    "whole": 90
+   },
+   "allergens": [],
+   "subs": [
+    "frozen-corn"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 0.5,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "corn",
+    "qty": 2,
+    "unit": "whole",
+    "how": "cut off the cob"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "sweet-potato",
+   "name": "sweet potatoes",
+   "aliases": [
+    "sweet potato",
+    "yams"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 86,
+    "protein": 1.6,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 20,
+    "fiber": 3,
+    "sugar": 4.2,
+    "sodium": 55
+   },
+   "gramsPerCup": 133,
+   "countUnits": {
+    "whole": 130
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.2,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 21
+  },
+  {
+   "id": "swiss-chard",
+   "name": "Swiss chard",
+   "aliases": [
+    "chard"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 19,
+    "protein": 1.8,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 3.7,
+    "fiber": 1.6,
+    "sugar": 1.1,
+    "sodium": 213
+   },
+   "gramsPerCup": 36,
+   "countUnits": {
+    "bunch": 300
+   },
+   "allergens": [],
+   "subs": [
+    "kale",
+    "spinach"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "bunch",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "tomatillo",
+   "name": "tomatillos",
+   "aliases": [
+    "tomatillo"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 32,
+    "protein": 1,
+    "fat": 1,
+    "satFat": 0.1,
+    "carbs": 5.8,
+    "fiber": 1.9,
+    "sugar": 3.9,
+    "sodium": 1
+   },
+   "gramsPerCup": 132,
+   "countUnits": {
+    "whole": 34
+   },
+   "allergens": [],
+   "subs": [
+    "green-chiles",
+    "salsa-verde"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "tomato",
+   "name": "tomato",
+   "aliases": [
+    "tomatoes",
+    "fresh tomato",
+    "roma tomato"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 18,
+    "protein": 0.9,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 3.9,
+    "fiber": 1.2,
+    "sugar": 2.6,
+    "sodium": 5
+   },
+   "gramsPerCup": 180,
+   "countUnits": {
+    "whole": 123
+   },
+   "allergens": [],
+   "subs": [
+    "diced-tomatoes"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "diced-tomatoes",
+    "qty": 3,
+    "unit": "whole",
+    "how": "chopped"
+   },
+   "keepsDays": 14
+  },
+  {
+   "id": "turnip",
+   "name": "turnips",
+   "aliases": [
+    "turnip"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 28,
+    "protein": 0.9,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 6.4,
+    "fiber": 1.8,
+    "sugar": 3.8,
+    "sodium": 67
+   },
+   "gramsPerCup": 130,
+   "countUnits": {
+    "whole": 120
+   },
+   "allergens": [],
+   "subs": [
+    "rutabaga",
+    "russet-potato"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "white-onion",
+   "name": "white onion",
+   "aliases": [],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 36,
+    "protein": 1,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 8,
+    "fiber": 1.5,
+    "sugar": 4,
+    "sodium": 3
+   },
+   "gramsPerCup": 160,
+   "countUnits": {
+    "whole": 150
+   },
+   "allergens": [],
+   "subs": [
+    "yellow-onion"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.2,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "onion",
+    "qty": 1,
+    "unit": "whole"
+   },
+   "keepsDays": 30
+  },
+  {
+   "id": "yellow-bell-pepper",
+   "name": "yellow bell pepper",
+   "aliases": [
+    "bell pepper",
+    "orange bell pepper"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 27,
+    "protein": 1,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 6.3,
+    "fiber": 0.9,
+    "sugar": 5,
+    "sodium": 2
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "whole": 185
+   },
+   "allergens": [],
+   "subs": [
+    "green-bell-pepper"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "yellow-onion",
+   "name": "yellow onion",
+   "aliases": [
+    "onion",
+    "onions",
+    "sweet onion"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 40,
+    "protein": 1.1,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 9.3,
+    "fiber": 1.7,
+    "sugar": 4.2,
+    "sodium": 4
+   },
+   "gramsPerCup": 160,
+   "countUnits": {
+    "whole": 150
+   },
+   "allergens": [],
+   "subs": [
+    "dehydrated-onion"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "onion",
+    "qty": 1,
+    "unit": "whole"
+   },
+   "keepsDays": 30
+  },
+  {
+   "id": "yellow-squash",
+   "name": "yellow squash",
+   "aliases": [
+    "summer squash"
+   ],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 16,
+    "protein": 1.2,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 3.4,
+    "fiber": 1.1,
+    "sugar": 2.2,
+    "sodium": 2
+   },
+   "gramsPerCup": 113,
+   "countUnits": {
+    "whole": 200
+   },
+   "allergens": [],
+   "subs": [
+    "zucchini"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "yukon-potato",
+   "name": "Yukon gold potatoes",
+   "aliases": [
+    "yukon gold potato",
+    "gold potatoes"
+   ],
+   "category": "produce",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 70,
+    "protein": 1.9,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 16,
+    "fiber": 1.5,
+    "sugar": 0.8,
+    "sodium": 6
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "whole": 150
+   },
+   "allergens": [],
+   "subs": [
+    "russet-potato"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 21
+  },
+  {
+   "id": "zucchini",
+   "name": "zucchini",
+   "aliases": [],
+   "category": "produce",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 17,
+    "protein": 1.2,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 3.1,
+    "fiber": 1,
+    "sugar": 2.5,
+    "sodium": 8
+   },
+   "gramsPerCup": 124,
+   "countUnits": {
+    "whole": 200
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  }
+ ]
+}

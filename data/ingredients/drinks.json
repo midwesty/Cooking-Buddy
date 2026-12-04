@@ -1,0 +1,304 @@
+{
+ "aisle": "drinks",
+ "items": [
+  {
+   "id": "apple-juice",
+   "name": "apple juice",
+   "aliases": [
+    "apple cider"
+   ],
+   "category": "drinks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 46,
+    "protein": 0.1,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 11.3,
+    "fiber": 0.2,
+    "sugar": 9.6,
+    "sodium": 4
+   },
+   "gramsPerCup": 248,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 64,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "beer",
+   "name": "beer",
+   "aliases": [
+    "lager",
+    "stout"
+   ],
+   "category": "drinks",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 43,
+    "protein": 0.5,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 3.6,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 4
+   },
+   "gramsPerCup": 240,
+   "countUnits": {
+    "can": 355
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [
+    "beef-broth"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   },
+   "note": "Used for chili, stew and braises."
+  },
+  {
+   "id": "coffee",
+   "name": "ground coffee",
+   "aliases": [
+    "coffee",
+    "brewed coffee"
+   ],
+   "category": "drinks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 1,
+    "protein": 0.1,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 2
+   },
+   "gramsPerCup": 85,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "Nutrition is for brewed coffee."
+  },
+  {
+   "id": "orange-juice",
+   "name": "orange juice",
+   "aliases": [
+    "oj"
+   ],
+   "category": "drinks",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 45,
+    "protein": 0.7,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 10.4,
+    "fiber": 0.2,
+    "sugar": 8.4,
+    "sodium": 1
+   },
+   "gramsPerCup": 248,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 52,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "red-wine",
+   "name": "red wine",
+   "aliases": [
+    "cooking wine red",
+    "dry red wine"
+   ],
+   "category": "drinks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 85,
+    "protein": 0.1,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 2.6,
+    "fiber": 0,
+    "sugar": 0.6,
+    "sodium": 4
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "beef-broth",
+    "red-wine-vinegar"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 750,
+    "unit": "ml",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "sparkling-water",
+   "name": "sparkling water",
+   "aliases": [
+    "seltzer",
+    "club soda"
+   ],
+   "category": "drinks",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 0,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 2
+   },
+   "gramsPerCup": 240,
+   "countUnits": {
+    "can": 355
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 0.4,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "tea",
+   "name": "tea bags",
+   "aliases": [
+    "tea",
+    "black tea"
+   ],
+   "category": "drinks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 1,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0.3,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 3
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 2
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 100,
+    "unit": "whole",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "vegetable-juice",
+   "name": "vegetable juice (V8-style)",
+   "aliases": [
+    "v8",
+    "tomato juice"
+   ],
+   "category": "drinks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 20,
+    "protein": 0.6,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 4.4,
+    "fiber": 0.8,
+    "sugar": 3,
+    "sodium": 260
+   },
+   "gramsPerCup": 242,
+   "countUnits": {
+    "can": 340
+   },
+   "allergens": [],
+   "subs": [
+    "tomato-sauce"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 46,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "white-wine",
+   "name": "white wine",
+   "aliases": [
+    "dry white wine",
+    "cooking wine"
+   ],
+   "category": "drinks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 82,
+    "protein": 0.1,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 2.6,
+    "fiber": 0,
+    "sugar": 1,
+    "sodium": 5
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "chicken-broth",
+    "white-vinegar"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 750,
+    "unit": "ml",
+    "source": "estimate"
+   }
+  }
+ ]
+}

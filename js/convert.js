@@ -16,7 +16,7 @@ export function buildCatalogIndex(items) {
   return { byId, byName, items };
 }
 
-const DROP_WORDS = /\b(fresh|dried|dry|frozen|canned|chopped|diced|minced|large|small|medium|organic|boneless|skinless|ground|whole|raw|cooked|low sodium|unsalted)\b/g;
+const DROP_WORDS = /\b(fresh|dried|dry|chopped|minced|large|small|medium|organic|boneless|skinless|whole|raw|cooked|low sodium|unsalted|mild|hot)\b/g;
 
 // Find the catalog id for a free-text ingredient name.
 export function resolveRef(name, idx) {
@@ -29,15 +29,16 @@ export function resolveRef(name, idx) {
   const stripped = k.replace(DROP_WORDS, ' ').replace(/\s+/g, ' ').trim();
   if (stripped && idx.byName.has(stripped)) return idx.byName.get(stripped);
   // best token overlap
-  const toks = new Set(stripped.split(' ').filter(t => t.length > 2));
+  const sing = t => t.replace(/(ies)$/, 'y').replace(/(oes|ses|xes|ches|shes)$/, m => m.slice(0, -2)).replace(/s$/, '');
+  const toks = new Set(stripped.split(' ').filter(t => t.length > 2 && !/\d/.test(t)).map(sing));
   if (!toks.size) return null;
-  let best = null, bestScore = 0;
+  let best = null, bestScore = 0, bestLen = 0;
   for (const [n, id] of idx.byName) {
-    const nt = n.split(' ').filter(t => t.length > 2);
+    const nt = n.split(' ').filter(t => t.length > 2).map(sing);
     if (!nt.length) continue;
-    const hit = nt.filter(t => toks.has(t) || toks.has(t.replace(/s$/, ''))).length;
+    const hit = nt.filter(t => toks.has(t)).length;
     const score = hit / Math.max(nt.length, toks.size);
-    if (score > bestScore) { bestScore = score; best = id; }
+    if (score > bestScore || (score === bestScore && score > 0 && nt.length < bestLen)) { bestScore = score; best = id; bestLen = nt.length; }
   }
   return bestScore >= 0.5 ? best : null;
 }

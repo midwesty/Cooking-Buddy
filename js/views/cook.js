@@ -3,7 +3,7 @@ import { S, getRecipe, saveRecipe, saveLog, saveCabinetItem, deleteCabinetItem, 
 import { db } from '../store.js';
 import { esc, icon, $, $$, openDialog, confirmDialog, toast, announce, starsInput, wireStars, today, addDays, resizeImage, promptDialog } from '../ui.js';
 import { fmtIngAmount } from './recipe.js';
-import { calcFor } from '../logic.js';
+import { calcFor, haveFor } from '../logic.js';
 import { needsChecking } from '../calc.js';
 import { parseRange, normUnit, potQuarts, fmtNum, VOLUME_ML } from '../units.js';
 import { setTopActions } from './common.js';
@@ -117,7 +117,7 @@ function paint(main) {
           <ul class="checklist">${(r.ingredients || []).map(i => `<li class="${d.checked[i.id] ? 'done' : ''}">
             <input type="checkbox" id="ck-${esc(i.id)}" data-check="${esc(i.id)}" ${d.checked[i.id] ? 'checked' : ''}>
             <label class="what" for="ck-${esc(i.id)}">${d.skipped[i.id] ? '<s>' : ''}<b>${esc(amountFor(d, i))}</b> ${esc(d.subs[i.id] ? `${d.subs[i.id]} (for ${i.name})` : i.name)}${d.skipped[i.id] ? '</s> <span class="chip">skipped</span>' : ''}${i.optional ? ' <span class="chip">optional</span>' : ''}${i.maybe ? ' <span class="chip warn">maybe</span>' : ''}
-              ${i.prep || i.note ? `<small>${esc([i.prep, i.note].filter(Boolean).join(' · '))}</small>` : ''}</label>
+              ${i.prep || i.note ? `<small>${esc([i.prep, i.note].filter(Boolean).join(' · '))}</small>` : ''}${(h => h.kind === 'form' && !d.subs[i.id] ? `<small style="color:var(--ok)">You have ${esc(h.item.name)}${h.amount ? ': use ' + esc(h.amount) : ''}${h.how ? ' — ' + esc(h.how) : ''}</small>` : '')(haveFor(i))}</label>
             <button class="btn small ghost" data-adjust="${esc(i.id)}" aria-label="Change ${esc(i.name)}">${icon('edit')}</button></li>`).join('')}
             ${d.added.map((a, n) => `<li class="done"><span class="what"><b>${esc(fmtNum(a.qty) || '')} ${esc(a.unit === 'whole' ? '' : a.unit)}</b> ${esc(a.name)} <span class="chip info">added</span></span><button class="btn small ghost" data-unadd="${n}" aria-label="Remove ${esc(a.name)}">${icon('x')}</button></li>`).join('')}
           </ul>

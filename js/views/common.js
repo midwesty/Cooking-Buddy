@@ -37,7 +37,7 @@ export function recipeCard(r, { mk } = {}) {
   if (nutr && p && nutr !== 'basic') chips.push(`<span class="chip">${fmtNR(p.lo.protein, p.hi.protein, 'protein')}g protein</span>`);
   if (nutr && p && nutr === 'full') chips.push(`<span class="chip">${fmtNR(p.lo.fiber, p.hi.fiber, 'fiber')}g fiber</span>`);
   if (feature('cost') && c.cost.perServing && c.cost.lo > 0) chips.push(`<span class="chip">${fmtMoney((c.cost.perServing.lo + c.cost.perServing.hi) / 2)}/serving</span>`);
-  if (mk) chips.push(`<span class="chip ${mk.tier === 'now' ? 'ok' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span>`);
+  if (mk) chips.push(`<span class="chip ${mk.tier === 'now' || mk.tier === 'swap' ? 'ok' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span>`);
   return `<a class="card rcard" href="#/recipe/${encodeURIComponent(r.id)}">
     <div class="ph">${(r.photos || []).length ? `<img alt="" data-photo="${esc(r.photos[0])}" loading="lazy">` : icon(r.category === 'side' ? 'bowl' : r.category === 'snack' ? 'jar' : 'pot')}</div>
     ${isFav(r) ? `<span class="fav chip accent">${icon('heart')}<span class="sr-only">House favorite</span></span>` : ''}

@@ -1,0 +1,2198 @@
+{
+ "aisle": "spices & seasonings",
+ "items": [
+  {
+   "id": "adobo-seasoning",
+   "name": "adobo seasoning",
+   "aliases": [
+    "adobo all purpose seasoning",
+    "goya adobo"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 120,
+    "protein": 4,
+    "fat": 1,
+    "satFat": 0.2,
+    "carbs": 24,
+    "fiber": 4,
+    "sugar": 1,
+    "sodium": 24000
+   },
+   "gramsPerCup": 250,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "seasoned-salt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "ancho-powder",
+   "name": "ancho chili powder",
+   "aliases": [
+    "ancho powder",
+    "ancho"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 300,
+    "protein": 12,
+    "fat": 8,
+    "satFat": 1.5,
+    "carbs": 51,
+    "fiber": 27,
+    "sugar": 10,
+    "sodium": 60
+   },
+   "gramsPerCup": 128,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "chili-powder"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 14.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "bay-leaf",
+   "name": "bay leaves",
+   "aliases": [
+    "bay leaf"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 313,
+    "protein": 7.6,
+    "fat": 8.4,
+    "satFat": 2.3,
+    "carbs": 75,
+    "fiber": 26,
+    "sugar": 0,
+    "sodium": 23
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 0.2
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 0.5,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "Remove before serving."
+  },
+  {
+   "id": "black-pepper",
+   "name": "black pepper",
+   "aliases": [
+    "pepper",
+    "ground black pepper"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 251,
+    "protein": 10,
+    "fat": 3.3,
+    "satFat": 1.4,
+    "carbs": 64,
+    "fiber": 25,
+    "sugar": 0.6,
+    "sodium": 20
+   },
+   "gramsPerCup": 110,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "four-pepper"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "staple": true,
+   "form": {
+    "family": "pepper",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "cajun-seasoning",
+   "name": "Cajun seasoning",
+   "aliases": [
+    "cajun",
+    "creole seasoning"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 250,
+    "protein": 9,
+    "fat": 7,
+    "satFat": 1,
+    "carbs": 48,
+    "fiber": 14,
+    "sugar": 6,
+    "sodium": 14000
+   },
+   "gramsPerCup": 130,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "chili-powder",
+    "paprika"
+   ],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 4.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cayenne",
+   "name": "cayenne pepper",
+   "aliases": [
+    "cayenne",
+    "ground cayenne"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 318,
+    "protein": 12,
+    "fat": 17,
+    "satFat": 3.3,
+    "carbs": 57,
+    "fiber": 27,
+    "sugar": 10,
+    "sodium": 30
+   },
+   "gramsPerCup": 86,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "red-pepper-flakes",
+    "hot-sauce"
+   ],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "celery-salt",
+   "name": "celery salt",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 40,
+    "protein": 1.5,
+    "fat": 2,
+    "satFat": 0.1,
+    "carbs": 6,
+    "fiber": 1.5,
+    "sugar": 0.3,
+    "sodium": 30000
+   },
+   "gramsPerCup": 280,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "celery-seed",
+    "salt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 4,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "celery-seed",
+   "name": "celery seed",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 392,
+    "protein": 18,
+    "fat": 25,
+    "satFat": 2.2,
+    "carbs": 41,
+    "fiber": 12,
+    "sugar": 0.7,
+    "sodium": 160
+   },
+   "gramsPerCup": 112,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "celery-salt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "chili-powder",
+   "name": "chili powder",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 282,
+    "protein": 13.5,
+    "fat": 14,
+    "satFat": 2.5,
+    "carbs": 50,
+    "fiber": 35,
+    "sugar": 7,
+    "sodium": 1640
+   },
+   "gramsPerCup": 130,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "chili-seasoning",
+   "name": "chili seasoning mix",
+   "aliases": [
+    "chili mix",
+    "chili packet"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 300,
+    "protein": 8,
+    "fat": 6,
+    "satFat": 1,
+    "carbs": 55,
+    "fiber": 12,
+    "sugar": 8,
+    "sodium": 6500
+   },
+   "gramsPerCup": 130,
+   "countUnits": {
+    "packet": 35
+   },
+   "allergens": [],
+   "subs": [
+    "chili-powder",
+    "taco-seasoning"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "chili-lime",
+   "name": "chili-lime seasoning",
+   "aliases": [
+    "tajin",
+    "tajín"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 100,
+    "protein": 2,
+    "fat": 1,
+    "satFat": 0.2,
+    "carbs": 20,
+    "fiber": 6,
+    "sugar": 0,
+    "sodium": 19000
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 3.5,
+    "qty": 5,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "chipotle-powder",
+   "name": "chipotle chili powder",
+   "aliases": [
+    "ground chipotle",
+    "chipotle powder"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 320,
+    "protein": 12,
+    "fat": 14,
+    "satFat": 2.5,
+    "carbs": 56,
+    "fiber": 30,
+    "sugar": 10,
+    "sodium": 90
+   },
+   "gramsPerCup": 128,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "smoked-paprika",
+    "cayenne"
+   ],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 14.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "red-pepper-flakes",
+   "name": "crushed red pepper",
+   "aliases": [
+    "red pepper flakes",
+    "chili flakes"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 318,
+    "protein": 12,
+    "fat": 17,
+    "satFat": 3.3,
+    "carbs": 57,
+    "fiber": 27,
+    "sugar": 10,
+    "sodium": 30
+   },
+   "gramsPerCup": 86,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cayenne"
+   ],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "curry-powder",
+   "name": "curry powder",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 325,
+    "protein": 14,
+    "fat": 14,
+    "satFat": 2.2,
+    "carbs": 56,
+    "fiber": 53,
+    "sugar": 2.8,
+    "sodium": 52
+   },
+   "gramsPerCup": 96,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "dehydrated-onion",
+   "name": "dehydrated minced onion",
+   "aliases": [
+    "dehydrated onion",
+    "dried minced onion",
+    "minced onion",
+    "onion flakes"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 349,
+    "protein": 9,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 83,
+    "fiber": 9,
+    "sugar": 37,
+    "sodium": 21
+   },
+   "gramsPerCup": 67,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "yellow-onion",
+    "onion-powder"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "About 1 tbsp equals 1/4 cup fresh onion.",
+   "form": {
+    "family": "onion",
+    "qty": 0.25,
+    "unit": "cup"
+   }
+  },
+  {
+   "id": "dried-basil",
+   "name": "dried basil",
+   "aliases": [
+    "basil"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 233,
+    "protein": 23,
+    "fat": 4,
+    "satFat": 0.2,
+    "carbs": 48,
+    "fiber": 38,
+    "sugar": 1.7,
+    "sodium": 76
+   },
+   "gramsPerCup": 48,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "basil",
+    "italian-seasoning"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "basil",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "dried-dill",
+   "name": "dried dill",
+   "aliases": [
+    "dill weed"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 253,
+    "protein": 20,
+    "fat": 4.4,
+    "satFat": 0.2,
+    "carbs": 56,
+    "fiber": 14,
+    "sugar": 0,
+    "sodium": 208
+   },
+   "gramsPerCup": 48,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "dill"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "dill",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "marjoram",
+   "name": "dried marjoram",
+   "aliases": [
+    "marjoram"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 271,
+    "protein": 12.7,
+    "fat": 7,
+    "satFat": 0.5,
+    "carbs": 60,
+    "fiber": 40,
+    "sugar": 4,
+    "sodium": 77
+   },
+   "gramsPerCup": 28,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "oregano"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 12.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "oregano",
+   "name": "dried oregano",
+   "aliases": [
+    "oregano"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 265,
+    "protein": 9,
+    "fat": 4.3,
+    "satFat": 1.6,
+    "carbs": 69,
+    "fiber": 43,
+    "sugar": 4,
+    "sodium": 25
+   },
+   "gramsPerCup": 48,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "italian-seasoning"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "oregano",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "dried-parsley",
+   "name": "dried parsley",
+   "aliases": [
+    "parsley flakes"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 292,
+    "protein": 27,
+    "fat": 5.5,
+    "satFat": 1.4,
+    "carbs": 51,
+    "fiber": 27,
+    "sugar": 7,
+    "sodium": 452
+   },
+   "gramsPerCup": 32,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "parsley"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "parsley",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "rosemary",
+   "name": "dried rosemary",
+   "aliases": [
+    "rosemary"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 331,
+    "protein": 4.9,
+    "fat": 15,
+    "satFat": 7.4,
+    "carbs": 64,
+    "fiber": 43,
+    "sugar": 0,
+    "sodium": 50
+   },
+   "gramsPerCup": 58,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "thyme"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 12.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "rosemary",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "dried-sage",
+   "name": "dried sage",
+   "aliases": [
+    "sage",
+    "rubbed sage",
+    "ground sage"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 315,
+    "protein": 10.6,
+    "fat": 12.8,
+    "satFat": 7,
+    "carbs": 61,
+    "fiber": 40,
+    "sugar": 1.7,
+    "sodium": 11
+   },
+   "gramsPerCup": 32,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "poultry-seasoning",
+    "fresh-sage"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 12.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "sage",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "thyme",
+   "name": "dried thyme",
+   "aliases": [
+    "thyme"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 276,
+    "protein": 9,
+    "fat": 7.4,
+    "satFat": 2.7,
+    "carbs": 64,
+    "fiber": 37,
+    "sugar": 1.7,
+    "sodium": 55
+   },
+   "gramsPerCup": 46,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "italian-seasoning"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 12.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "thyme",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "mustard-powder",
+   "name": "dry mustard",
+   "aliases": [
+    "mustard powder",
+    "ground mustard"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 508,
+    "protein": 26,
+    "fat": 36,
+    "satFat": 2,
+    "carbs": 28,
+    "fiber": 12,
+    "sugar": 7,
+    "sodium": 13
+   },
+   "gramsPerCup": 100,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "yellow-mustard"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "mustard",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "everything-seasoning",
+   "name": "everything bagel seasoning",
+   "aliases": [
+    "everything bagel"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 450,
+    "protein": 15,
+    "fat": 35,
+    "satFat": 5,
+    "carbs": 25,
+    "fiber": 10,
+    "sugar": 1,
+    "sodium": 9000
+   },
+   "gramsPerCup": 140,
+   "countUnits": {},
+   "allergens": [
+    "sesame"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 2.3,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "fennel-seed",
+   "name": "fennel seed",
+   "aliases": [
+    "fennel seeds"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 345,
+    "protein": 15.8,
+    "fat": 14.9,
+    "satFat": 0.5,
+    "carbs": 52,
+    "fiber": 40,
+    "sugar": 0,
+    "sodium": 88
+   },
+   "gramsPerCup": 92,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "four-pepper",
+   "name": "four-pepper blend",
+   "aliases": [
+    "four pepper blend",
+    "peppercorn medley",
+    "pepper blend"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 251,
+    "protein": 10,
+    "fat": 3.3,
+    "satFat": 1.4,
+    "carbs": 64,
+    "fiber": 25,
+    "sugar": 0.6,
+    "sodium": 20
+   },
+   "gramsPerCup": 110,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "black-pepper"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "pepper",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "garam-masala",
+   "name": "garam masala",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 330,
+    "protein": 15,
+    "fat": 15,
+    "satFat": 2,
+    "carbs": 45,
+    "fiber": 30,
+    "sugar": 2,
+    "sodium": 90
+   },
+   "gramsPerCup": 96,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "curry-powder"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 14.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "garlic-powder",
+   "name": "garlic powder",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 331,
+    "protein": 17,
+    "fat": 0.7,
+    "satFat": 0.2,
+    "carbs": 73,
+    "fiber": 9,
+    "sugar": 2.4,
+    "sodium": 60
+   },
+   "gramsPerCup": 149,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "garlic"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "garlic",
+    "qty": 0.125,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "garlic-salt",
+   "name": "garlic salt",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 70,
+    "protein": 3,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 15,
+    "fiber": 2,
+    "sugar": 0.5,
+    "sodium": 31000
+   },
+   "gramsPerCup": 280,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "garlic-powder",
+    "salt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 9,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "About ¾ salt — cut other salt when you use it."
+  },
+  {
+   "id": "granulated-garlic",
+   "name": "granulated garlic",
+   "aliases": [
+    "garlic granules"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 331,
+    "protein": 17,
+    "fat": 0.7,
+    "satFat": 0.2,
+    "carbs": 73,
+    "fiber": 9,
+    "sugar": 2.4,
+    "sodium": 60
+   },
+   "gramsPerCup": 160,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "garlic-powder"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "garlic",
+    "qty": 0.25,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "allspice",
+   "name": "ground allspice",
+   "aliases": [
+    "allspice"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 263,
+    "protein": 6,
+    "fat": 8.7,
+    "satFat": 2.5,
+    "carbs": 72,
+    "fiber": 22,
+    "sugar": 0,
+    "sodium": 77
+   },
+   "gramsPerCup": 96,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cinnamon"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 14.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cardamom",
+   "name": "ground cardamom",
+   "aliases": [
+    "cardamom"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 311,
+    "protein": 11,
+    "fat": 6.7,
+    "satFat": 0.7,
+    "carbs": 68,
+    "fiber": 28,
+    "sugar": 0,
+    "sodium": 18
+   },
+   "gramsPerCup": 96,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 30.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cinnamon",
+   "name": "ground cinnamon",
+   "aliases": [
+    "cinnamon"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 247,
+    "protein": 4,
+    "fat": 1.2,
+    "satFat": 0.3,
+    "carbs": 81,
+    "fiber": 53,
+    "sugar": 2.2,
+    "sodium": 10
+   },
+   "gramsPerCup": 125,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cloves",
+   "name": "ground cloves",
+   "aliases": [
+    "cloves"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 274,
+    "protein": 6,
+    "fat": 13,
+    "satFat": 4,
+    "carbs": 66,
+    "fiber": 34,
+    "sugar": 2.4,
+    "sodium": 277
+   },
+   "gramsPerCup": 100,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 16.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "coriander",
+   "name": "ground coriander",
+   "aliases": [
+    "coriander"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 298,
+    "protein": 12,
+    "fat": 17.8,
+    "satFat": 1,
+    "carbs": 55,
+    "fiber": 42,
+    "sugar": 0,
+    "sodium": 35
+   },
+   "gramsPerCup": 80,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cumin"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cumin",
+   "name": "ground cumin",
+   "aliases": [
+    "cumin"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 375,
+    "protein": 18,
+    "fat": 22,
+    "satFat": 1.5,
+    "carbs": 44,
+    "fiber": 11,
+    "sugar": 2.3,
+    "sodium": 168
+   },
+   "gramsPerCup": 101,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 12.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "cumin",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "ground-ginger",
+   "name": "ground ginger",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 335,
+    "protein": 9,
+    "fat": 4.2,
+    "satFat": 2.6,
+    "carbs": 72,
+    "fiber": 14,
+    "sugar": 3.4,
+    "sodium": 27
+   },
+   "gramsPerCup": 86,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "ginger"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "ginger",
+    "qty": 0.25,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "nutmeg",
+   "name": "ground nutmeg",
+   "aliases": [
+    "nutmeg"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 525,
+    "protein": 5.8,
+    "fat": 36,
+    "satFat": 26,
+    "carbs": 49,
+    "fiber": 21,
+    "sugar": 3,
+    "sodium": 16
+   },
+   "gramsPerCup": 112,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 16.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "turmeric",
+   "name": "ground turmeric",
+   "aliases": [
+    "turmeric"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 312,
+    "protein": 9.7,
+    "fat": 3.3,
+    "satFat": 1.8,
+    "carbs": 67,
+    "fiber": 23,
+    "sugar": 3.2,
+    "sodium": 27
+   },
+   "gramsPerCup": 144,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "herbes-de-provence",
+   "name": "herbes de Provence",
+   "aliases": [
+    "herbs de provence",
+    "french herbs"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 270,
+    "protein": 9,
+    "fat": 6,
+    "satFat": 2,
+    "carbs": 64,
+    "fiber": 38,
+    "sugar": 2,
+    "sodium": 40
+   },
+   "gramsPerCup": 48,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "italian-seasoning",
+    "thyme"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 12.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "italian-dressing-mix",
+   "name": "Italian dressing mix",
+   "aliases": [
+    "italian seasoning packet"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 220,
+    "protein": 1,
+    "fat": 1,
+    "satFat": 0.1,
+    "carbs": 50,
+    "fiber": 2,
+    "sugar": 25,
+    "sodium": 17000
+   },
+   "gramsPerCup": 130,
+   "countUnits": {
+    "packet": 18
+   },
+   "allergens": [],
+   "subs": [
+    "italian-seasoning"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "italian-seasoning",
+   "name": "Italian seasoning",
+   "aliases": [
+    "italian herbs"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 270,
+    "protein": 9,
+    "fat": 4,
+    "satFat": 1.5,
+    "carbs": 65,
+    "fiber": 40,
+    "sugar": 3,
+    "sodium": 30
+   },
+   "gramsPerCup": 48,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "oregano"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "jerk-seasoning",
+   "name": "jerk seasoning",
+   "aliases": [
+    "jamaican jerk"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 250,
+    "protein": 6,
+    "fat": 6,
+    "satFat": 1,
+    "carbs": 50,
+    "fiber": 14,
+    "sugar": 15,
+    "sodium": 12000
+   },
+   "gramsPerCup": 130,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 5.0,
+    "qty": 4,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "kosher-salt",
+   "name": "kosher salt",
+   "aliases": [
+    "diamond crystal",
+    "morton kosher"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 0,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 38758
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "salt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 3,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Coarser than table salt: about 1½ tsp kosher = 1 tsp table salt.",
+   "form": {
+    "family": "salt",
+    "qty": 1.5,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "lemon-pepper",
+   "name": "lemon pepper seasoning",
+   "aliases": [
+    "lemon pepper"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 150,
+    "protein": 4,
+    "fat": 2,
+    "satFat": 0.4,
+    "carbs": 32,
+    "fiber": 8,
+    "sugar": 4,
+    "sodium": 20000
+   },
+   "gramsPerCup": 160,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 4,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "mexican-oregano",
+   "name": "Mexican oregano",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 265,
+    "protein": 9,
+    "fat": 4.3,
+    "satFat": 1.6,
+    "carbs": 69,
+    "fiber": 43,
+    "sugar": 4,
+    "sodium": 25
+   },
+   "gramsPerCup": 48,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "oregano"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 14.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "oregano",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "msg",
+   "name": "MSG",
+   "aliases": [
+    "msg",
+    "accent",
+    "monosodium glutamate"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 0,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 12280
+   },
+   "gramsPerCup": 192,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "salt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 4.5,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "About a third of the sodium of salt."
+  },
+  {
+   "id": "onion-powder",
+   "name": "onion powder",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 341,
+    "protein": 10,
+    "fat": 1,
+    "satFat": 0.2,
+    "carbs": 79,
+    "fiber": 15,
+    "sugar": 6.6,
+    "sodium": 73
+   },
+   "gramsPerCup": 115,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "dehydrated-onion"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "onion",
+    "qty": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "id": "onion-salt",
+   "name": "onion salt",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 70,
+    "protein": 2,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 15,
+    "fiber": 2,
+    "sugar": 4,
+    "sodium": 30000
+   },
+   "gramsPerCup": 280,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "onion-powder",
+    "salt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "paprika",
+   "name": "paprika",
+   "aliases": [
+    "sweet paprika"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 282,
+    "protein": 14,
+    "fat": 13,
+    "satFat": 2.1,
+    "carbs": 54,
+    "fiber": 35,
+    "sugar": 10,
+    "sodium": 68
+   },
+   "gramsPerCup": 110,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "smoked-paprika"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "poultry-seasoning",
+   "name": "poultry seasoning",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 307,
+    "protein": 9.6,
+    "fat": 7.5,
+    "satFat": 3.6,
+    "carbs": 66,
+    "fiber": 11,
+    "sugar": 3,
+    "sodium": 27
+   },
+   "gramsPerCup": 60,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "dried-sage",
+    "thyme"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 4,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "pumpkin-pie-spice",
+   "name": "pumpkin pie spice",
+   "aliases": [
+    "apple pie spice"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 342,
+    "protein": 5.8,
+    "fat": 12.6,
+    "satFat": 6.5,
+    "carbs": 69,
+    "fiber": 15,
+    "sugar": 7,
+    "sodium": 52
+   },
+   "gramsPerCup": 110,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cinnamon"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 14.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "ranch-mix",
+   "name": "ranch seasoning mix",
+   "aliases": [
+    "ranch packet",
+    "dry ranch"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 300,
+    "protein": 5,
+    "fat": 2,
+    "satFat": 0.5,
+    "carbs": 64,
+    "fiber": 2,
+    "sugar": 8,
+    "sodium": 8000
+   },
+   "gramsPerCup": 130,
+   "countUnits": {
+    "packet": 28
+   },
+   "allergens": [
+    "milk"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "salt",
+   "name": "salt",
+   "aliases": [
+    "table salt",
+    "sea salt"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 0,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 38758
+   },
+   "gramsPerCup": 288,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 26,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "staple": true,
+   "form": {
+    "family": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "sazon",
+   "name": "sazón seasoning",
+   "aliases": [
+    "sazon",
+    "sazón"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 50,
+    "protein": 2,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 10,
+    "fiber": 2,
+    "sugar": 0,
+    "sodium": 28000
+   },
+   "gramsPerCup": 250,
+   "countUnits": {
+    "packet": 5
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 8,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "old-bay",
+   "name": "seafood seasoning",
+   "aliases": [
+    "old bay"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 220,
+    "protein": 8,
+    "fat": 6,
+    "satFat": 0.5,
+    "carbs": 42,
+    "fiber": 12,
+    "sugar": 2,
+    "sodium": 23000
+   },
+   "gramsPerCup": 130,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cajun-seasoning"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 6,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "seasoned-salt",
+   "name": "seasoned salt",
+   "aliases": [
+    "lawry's",
+    "season salt"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 100,
+    "protein": 3,
+    "fat": 1,
+    "satFat": 0.2,
+    "carbs": 20,
+    "fiber": 3,
+    "sugar": 4,
+    "sodium": 27000
+   },
+   "gramsPerCup": 260,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "salt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "sesame-seeds",
+   "name": "sesame seeds",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 573,
+    "protein": 18,
+    "fat": 50,
+    "satFat": 7,
+    "carbs": 23,
+    "fiber": 12,
+    "sugar": 0.3,
+    "sodium": 11
+   },
+   "gramsPerCup": 144,
+   "countUnits": {},
+   "allergens": [
+    "sesame"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "smoked-paprika",
+   "name": "smoked paprika",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 282,
+    "protein": 14,
+    "fat": 13,
+    "satFat": 2.1,
+    "carbs": 54,
+    "fiber": 35,
+    "sugar": 10,
+    "sodium": 68
+   },
+   "gramsPerCup": 110,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "paprika"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 12.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "smoked-salt",
+   "name": "smoked salt",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 0,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 38000
+   },
+   "gramsPerCup": 288,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "salt",
+    "liquid-smoke"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 4,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "steak-seasoning",
+   "name": "steak seasoning",
+   "aliases": [
+    "montreal steak seasoning",
+    "grill seasoning"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 150,
+    "protein": 5,
+    "fat": 2,
+    "satFat": 0.3,
+    "carbs": 30,
+    "fiber": 7,
+    "sugar": 2,
+    "sodium": 18000
+   },
+   "gramsPerCup": 140,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "seasoned-salt"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "taco-seasoning",
+   "name": "taco seasoning",
+   "aliases": [
+    "taco seasoning mix"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 325,
+    "protein": 6,
+    "fat": 5,
+    "satFat": 1,
+    "carbs": 60,
+    "fiber": 10,
+    "sugar": 10,
+    "sodium": 7000
+   },
+   "gramsPerCup": 130,
+   "countUnits": {
+    "packet": 28
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "white-pepper",
+   "name": "white pepper",
+   "aliases": [],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 296,
+    "protein": 10,
+    "fat": 2.1,
+    "satFat": 0.6,
+    "carbs": 69,
+    "fiber": 26,
+    "sugar": 0,
+    "sodium": 5
+   },
+   "gramsPerCup": 115,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "black-pepper"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 16.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "pepper",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  },
+  {
+   "id": "cumin-seed",
+   "name": "whole cumin seed",
+   "aliases": [
+    "cumin seeds"
+   ],
+   "category": "spices & seasonings",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 375,
+    "protein": 18,
+    "fat": 22,
+    "satFat": 1.5,
+    "carbs": 44,
+    "fiber": 11,
+    "sugar": 2.3,
+    "sodium": 168
+   },
+   "gramsPerCup": 96,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cumin"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "cumin",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  }
+ ]
+}

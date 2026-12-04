@@ -107,7 +107,7 @@ export async function render(main, [id]) {
     <label class="field"><span>Prep / note</span><input type="text" name="prep" value="${esc([i.prep, i.note].filter(Boolean).join(' — '))}" placeholder="diced"></label>
     <div class="row" style="gap:.2rem"><button type="button" class="btn small icon" data-up="${n}" aria-label="Move ${esc(i.name || 'ingredient')} up">↑</button><button type="button" class="btn small icon" data-del="${n}" aria-label="Remove ${esc(i.name || 'ingredient')}">${icon('trash')}</button></div>
     <label class="field"><span>Group</span><select name="group">${opt(GROUPS, i.group || 'base')}</select></label>
-    <div class="row"><label class="check"><input type="checkbox" name="optional" ${i.optional ? 'checked' : ''}><span>Optional</span></label><label class="check"><input type="checkbox" name="maybe" ${i.maybe ? 'checked' : ''}><span>Not sure I used it</span></label></div>
+    <div class="row"><label class="check"><input type="checkbox" name="optional" ${i.optional ? 'checked' : ''}><span>Optional</span></label><label class="check"><input type="checkbox" name="maybe" ${i.maybe ? 'checked' : ''}><span>Not sure I used it</span></label><label class="check"><input type="checkbox" name="exactForm" ${i.exactForm ? 'checked' : ''}><span>This exact form only</span></label></div>
   </div>`;
   const stepRow = (s, n) => `<div class="editor-step" data-s="${n}"><label class="field"><span>Step ${n + 1}</span><textarea name="text" rows="2">${esc(s.text)}</textarea></label><label class="field"><span>Timer (min)</span><input type="number" inputmode="decimal" name="timerMin" value="${s.timerMin ?? ''}"></label><div class="row" style="gap:.2rem;padding-top:1.6rem"><button type="button" class="btn small icon" data-sup="${n}" aria-label="Move step ${n + 1} up">↑</button><button type="button" class="btn small icon" data-sdel="${n}" aria-label="Remove step ${n + 1}">${icon('trash')}</button></div></div>`;
   const varRow = (v, n, kind) => `<div class="editor-step" data-${kind}="${n}"><label class="field"><span>${kind === 'v' ? 'Variation' : 'Remix'} name</span><input type="text" name="vname" value="${esc(v.name)}"></label><label class="field"><span>${kind === 'v' ? 'What to change' : 'How to make it'}</span><textarea name="vtext" rows="2">${esc(v.change || v.howTo || '')}</textarea></label><div class="row" style="padding-top:1.6rem">${kind === 'v' ? `<label class="check"><input type="checkbox" name="tested" ${v.tested ? 'checked' : ''}><span>Tested</span></label>` : ''}<button type="button" class="btn small icon" data-${kind}del="${n}" aria-label="Remove">${icon('trash')}</button></div></div>`;
@@ -122,7 +122,7 @@ export async function render(main, [id]) {
       const rg = parseRange(g('qty').value);
       const prepNote = g('prep').value.split(' — ');
       const name = g('name').value.trim();
-      return { ...old, id: 'i' + (n + 1), name, ref: name === old.name && old.ref ? old.ref : resolveRef(name, S.catalog), qty: rg.min, qtyMax: rg.max, unit: g('unit').value, confidence: rg.min == null && rg.max == null ? 'unknown' : g('confidence').value === 'unknown' ? 'approx' : g('confidence').value, prep: prepNote[0] || '', note: prepNote.slice(1).join(' — '), group: g('group').value, optional: g('optional').checked, maybe: g('maybe').checked, substitutes: old.substitutes || [] };
+      return { ...old, id: 'i' + (n + 1), name, ref: name === old.name && old.ref ? old.ref : resolveRef(name, S.catalog), qty: rg.min, qtyMax: rg.max, unit: g('unit').value, confidence: rg.min == null && rg.max == null ? 'unknown' : g('confidence').value === 'unknown' ? 'approx' : g('confidence').value, prep: prepNote[0] || '', note: prepNote.slice(1).join(' — '), group: g('group').value, optional: g('optional').checked, maybe: g('maybe').checked, exactForm: g('exactForm').checked, substitutes: old.substitutes || [] };
     });
     r.steps = $$('[data-s]', main).map((row, n) => ({ id: 's' + (n + 1), text: row.querySelector('[name="text"]').value.trim(), timerMin: parseFloat(row.querySelector('[name="timerMin"]').value) || null }));
     r.variations = $$('[data-v]', main).map(row => ({ name: row.querySelector('[name="vname"]').value, change: row.querySelector('[name="vtext"]').value, tested: row.querySelector('[name="tested"]').checked }));
@@ -208,9 +208,10 @@ export function guessGroup(name) {
   const ref = resolveRef(name, S.catalog);
   const it = ref && S.catalog.byId.get(ref);
   if (!it) return 'base';
-  if (it.category === 'meat' || it.id === 'egg' || it.id === 'tofu') return 'protein';
-  if (it.category === 'spices') return 'spice';
+  if (it.category === 'meat & seafood' || it.id === 'egg' || it.id === 'tofu') return 'protein';
+  if (it.category === 'spices & seasonings') return 'spice';
   if (['produce', 'frozen'].includes(it.category)) return 'veg';
+  if (it.category === 'beans & legumes' || it.category === 'pasta & grains') return 'base';
   if (/broth|water|milk|cream/.test(it.id) || it.id === 'chicken-base' || it.id === 'beef-base') return 'liquid';
   if (/juice|vinegar|honey|sauce/.test(it.id)) return 'finish';
   return 'base';

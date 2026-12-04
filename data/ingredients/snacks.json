@@ -1,0 +1,611 @@
+{
+ "aisle": "snacks",
+ "items": [
+  {
+   "id": "almonds",
+   "name": "almonds",
+   "aliases": [
+    "sliced almonds",
+    "slivered almonds"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 579,
+    "protein": 21,
+    "fat": 50,
+    "satFat": 3.8,
+    "carbs": 22,
+    "fiber": 12.5,
+    "sugar": 4.4,
+    "sodium": 1
+   },
+   "gramsPerCup": 143,
+   "countUnits": {},
+   "allergens": [
+    "treenut"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "bagel-chips",
+   "name": "bagel chips",
+   "aliases": [],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 450,
+    "protein": 11,
+    "fat": 16,
+    "satFat": 2,
+    "carbs": 66,
+    "fiber": 3,
+    "sugar": 4,
+    "sodium": 800
+   },
+   "gramsPerCup": 35,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [
+    "croutons"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 6,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "crackers",
+   "name": "butter crackers",
+   "aliases": [
+    "ritz",
+    "crackers",
+    "round crackers"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 500,
+    "protein": 7,
+    "fat": 25,
+    "satFat": 7,
+    "carbs": 62,
+    "fiber": 2,
+    "sugar": 8,
+    "sodium": 800
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 3.2
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 13.7,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "corn-chex",
+   "name": "Corn Chex cereal",
+   "aliases": [
+    "corn chex",
+    "corn cereal squares"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 360,
+    "protein": 6,
+    "fat": 1.3,
+    "satFat": 0.3,
+    "carbs": 85,
+    "fiber": 2,
+    "sugar": 10,
+    "sodium": 900
+   },
+   "gramsPerCup": 30,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "graham-crackers",
+   "name": "graham crackers",
+   "aliases": [],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 430,
+    "protein": 6.7,
+    "fat": 10.6,
+    "satFat": 1.6,
+    "carbs": 77,
+    "fiber": 3.4,
+    "sugar": 24,
+    "sodium": 460
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 14
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 14.4,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "granola-bars",
+   "name": "granola bars",
+   "aliases": [
+    "granola bar"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 471,
+    "protein": 10,
+    "fat": 20,
+    "satFat": 2.5,
+    "carbs": 64,
+    "fiber": 5,
+    "sugar": 29,
+    "sodium": 300
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 24
+   },
+   "allergens": [
+    "treenut"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 12,
+    "unit": "whole",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "oyster-crackers",
+   "name": "oyster crackers",
+   "aliases": [
+    "soup crackers"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 421,
+    "protein": 9.5,
+    "fat": 8.6,
+    "satFat": 2,
+    "carbs": 74,
+    "fiber": 2.9,
+    "sugar": 1.3,
+    "sodium": 940
+   },
+   "gramsPerCup": 45,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [
+    "saltines"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 9,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "peanuts",
+   "name": "peanuts",
+   "aliases": [
+    "roasted peanuts",
+    "dry roasted peanuts"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 567,
+    "protein": 26,
+    "fat": 49,
+    "satFat": 6.3,
+    "carbs": 16,
+    "fiber": 8.5,
+    "sugar": 4.7,
+    "sodium": 18
+   },
+   "gramsPerCup": 146,
+   "countUnits": {},
+   "allergens": [
+    "peanut"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "popcorn-kernels",
+   "name": "popcorn kernels",
+   "aliases": [
+    "popcorn"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 387,
+    "protein": 13,
+    "fat": 4.5,
+    "satFat": 0.6,
+    "carbs": 78,
+    "fiber": 15,
+    "sugar": 0.9,
+    "sodium": 8
+   },
+   "gramsPerCup": 192,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 30,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "pork-rinds",
+   "name": "pork rinds",
+   "aliases": [
+    "chicharrones"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 544,
+    "protein": 61,
+    "fat": 31,
+    "satFat": 11,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 1820
+   },
+   "gramsPerCup": 15,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 3.5,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "potato-chips",
+   "name": "potato chips",
+   "aliases": [
+    "chips"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 536,
+    "protein": 7,
+    "fat": 35,
+    "satFat": 3.1,
+    "carbs": 53,
+    "fiber": 4.4,
+    "sugar": 0.3,
+    "sodium": 525
+   },
+   "gramsPerCup": 20,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "pretzels",
+   "name": "pretzels",
+   "aliases": [
+    "pretzel twists",
+    "pretzel sticks"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 380,
+    "protein": 10,
+    "fat": 2.8,
+    "satFat": 0.4,
+    "carbs": 80,
+    "fiber": 3,
+    "sugar": 2.8,
+    "sodium": 1240
+   },
+   "gramsPerCup": 40,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "rice-cakes",
+   "name": "rice cakes",
+   "aliases": [],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 387,
+    "protein": 8.2,
+    "fat": 2.8,
+    "satFat": 0.6,
+    "carbs": 81,
+    "fiber": 4.2,
+    "sugar": 0.9,
+    "sodium": 30
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 9
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 14,
+    "unit": "whole",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "rice-chex",
+   "name": "Rice Chex cereal",
+   "aliases": [
+    "rice chex",
+    "rice cereal squares"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 370,
+    "protein": 6,
+    "fat": 1,
+    "satFat": 0.2,
+    "carbs": 85,
+    "fiber": 1,
+    "sugar": 8,
+    "sodium": 925
+   },
+   "gramsPerCup": 27,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "saltines",
+   "name": "saltine crackers",
+   "aliases": [
+    "saltines",
+    "soda crackers"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 421,
+    "protein": 9.5,
+    "fat": 8.6,
+    "satFat": 2,
+    "carbs": 74,
+    "fiber": 2.9,
+    "sugar": 1.3,
+    "sodium": 940
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 3
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "sunflower-seeds",
+   "name": "sunflower seeds",
+   "aliases": [],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 584,
+    "protein": 21,
+    "fat": 51,
+    "satFat": 4.5,
+    "carbs": 20,
+    "fiber": 8.6,
+    "sugar": 2.6,
+    "sodium": 9
+   },
+   "gramsPerCup": 140,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "tortilla-chips",
+   "name": "tortilla chips",
+   "aliases": [
+    "corn chips"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 489,
+    "protein": 7,
+    "fat": 23,
+    "satFat": 3.3,
+    "carbs": 64,
+    "fiber": 5.3,
+    "sugar": 1,
+    "sodium": 340
+   },
+   "gramsPerCup": 28,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 13,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "trail-mix",
+   "name": "trail mix",
+   "aliases": [],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 462,
+    "protein": 13.8,
+    "fat": 29,
+    "satFat": 5.5,
+    "carbs": 45,
+    "fiber": 4,
+    "sugar": 30,
+    "sodium": 229
+   },
+   "gramsPerCup": 150,
+   "countUnits": {},
+   "allergens": [
+    "peanut",
+    "treenut"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 26,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "wheat-chex",
+   "name": "Wheat Chex cereal",
+   "aliases": [
+    "wheat chex",
+    "wheat cereal squares"
+   ],
+   "category": "snacks",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 340,
+    "protein": 9,
+    "fat": 2,
+    "satFat": 0.4,
+    "carbs": 80,
+    "fiber": 10,
+    "sugar": 12,
+    "sodium": 600
+   },
+   "gramsPerCup": 62,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 14,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  }
+ ]
+}

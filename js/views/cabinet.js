@@ -6,7 +6,7 @@ import { fmtNum } from '../units.js';
 import { ZONES, emptyState, setTopActions } from './common.js';
 import { go } from '../app.js';
 
-const AISLES = ['produce', 'meat', 'dairy', 'frozen', 'canned', 'dry goods', 'pasta & grains', 'baking', 'condiments & sauces', 'oils & vinegars', 'spices', 'snacks', 'other'];
+const aisles = () => S.aisles.length ? S.aisles : ['other'];
 const zoneName = z => (ZONES.find(x => x[0] === z) || [z, z])[1];
 
 export async function render(main, [zone]) {
@@ -42,11 +42,11 @@ export async function render(main, [zone]) {
         ${zone === 'preserved' || zone === 'all' ? `<button class="btn small" data-addjar>${icon('jar')}<span>Add something I preserved</span></button>` : ''}
       </div>
       ${tiers.length ? `<details class="card" ${S.cabinet.length ? 'open' : ''}><summary>What can I make?</summary>
-        ${['now', 'one', 'two'].map(t => { const list = tiers.filter(x => x.mk && x.mk.tier === t); return list.length ? `<div class="tier"><h3 class="group-h">${TIER_LABEL[t]} (${list.length})</h3><ul class="list">${list.map(x => `<li><a href="#/recipe/${encodeURIComponent(x.r.id)}"><b>${esc(x.r.title)}</b></a>${x.mk.missing.length ? `<br><span class="small muted">Need: ${esc(x.mk.missing.map(i => i.name).join(', '))}</span>` : ''}${x.mk.subs.length ? `<br><span class="small muted">Swap: ${esc(x.mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}${x.mk.minorMissing.length ? `<br><span class="small muted">Check seasonings: ${esc(x.mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}</li>`).join('')}</ul></div>` : ''; }).join('') || '<p class="muted">Nothing is close yet — add a few more staples.</p>'}
+        ${['now', 'swap', 'one', 'two'].map(t => { const list = tiers.filter(x => x.mk && x.mk.tier === t); return list.length ? `<div class="tier"><h3 class="group-h">${TIER_LABEL[t]} (${list.length})</h3><ul class="list">${list.map(x => `<li><a href="#/recipe/${encodeURIComponent(x.r.id)}"><b>${esc(x.r.title)}</b></a>${x.mk.missing.length ? `<br><span class="small muted">Need: ${esc(x.mk.missing.map(i => i.name).join(', '))}</span>` : ''}${x.mk.forms.length ? `<br><span class="small muted">Using what you have: ${esc(x.mk.forms.map(f => `${f.item.name}${f.amount ? ' (' + f.amount + ')' : ''} for ${f.ing.name}`).join('; '))}</span>` : ''}${x.mk.subs.length ? `<br><span class="small muted">Swap: ${esc(x.mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}${x.mk.minorMissing.length ? `<br><span class="small muted">Check seasonings: ${esc(x.mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}</li>`).join('')}</ul></div>` : ''; }).join('') || '<p class="muted">Nothing is close yet — add a few more staples.</p>'}
       </details>` : ''}
       ${meals.length ? `<section class="card" style="margin-top:1rem" aria-labelledby="meals-h"><h2 id="meals-h">${icon('bowl')} Ready-made meals</h2>
         ${meals.sort((a, b) => (a.useBy || 'z').localeCompare(b.useBy || 'z')).map(c => mealRow(c)).join('')}</section>` : ''}
-      ${stock.length ? AISLES.filter(a => byAisle[a]).map(a => `<section class="card" style="margin-top:1rem" aria-labelledby="a-${a.replace(/\W/g, '')}"><h2 id="a-${a.replace(/\W/g, '')}" style="text-transform:capitalize">${esc(a)}</h2>${byAisle[a].sort((x, y) => x.name.localeCompare(y.name)).map(c => itemRow(c, precise)).join('')}</section>`).join('') : ''}
+      ${stock.length ? aisles().filter(a => byAisle[a]).map(a => `<section class="card" style="margin-top:1rem" aria-labelledby="a-${a.replace(/\W/g, '')}"><h2 id="a-${a.replace(/\W/g, '')}" style="text-transform:capitalize">${esc(a)}</h2>${byAisle[a].sort((x, y) => x.name.localeCompare(y.name)).map(c => itemRow(c, precise)).join('')}</section>`).join('') : ''}
       ${!items.length ? emptyState('cabinet', zone === 'all' ? 'Your cabinet is empty' : `Nothing in the ${zoneName(zone).toLowerCase()}`, 'Quick-add items above, or stock up from a checklist of common ingredients.') : ''}`;
   };
   const mealRow = c => {
@@ -154,8 +154,9 @@ async function stockUp(zone) {
   for (const i of S.catalog.items) { if (i.id === 'water') continue; if (zone !== 'all' && zone !== 'leftovers' && i.storage !== zone) continue; (byCat[i.category] = byCat[i.category] || []).push(i); }
   const res = await openDialog({
     title: 'Stock up', wide: true,
-    body: `<p class="small muted">Check what you have. Items already in your cabinet are checked.</p>` + AISLES.filter(a => byCat[a]).map(a => `<fieldset style="margin-bottom:.75rem"><legend style="text-transform:capitalize">${esc(a)}</legend><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 .75rem">${byCat[a].map(i => `<label class="check"><input type="checkbox" name="i" value="${i.id}" ${stockOf(i.id) ? 'checked' : ''}><span>${esc(i.name)}</span></label>`).join('')}</div></fieldset>`).join(''),
-    foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save</button>`
+    body: `<p class="small muted">Check what you have. Items already in your cabinet are checked.</p><div class="searchbar" style="margin-bottom:.75rem">${icon('search')}<label class="sr-only" for="stk-q">Filter the list</label><input id="stk-q" type="search" placeholder="Filter: beans, cheese, frozen…"></div>` + aisles().filter(a => byCat[a]).map(a => `<fieldset style="margin-bottom:.75rem"><legend style="text-transform:capitalize">${esc(a)}</legend><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 .75rem">${byCat[a].map(i => `<label class="check"><input type="checkbox" name="i" value="${i.id}" ${stockOf(i.id) ? 'checked' : ''}><span>${esc(i.name)}</span></label>`).join('')}</div></fieldset>`).join(''),
+    foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save</button>`,
+    onOpen: d => d.querySelector('#stk-q').addEventListener('input', e => { const q = e.target.value.toLowerCase(); d.querySelectorAll('fieldset').forEach(fs => { let any = false; fs.querySelectorAll('label.check').forEach(l => { const show = !q || l.textContent.toLowerCase().includes(q) || fs.querySelector('legend').textContent.toLowerCase().includes(q); l.hidden = !show; any = any || show; }); fs.hidden = !any; }); })
   });
   if (res.value !== 'ok') return;
   const picked = new Set(new FormData(res.form).getAll('i'));

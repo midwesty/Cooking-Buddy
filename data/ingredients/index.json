@@ -1,0 +1,111 @@
+{
+ "version": 2,
+ "note": "Nutrition per 100 g: rounded estimates in the style of USDA FoodData Central values; a data update from the USDA dataset is planned. Prices are rough US starter estimates; your own prices replace them.",
+ "aisles": [
+  "produce",
+  "fruit",
+  "meat & seafood",
+  "dairy & eggs",
+  "bread & bakery",
+  "breakfast & cereal",
+  "pasta & grains",
+  "beans & legumes",
+  "canned & jarred",
+  "baking",
+  "oils & vinegars",
+  "condiments & sauces",
+  "spices & seasonings",
+  "frozen",
+  "snacks",
+  "drinks",
+  "other"
+ ],
+ "files": [
+  {
+   "aisle": "produce",
+   "file": "produce.json",
+   "count": 80
+  },
+  {
+   "aisle": "fruit",
+   "file": "fruit.json",
+   "count": 36
+  },
+  {
+   "aisle": "meat & seafood",
+   "file": "meat-seafood.json",
+   "count": 44
+  },
+  {
+   "aisle": "dairy & eggs",
+   "file": "dairy-eggs.json",
+   "count": 35
+  },
+  {
+   "aisle": "bread & bakery",
+   "file": "bread-bakery.json",
+   "count": 14
+  },
+  {
+   "aisle": "breakfast & cereal",
+   "file": "breakfast-cereal.json",
+   "count": 13
+  },
+  {
+   "aisle": "pasta & grains",
+   "file": "pasta-grains.json",
+   "count": 30
+  },
+  {
+   "aisle": "beans & legumes",
+   "file": "beans-legumes.json",
+   "count": 22
+  },
+  {
+   "aisle": "canned & jarred",
+   "file": "canned-jarred.json",
+   "count": 42
+  },
+  {
+   "aisle": "baking",
+   "file": "baking.json",
+   "count": 29
+  },
+  {
+   "aisle": "oils & vinegars",
+   "file": "oils-vinegars.json",
+   "count": 12
+  },
+  {
+   "aisle": "condiments & sauces",
+   "file": "condiments-sauces.json",
+   "count": 43
+  },
+  {
+   "aisle": "spices & seasonings",
+   "file": "spices-seasonings.json",
+   "count": 65
+  },
+  {
+   "aisle": "frozen",
+   "file": "frozen.json",
+   "count": 23
+  },
+  {
+   "aisle": "snacks",
+   "file": "snacks.json",
+   "count": 19
+  },
+  {
+   "aisle": "drinks",
+   "file": "drinks.json",
+   "count": 9
+  },
+  {
+   "aisle": "other",
+   "file": "other.json",
+   "count": 1
+  }
+ ],
+ "total": 517
+}

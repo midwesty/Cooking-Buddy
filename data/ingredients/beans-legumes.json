@@ -1,0 +1,873 @@
+{
+ "aisle": "beans & legumes",
+ "items": [
+  {
+   "id": "bean-soup-mix",
+   "name": "15-bean soup mix",
+   "aliases": [
+    "15 bean soup",
+    "bean soup mix",
+    "mixed dried beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 340,
+    "protein": 22,
+    "fat": 1.2,
+    "satFat": 0.2,
+    "carbs": 62,
+    "fiber": 16,
+    "sugar": 2.5,
+    "sodium": 15
+   },
+   "gramsPerCup": 195,
+   "countUnits": {
+    "bag": 567
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "legume",
+    "needs-prep"
+   ],
+   "price": {
+    "amount": 2.5,
+    "qty": 20,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "Soak overnight. Discard the seasoning packet if you want to control salt."
+  },
+  {
+   "id": "baked-beans",
+   "name": "baked beans (canned)",
+   "aliases": [
+    "pork and beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 120,
+    "protein": 5,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 22,
+    "fiber": 5,
+    "sugar": 9,
+    "sodium": 380
+   },
+   "gramsPerCup": 253,
+   "countUnits": {
+    "can": 794
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 2.2,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "black-beans",
+   "name": "black beans (canned)",
+   "aliases": [
+    "black beans",
+    "canned black beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 85,
+    "protein": 5.5,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 15,
+    "fiber": 5.5,
+    "sugar": 0.3,
+    "sodium": 200
+   },
+   "gramsPerCup": 172,
+   "countUnits": {
+    "can": 440
+   },
+   "allergens": [],
+   "subs": [
+    "pinto-beans",
+    "kidney-beans",
+    "seasoned-black-beans"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 0.95,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "black-beans",
+    "qty": 1,
+    "unit": "can"
+   }
+  },
+  {
+   "id": "black-eyed-peas",
+   "name": "black-eyed peas (canned)",
+   "aliases": [
+    "black eyed peas",
+    "cowpeas"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 77,
+    "protein": 4.5,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 14,
+    "fiber": 3.9,
+    "sugar": 1.8,
+    "sodium": 290
+   },
+   "gramsPerCup": 172,
+   "countUnits": {
+    "can": 440
+   },
+   "allergens": [],
+   "subs": [
+    "great-northern-beans"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "brown-lentils",
+   "name": "brown lentils",
+   "aliases": [
+    "lentils",
+    "green lentils",
+    "dry lentils"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 352,
+    "protein": 24.6,
+    "fat": 1.1,
+    "satFat": 0.2,
+    "carbs": 63,
+    "fiber": 10.7,
+    "sugar": 2,
+    "sodium": 6
+   },
+   "gramsPerCup": 192,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "red-lentils",
+    "split-peas"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "lentils",
+    "qty": 0.6,
+    "unit": "cup"
+   }
+  },
+  {
+   "id": "lima-beans",
+   "name": "butter beans (canned)",
+   "aliases": [
+    "lima beans",
+    "butter beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 80,
+    "protein": 4.8,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 15,
+    "fiber": 4.5,
+    "sugar": 1,
+    "sodium": 300
+   },
+   "gramsPerCup": 170,
+   "countUnits": {
+    "can": 440
+   },
+   "allergens": [],
+   "subs": [
+    "great-northern-beans"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "chickpeas",
+   "name": "chickpeas (canned)",
+   "aliases": [
+    "chickpeas",
+    "garbanzo beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 92,
+    "protein": 5,
+    "fat": 1.9,
+    "satFat": 0.2,
+    "carbs": 14,
+    "fiber": 4,
+    "sugar": 0.2,
+    "sodium": 240
+   },
+   "gramsPerCup": 164,
+   "countUnits": {
+    "can": 440
+   },
+   "allergens": [],
+   "subs": [
+    "great-northern-beans"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 0.95,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "chickpeas",
+    "qty": 1,
+    "unit": "can"
+   }
+  },
+  {
+   "id": "chili-beans",
+   "name": "chili beans (canned)",
+   "aliases": [
+    "chili beans",
+    "seasoned chili beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 99,
+    "protein": 5.4,
+    "fat": 0.9,
+    "satFat": 0.2,
+    "carbs": 18,
+    "fiber": 6,
+    "sugar": 2.5,
+    "sodium": 420
+   },
+   "gramsPerCup": 250,
+   "countUnits": {
+    "can": 425
+   },
+   "allergens": [],
+   "subs": [
+    "kidney-beans",
+    "pinto-beans"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 1.1,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "dried-black-beans",
+   "name": "dried black beans",
+   "aliases": [
+    "dry black beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 341,
+    "protein": 21.6,
+    "fat": 1.4,
+    "satFat": 0.4,
+    "carbs": 62,
+    "fiber": 15.5,
+    "sugar": 2.1,
+    "sodium": 5
+   },
+   "gramsPerCup": 194,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "black-beans"
+   ],
+   "tags": [
+    "legume",
+    "needs-prep"
+   ],
+   "price": {
+    "amount": 1.6,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Soak overnight, then simmer about 1–1½ hours.",
+   "form": {
+    "family": "black-beans",
+    "qty": 0.5,
+    "unit": "cup",
+    "how": "soak and cook first"
+   }
+  },
+  {
+   "id": "dried-chickpeas",
+   "name": "dried chickpeas",
+   "aliases": [
+    "dry garbanzo beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 378,
+    "protein": 20.5,
+    "fat": 6,
+    "satFat": 0.6,
+    "carbs": 63,
+    "fiber": 12.2,
+    "sugar": 10.7,
+    "sodium": 24
+   },
+   "gramsPerCup": 200,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "chickpeas"
+   ],
+   "tags": [
+    "legume",
+    "needs-prep"
+   ],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Soak overnight, then simmer about 1½–2 hours.",
+   "form": {
+    "family": "chickpeas",
+    "qty": 0.5,
+    "unit": "cup",
+    "how": "soak and cook first"
+   }
+  },
+  {
+   "id": "dried-kidney-beans",
+   "name": "dried kidney beans",
+   "aliases": [
+    "dry kidney beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 333,
+    "protein": 23.6,
+    "fat": 0.8,
+    "satFat": 0.1,
+    "carbs": 60,
+    "fiber": 15.2,
+    "sugar": 2.2,
+    "sodium": 12
+   },
+   "gramsPerCup": 184,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "kidney-beans"
+   ],
+   "tags": [
+    "legume",
+    "needs-prep"
+   ],
+   "price": {
+    "amount": 1.6,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Soak overnight, then boil hard 10 minutes before simmering — raw kidney beans are unsafe in a slow cooker.",
+   "form": {
+    "family": "kidney-beans",
+    "qty": 0.5,
+    "unit": "cup",
+    "how": "soak, boil 10 min, then cook"
+   }
+  },
+  {
+   "id": "dried-navy-beans",
+   "name": "dried navy beans",
+   "aliases": [
+    "dry navy beans",
+    "dried great northern beans",
+    "dried white beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 337,
+    "protein": 22.3,
+    "fat": 1.5,
+    "satFat": 0.2,
+    "carbs": 61,
+    "fiber": 15.3,
+    "sugar": 3.9,
+    "sodium": 5
+   },
+   "gramsPerCup": 208,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "great-northern-beans"
+   ],
+   "tags": [
+    "legume",
+    "needs-prep"
+   ],
+   "price": {
+    "amount": 1.6,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Soak overnight, then simmer about 1–1½ hours.",
+   "form": {
+    "family": "white-beans",
+    "qty": 0.5,
+    "unit": "cup",
+    "how": "soak and cook first"
+   }
+  },
+  {
+   "id": "dried-pinto-beans",
+   "name": "dried pinto beans",
+   "aliases": [
+    "dry pinto beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 347,
+    "protein": 21.4,
+    "fat": 1.2,
+    "satFat": 0.2,
+    "carbs": 63,
+    "fiber": 15.5,
+    "sugar": 2.1,
+    "sodium": 12
+   },
+   "gramsPerCup": 193,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "pinto-beans"
+   ],
+   "tags": [
+    "legume",
+    "needs-prep"
+   ],
+   "price": {
+    "amount": 1.4,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Soak overnight, then simmer about 1½–2 hours.",
+   "form": {
+    "family": "pinto-beans",
+    "qty": 0.5,
+    "unit": "cup",
+    "how": "soak and cook first"
+   }
+  },
+  {
+   "id": "great-northern-beans",
+   "name": "great northern beans (canned)",
+   "aliases": [
+    "great northern beans",
+    "white beans",
+    "cannellini beans",
+    "navy beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 80,
+    "protein": 5.5,
+    "fat": 0.3,
+    "satFat": 0.1,
+    "carbs": 14,
+    "fiber": 5,
+    "sugar": 0.3,
+    "sodium": 180
+   },
+   "gramsPerCup": 172,
+   "countUnits": {
+    "can": 440
+   },
+   "allergens": [],
+   "subs": [
+    "chickpeas",
+    "pinto-beans"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 0.95,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "white-beans",
+    "qty": 1,
+    "unit": "can"
+   }
+  },
+  {
+   "id": "split-peas",
+   "name": "green split peas",
+   "aliases": [
+    "split peas"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 352,
+    "protein": 23.8,
+    "fat": 1.2,
+    "satFat": 0.2,
+    "carbs": 63,
+    "fiber": 25,
+    "sugar": 8,
+    "sodium": 15
+   },
+   "gramsPerCup": 200,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "brown-lentils"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "hummus",
+   "name": "hummus",
+   "aliases": [],
+   "category": "beans & legumes",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 166,
+    "protein": 7.9,
+    "fat": 9.6,
+    "satFat": 1.4,
+    "carbs": 14.3,
+    "fiber": 6,
+    "sugar": 0.3,
+    "sodium": 380
+   },
+   "gramsPerCup": 246,
+   "countUnits": {},
+   "allergens": [
+    "sesame"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 10,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "kidney-beans",
+   "name": "kidney beans (canned)",
+   "aliases": [
+    "kidney beans",
+    "red kidney beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 84,
+    "protein": 5.2,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 15,
+    "fiber": 5.5,
+    "sugar": 0.5,
+    "sodium": 250
+   },
+   "gramsPerCup": 172,
+   "countUnits": {
+    "can": 440
+   },
+   "allergens": [],
+   "subs": [
+    "black-beans",
+    "pinto-beans"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 0.95,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "kidney-beans",
+    "qty": 1,
+    "unit": "can"
+   }
+  },
+  {
+   "id": "lentils-canned",
+   "name": "lentils (canned)",
+   "aliases": [
+    "canned lentils"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 90,
+    "protein": 7,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 15,
+    "fiber": 5,
+    "sugar": 1,
+    "sodium": 230
+   },
+   "gramsPerCup": 198,
+   "countUnits": {
+    "can": 425
+   },
+   "allergens": [],
+   "subs": [
+    "brown-lentils"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "lentils",
+    "qty": 1,
+    "unit": "can",
+    "how": "already cooked — add near the end"
+   }
+  },
+  {
+   "id": "pinto-beans",
+   "name": "pinto beans (canned)",
+   "aliases": [
+    "pinto beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 86,
+    "protein": 5,
+    "fat": 0.6,
+    "satFat": 0.1,
+    "carbs": 15,
+    "fiber": 5,
+    "sugar": 0.3,
+    "sodium": 250
+   },
+   "gramsPerCup": 172,
+   "countUnits": {
+    "can": 440
+   },
+   "allergens": [],
+   "subs": [
+    "black-beans",
+    "kidney-beans"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 0.95,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "pinto-beans",
+    "qty": 1,
+    "unit": "can"
+   }
+  },
+  {
+   "id": "red-lentils",
+   "name": "red lentils",
+   "aliases": [
+    "split red lentils"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 358,
+    "protein": 24,
+    "fat": 2.2,
+    "satFat": 0.4,
+    "carbs": 63,
+    "fiber": 11,
+    "sugar": 2.5,
+    "sodium": 7
+   },
+   "gramsPerCup": 192,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "brown-lentils"
+   ],
+   "tags": [
+    "legume",
+    "thickener"
+   ],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Breaks down into the broth and thickens it."
+  },
+  {
+   "id": "refried-beans",
+   "name": "refried beans (canned)",
+   "aliases": [
+    "refried beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 92,
+    "protein": 5.3,
+    "fat": 0.9,
+    "satFat": 0.3,
+    "carbs": 15,
+    "fiber": 5,
+    "sugar": 0.5,
+    "sodium": 410
+   },
+   "gramsPerCup": 250,
+   "countUnits": {
+    "can": 454
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "legume",
+    "thickener"
+   ],
+   "price": {
+    "amount": 1.1,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   },
+   "note": "Thickens hard. Add water a little at a time."
+  },
+  {
+   "id": "seasoned-black-beans",
+   "name": "seasoned black beans (canned)",
+   "aliases": [
+    "seasoned black beans"
+   ],
+   "category": "beans & legumes",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 95,
+    "protein": 5.5,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 17,
+    "fiber": 6,
+    "sugar": 1,
+    "sodium": 350
+   },
+   "gramsPerCup": 172,
+   "countUnits": {
+    "can": 425
+   },
+   "allergens": [],
+   "subs": [
+    "black-beans"
+   ],
+   "tags": [
+    "legume"
+   ],
+   "price": {
+    "amount": 1.25,
+    "qty": 1,
+    "unit": "can",
+    "source": "estimate"
+   }
+  }
+ ]
+}

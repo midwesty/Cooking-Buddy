@@ -1,6 +1,6 @@
 import { S, on, feature, getRecipe, isFeatured, originalOf, logsFor, avgRating, ratingsFor, ctx, stockOf, myPots, copyRecipe, deleteRecipe, resetRecipe, saveLog, deleteLog, saveSettings, savePhoto, saveShop, newId } from '../state.js';
 import { esc, icon, $, $$, dots, GOO_LABELS, openDialog, confirmDialog, toast, starsDisplay, starsInput, wireStars, fmtDate, today, shareFile, resizeImage, announce } from '../ui.js';
-import { calcFor, makeability, hasCabinet, TIER_LABEL, isFav } from '../logic.js';
+import { calcFor, makeability, hasCabinet, TIER_LABEL, isFav, haveFor, needToBuy } from '../logic.js';
 import { needsChecking, fmtNR, counts } from '../calc.js';
 import { fmtRange, unitLabel, displayQty, fmtMoney, normUnit, convert, VOLUME_ML } from '../units.js';
 import { statusChip, hydratePhotos, nutritionTable, CATEGORIES, METHODS, label, heatLabel, setTopActions } from './common.js';
@@ -71,15 +71,16 @@ function paint(main, r) {
     ingHTML += `<h3 class="group-h">${esc(GROUP_LABEL[g] || g)}</h3><ul class="ing-list">`;
     for (const ing of groups[g]) {
       const amt = fmtIngAmount(ing, scale);
-      const st = hasCabinet() && ing.ref && ing.ref !== 'water' ? stockOf(ing.ref) : undefined;
+      const h = hasCabinet() && ing.ref && ing.ref !== 'water' && !ing.optional ? haveFor(ing) : null;
       const conf = ing.confidence === 'approx' ? `<span class="conf approx" title="Approximate amount">~<span class="sr-only">approximate</span></span>` : ing.confidence === 'unknown' ? `<span class="conf unknown" title="Amount not recorded yet">?<span class="sr-only">amount unknown</span></span>` : '';
       const subs = [...(ing.substitutes || []), ...((S.catalog.byId.get(ing.ref)?.subs || []).map(s => S.catalog.byId.get(s)?.name))].filter(Boolean);
       ingHTML += `<li class="${ing.maybe ? 'maybe' : ''}">
         <span class="amt">${amt || '<span class="muted">—</span>'}</span>
         <span>${esc(ing.name)}${ing.prep ? `, <span class="muted">${esc(ing.prep)}</span>` : ''}${ing.optional ? ' <span class="chip">optional</span>' : ''}${ing.maybe ? ' <span class="chip warn">maybe</span>' : ''}
           ${ing.note ? `<span class="note">${esc(ing.note)}</span>` : ''}
-          ${subs.length ? `<span class="note">${icon('swap')} Swap: ${esc([...new Set(subs)].slice(0, 3).join(', '))}</span>` : ''}</span>
-        <span class="row" style="gap:.25rem">${conf}${st === 'have' ? `<span class="chip ok" title="In your cabinet">${icon('check')}<span class="sr-only">in your cabinet</span></span>` : st === 'low' ? `<span class="chip warn">low</span>` : st === null ? `<span class="chip" title="Not in your cabinet">need</span>` : ''}</span>
+          ${h && h.kind === 'form' ? `<span class="note" style="color:var(--ok)">${icon('check')} You have ${esc(h.item.name)}${h.amount ? ': use ' + esc(h.amount) : ''}${h.how ? ' (' + esc(h.how) + ')' : ''}</span>` : ''}${h && h.kind === 'swap' ? `<span class="note">${icon('swap')} You could use your ${esc(h.item.name)}</span>` : ''}
+          ${ing.exactForm ? `<span class="note">Use this exact form.</span>` : ''}${subs.length ? `<span class="note">${icon('swap')} Swap: ${esc([...new Set(subs)].slice(0, 3).join(', '))}</span>` : ''}</span>
+        <span class="row" style="gap:.25rem">${conf}${!h ? '' : h.kind === 'have' ? (h.status === 'low' ? `<span class="chip warn">low</span>` : `<span class="chip ok" title="In your cabinet">${icon('check')}<span class="sr-only">in your cabinet</span></span>`) : h.kind === 'form' ? `<span class="chip ok" title="Same ingredient, different form">${icon('check')}<span class="sr-only">covered by ${esc(h.item.name)}</span></span>` : h.kind === 'swap' ? `<span class="chip info">swap</span>` : `<span class="chip" title="Not in your cabinet">need</span>`}</span>
       </li>`;
     }
     ingHTML += `</ul>`;
@@ -116,7 +117,7 @@ function paint(main, r) {
         <div class="row small">${dots(r.gooMeter || 3)}<span><b>Goo-Meter:</b> ${GOO_LABELS[r.gooMeter || 3]}</span><span aria-hidden="true">·</span>${dots(r.heat || 0, 5, 'heat')}<span><b>Heat:</b> ${heatLabel(r.heat)}</span></div>
         ${rating ? `<div class="row small">${starsDisplay(rating.avg)}<span>${rating.avg.toFixed(1)} from ${rating.n} rating${rating.n > 1 ? 's' : ''}${hhRating && hhRating.n !== rating.n ? ` · household ${hhRating.avg.toFixed(1)}` : ''}</span></div>` : ''}
         <div class="statgrid">${stats}</div>
-        ${mk ? `<p class="small"><span class="chip ${mk.tier === 'now' ? 'ok' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span> ${mk.missing.length ? 'Need: ' + esc(mk.missing.map(i => i.name).join(', ')) : ''}${mk.minorMissing.length ? `<br><span class="muted">Seasonings to check: ${esc(mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}${mk.subs.length ? `<br><span class="muted">Using swaps: ${esc(mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}</p>` : ''}
+        ${mk ? `<p class="small"><span class="chip ${mk.tier === 'now' || mk.tier === 'swap' ? 'ok' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span> ${mk.missing.length ? 'Need: ' + esc(mk.missing.map(i => i.name).join(', ')) : ''}${mk.minorMissing.length ? `<br><span class="muted">Seasonings to check: ${esc(mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}${mk.forms.length ? `<br><span class="muted">Using what you have: ${esc(mk.forms.map(f => `${f.item.name}${f.amount ? ' (' + f.amount + ')' : ''} for ${f.ing.name}`).join('; '))}</span>` : ''}${mk.subs.length ? `<br><span class="muted">Using swaps: ${esc(mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}</p>` : ''}
         <div class="row no-print">
           <a class="btn primary" href="#/cook/${encodeURIComponent(r.id)}${scale !== 1 ? '?scale=' + scale : ''}">${icon('pot')}<span>Start cooking</span></a>
           <button class="btn" data-act="fav" aria-pressed="${fav}">${icon('heart')}<span>${fav ? 'Favorited' : 'Favorite'}</span></button>
@@ -243,12 +244,12 @@ function wire(main, r, c) {
 
 export async function addToShopping(r, scale = 1) {
   const mk = makeability(r);
-  const need = (r.ingredients || []).filter(i => counts(i) && i.ref !== 'water' && !S.catalog.byId.get(i.ref)?.staple && !(S.cabinet.length && mk.subs.some(s => s.ing === i)) && (!S.cabinet.some(c => !c.recipeId) || ['low', null].includes(stockOf(i.ref))));
+  const need = (r.ingredients || []).filter(i => counts(i) && needToBuy(i));
   if (!need.length) { toast('You already have everything for this one.'); return; }
   const r2 = await openDialog({
     title: 'Add to shopping list',
     body: `<p class="small muted">${S.cabinet.some(c => !c.recipeId) ? 'Unchecked items are already in your cabinet.' : 'Uncheck anything you already have.'}</p>` +
-      (r.ingredients || []).filter(i => counts(i) && i.ref !== 'water').map(i => `<label class="check"><input type="checkbox" name="i" value="${esc(i.id)}" ${need.includes(i) ? 'checked' : ''}><span>${esc(i.name)} <span class="muted small">${fmtIngAmount(i, scale)}</span></span></label>`).join(''),
+      (r.ingredients || []).filter(i => counts(i) && i.ref !== 'water').map(i => `<label class="check"><input type="checkbox" name="i" value="${esc(i.id)}" ${need.includes(i) ? 'checked' : ''}><span>${esc(i.name)} <span class="muted small">${fmtIngAmount(i, scale)}</span>${(h => h.kind === 'form' ? ` <span class="chip ok">have ${esc(h.item.name)}</span>` : h.kind === 'swap' ? ` <span class="chip info">or use your ${esc(h.item.name)}</span>` : '')(haveFor(i))}</span></label>`).join(''),
     foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Add</button>`
   });
   if (r2.value !== 'ok') return;

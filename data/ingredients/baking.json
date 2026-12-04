@@ -1,0 +1,926 @@
+{
+ "aisle": "baking",
+ "items": [
+  {
+   "id": "yeast",
+   "name": "active dry yeast",
+   "aliases": [
+    "yeast",
+    "instant yeast"
+   ],
+   "category": "baking",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 325,
+    "protein": 40,
+    "fat": 7.6,
+    "satFat": 1,
+    "carbs": 41,
+    "fiber": 27,
+    "sugar": 0,
+    "sodium": 51
+   },
+   "gramsPerCup": 192,
+   "countUnits": {
+    "packet": 7
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 3,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "agave",
+   "name": "agave syrup",
+   "aliases": [
+    "agave nectar"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 310,
+    "protein": 0.1,
+    "fat": 0.5,
+    "satFat": 0,
+    "carbs": 76,
+    "fiber": 0.2,
+    "sugar": 68,
+    "sodium": 4
+   },
+   "gramsPerCup": 330,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "honey"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.5,
+    "qty": 23.5,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "flour",
+   "name": "all-purpose flour",
+   "aliases": [
+    "flour"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 364,
+    "protein": 10,
+    "fat": 1,
+    "satFat": 0.2,
+    "carbs": 76,
+    "fiber": 2.7,
+    "sugar": 0.3,
+    "sodium": 2
+   },
+   "gramsPerCup": 125,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [
+    "thickener"
+   ],
+   "price": {
+    "amount": 0.6,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "almond-flour",
+   "name": "almond flour",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 571,
+    "protein": 21,
+    "fat": 50,
+    "satFat": 3.8,
+    "carbs": 21,
+    "fiber": 10.7,
+    "sugar": 3.6,
+    "sodium": 1
+   },
+   "gramsPerCup": 96,
+   "countUnits": {},
+   "allergens": [
+    "treenut"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 9.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "baking-powder",
+   "name": "baking powder",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 53,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 28,
+    "fiber": 0.2,
+    "sugar": 0,
+    "sodium": 10600
+   },
+   "gramsPerCup": 230,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "baking-soda",
+   "name": "baking soda",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 0,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 27360
+   },
+   "gramsPerCup": 220,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "brown-sugar",
+   "name": "brown sugar",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 380,
+    "protein": 0.1,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 98,
+    "fiber": 0,
+    "sugar": 97,
+    "sodium": 28
+   },
+   "gramsPerCup": 220,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "honey",
+    "sugar"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "brownie-mix",
+   "name": "brownie mix",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 430,
+    "protein": 4,
+    "fat": 9,
+    "satFat": 3,
+    "carbs": 84,
+    "fiber": 2,
+    "sugar": 55,
+    "sodium": 300
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "packet": 520
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cake-mix",
+   "name": "cake mix",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 430,
+    "protein": 4,
+    "fat": 9,
+    "satFat": 3,
+    "carbs": 82,
+    "fiber": 1,
+    "sugar": 45,
+    "sodium": 700
+   },
+   "gramsPerCup": 130,
+   "countUnits": {
+    "packet": 432
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "chia-seeds",
+   "name": "chia seeds",
+   "aliases": [
+    "chia"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 486,
+    "protein": 17,
+    "fat": 31,
+    "satFat": 3.3,
+    "carbs": 42,
+    "fiber": 34,
+    "sugar": 0,
+    "sodium": 16
+   },
+   "gramsPerCup": 160,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "chocolate-chips",
+   "name": "chocolate chips",
+   "aliases": [
+    "semisweet chocolate chips"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 480,
+    "protein": 4.2,
+    "fat": 30,
+    "satFat": 18,
+    "carbs": 63,
+    "fiber": 6,
+    "sugar": 55,
+    "sodium": 20
+   },
+   "gramsPerCup": 168,
+   "countUnits": {},
+   "allergens": [
+    "milk",
+    "soy"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cornbread-mix",
+   "name": "cornbread mix",
+   "aliases": [
+    "corn muffin mix",
+    "jiffy"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 410,
+    "protein": 7,
+    "fat": 11,
+    "satFat": 3,
+    "carbs": 70,
+    "fiber": 2,
+    "sugar": 20,
+    "sodium": 900
+   },
+   "gramsPerCup": 130,
+   "countUnits": {
+    "packet": 240
+   },
+   "allergens": [
+    "wheat",
+    "milk"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 0.8,
+    "qty": 1,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cornmeal",
+   "name": "cornmeal",
+   "aliases": [
+    "polenta",
+    "corn meal"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 370,
+    "protein": 7,
+    "fat": 3.9,
+    "satFat": 0.5,
+    "carbs": 79,
+    "fiber": 7.3,
+    "sugar": 0.6,
+    "sodium": 35
+   },
+   "gramsPerCup": 157,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "grits"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 2,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cornstarch",
+   "name": "cornstarch",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 381,
+    "protein": 0.3,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 91,
+    "fiber": 0.9,
+    "sugar": 0,
+    "sodium": 9
+   },
+   "gramsPerCup": 128,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [
+    "thickener"
+   ],
+   "price": {
+    "amount": 1.5,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "flaxseed",
+   "name": "ground flaxseed",
+   "aliases": [
+    "flax",
+    "flax meal"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 534,
+    "protein": 18,
+    "fat": 42,
+    "satFat": 3.7,
+    "carbs": 29,
+    "fiber": 27,
+    "sugar": 1.6,
+    "sodium": 30
+   },
+   "gramsPerCup": 112,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "honey",
+   "name": "honey",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 304,
+    "protein": 0.3,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 82,
+    "fiber": 0.2,
+    "sugar": 82,
+    "sodium": 4
+   },
+   "gramsPerCup": 339,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "brown-sugar"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "corn-syrup",
+   "name": "light corn syrup",
+   "aliases": [
+    "corn syrup"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 286,
+    "protein": 0,
+    "fat": 0.2,
+    "satFat": 0,
+    "carbs": 77,
+    "fiber": 0,
+    "sugar": 77,
+    "sodium": 62
+   },
+   "gramsPerCup": 328,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "honey"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 16,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "masa-harina",
+   "name": "masa harina",
+   "aliases": [
+    "masa",
+    "corn flour"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 365,
+    "protein": 9.4,
+    "fat": 3.8,
+    "satFat": 0.5,
+    "carbs": 76,
+    "fiber": 6.4,
+    "sugar": 0.6,
+    "sodium": 5
+   },
+   "gramsPerCup": 114,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "cornmeal",
+    "cornstarch"
+   ],
+   "tags": [
+    "thickener"
+   ],
+   "price": {
+    "amount": 3.0,
+    "qty": 4,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "A spoonful stirred in thickens chili and gives it a tortilla flavor."
+  },
+  {
+   "id": "molasses",
+   "name": "molasses",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 290,
+    "protein": 0,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 75,
+    "fiber": 0,
+    "sugar": 75,
+    "sodium": 37
+   },
+   "gramsPerCup": 337,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "brown-sugar",
+    "honey"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.5,
+    "qty": 12,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "nutritional-yeast",
+   "name": "nutritional yeast",
+   "aliases": [
+    "nooch",
+    "nutritional yeast flakes"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 325,
+    "protein": 50,
+    "fat": 4,
+    "satFat": 0.5,
+    "carbs": 36,
+    "fiber": 21,
+    "sugar": 0,
+    "sodium": 80
+   },
+   "gramsPerCup": 60,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "note": "Cheesy, savory flavor without dairy."
+  },
+  {
+   "id": "pecans",
+   "name": "pecans",
+   "aliases": [
+    "pecan pieces"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 691,
+    "protein": 9,
+    "fat": 72,
+    "satFat": 6.2,
+    "carbs": 14,
+    "fiber": 9.6,
+    "sugar": 4,
+    "sodium": 0
+   },
+   "gramsPerCup": 109,
+   "countUnits": {},
+   "allergens": [
+    "treenut"
+   ],
+   "subs": [
+    "walnuts"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 10.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "powdered-sugar",
+   "name": "powdered sugar",
+   "aliases": [
+    "confectioners sugar",
+    "icing sugar"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 389,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 100,
+    "fiber": 0,
+    "sugar": 98,
+    "sodium": 2
+   },
+   "gramsPerCup": 120,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 2,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "sugar",
+   "name": "sugar",
+   "aliases": [
+    "white sugar",
+    "granulated sugar"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 387,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 100,
+    "fiber": 0,
+    "sugar": 100,
+    "sodium": 1
+   },
+   "gramsPerCup": 200,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 0.7,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "gelatin",
+   "name": "unflavored gelatin",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 335,
+    "protein": 86,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 196
+   },
+   "gramsPerCup": 150,
+   "countUnits": {
+    "packet": 7
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 4,
+    "unit": "packet",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cocoa",
+   "name": "unsweetened cocoa powder",
+   "aliases": [
+    "cocoa powder",
+    "cocoa"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 228,
+    "protein": 19.6,
+    "fat": 13.7,
+    "satFat": 8,
+    "carbs": 58,
+    "fiber": 37,
+    "sugar": 1.8,
+    "sodium": 21
+   },
+   "gramsPerCup": 86,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "vanilla",
+   "name": "vanilla extract",
+   "aliases": [
+    "vanilla"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 288,
+    "protein": 0.1,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 12.7,
+    "fiber": 0,
+    "sugar": 12.7,
+    "sodium": 9
+   },
+   "gramsPerCup": 208,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 2,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "shortening",
+   "name": "vegetable shortening",
+   "aliases": [
+    "crisco",
+    "shortening"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 884,
+    "protein": 0,
+    "fat": 100,
+    "satFat": 25,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 4
+   },
+   "gramsPerCup": 205,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "butter"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 48,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "walnuts",
+   "name": "walnuts",
+   "aliases": [
+    "walnut pieces"
+   ],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 654,
+    "protein": 15,
+    "fat": 65,
+    "satFat": 6,
+    "carbs": 14,
+    "fiber": 6.7,
+    "sugar": 2.6,
+    "sodium": 2
+   },
+   "gramsPerCup": 117,
+   "countUnits": {},
+   "allergens": [
+    "treenut"
+   ],
+   "subs": [
+    "pecans"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "whole-wheat-flour",
+   "name": "whole wheat flour",
+   "aliases": [],
+   "category": "baking",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 340,
+    "protein": 13,
+    "fat": 2.5,
+    "satFat": 0.4,
+    "carbs": 72,
+    "fiber": 10.7,
+    "sugar": 0.4,
+    "sodium": 2
+   },
+   "gramsPerCup": 120,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [
+    "flour"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   }
+  }
+ ]
+}

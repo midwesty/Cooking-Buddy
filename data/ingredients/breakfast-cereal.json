@@ -1,0 +1,425 @@
+{
+ "aisle": "breakfast & cereal",
+ "items": [
+  {
+   "id": "corn-flakes",
+   "name": "corn flakes",
+   "aliases": [],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 357,
+    "protein": 7.5,
+    "fat": 0.4,
+    "satFat": 0.1,
+    "carbs": 84,
+    "fiber": 3.3,
+    "sugar": 9.5,
+    "sodium": 729
+   },
+   "gramsPerCup": 28,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "corn-chex"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 18,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "cream-of-wheat",
+   "name": "farina (cream of wheat)",
+   "aliases": [
+    "cream of wheat",
+    "farina"
+   ],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 370,
+    "protein": 11,
+    "fat": 1.5,
+    "satFat": 0.2,
+    "carbs": 77,
+    "fiber": 3,
+    "sugar": 0.4,
+    "sodium": 5
+   },
+   "gramsPerCup": 170,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 28,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "granola",
+   "name": "granola",
+   "aliases": [],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 471,
+    "protein": 10,
+    "fat": 20,
+    "satFat": 3.3,
+    "carbs": 64,
+    "fiber": 5.3,
+    "sugar": 25,
+    "sodium": 26
+   },
+   "gramsPerCup": 122,
+   "countUnits": {},
+   "allergens": [
+    "treenut"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "grits",
+   "name": "grits",
+   "aliases": [
+    "corn grits",
+    "hominy grits"
+   ],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 370,
+    "protein": 8.8,
+    "fat": 1.2,
+    "satFat": 0.2,
+    "carbs": 79,
+    "fiber": 1.6,
+    "sugar": 0.6,
+    "sodium": 1
+   },
+   "gramsPerCup": 156,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "polenta"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 24,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "jam",
+   "name": "jam or jelly",
+   "aliases": [
+    "jelly",
+    "jam",
+    "preserves",
+    "grape jelly",
+    "strawberry jam"
+   ],
+   "category": "breakfast & cereal",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 278,
+    "protein": 0.4,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 69,
+    "fiber": 1.1,
+    "sugar": 49,
+    "sodium": 32
+   },
+   "gramsPerCup": 320,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 18,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "maple-syrup",
+   "name": "maple syrup",
+   "aliases": [
+    "pure maple syrup"
+   ],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 260,
+    "protein": 0,
+    "fat": 0.1,
+    "satFat": 0,
+    "carbs": 67,
+    "fiber": 0,
+    "sugar": 60,
+    "sodium": 12
+   },
+   "gramsPerCup": 315,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "honey",
+    "pancake-syrup"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 9.0,
+    "qty": 12,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "pancake-mix",
+   "name": "pancake mix",
+   "aliases": [
+    "biscuit mix",
+    "bisquick"
+   ],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 370,
+    "protein": 9,
+    "fat": 3.5,
+    "satFat": 0.8,
+    "carbs": 75,
+    "fiber": 2.5,
+    "sugar": 8,
+    "sodium": 1100
+   },
+   "gramsPerCup": 120,
+   "countUnits": {},
+   "allergens": [
+    "wheat",
+    "milk"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 32,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "pancake-syrup",
+   "name": "pancake syrup",
+   "aliases": [
+    "syrup"
+   ],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 280,
+    "protein": 0,
+    "fat": 0,
+    "satFat": 0,
+    "carbs": 70,
+    "fiber": 0,
+    "sugar": 45,
+    "sodium": 120
+   },
+   "gramsPerCup": 315,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "maple-syrup"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 24,
+    "unit": "fl oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "peanut-butter",
+   "name": "peanut butter",
+   "aliases": [],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 588,
+    "protein": 25,
+    "fat": 50,
+    "satFat": 10,
+    "carbs": 20,
+    "fiber": 6,
+    "sugar": 9,
+    "sodium": 430
+   },
+   "gramsPerCup": 258,
+   "countUnits": {},
+   "allergens": [
+    "peanut"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 16,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "quick-oats",
+   "name": "quick oats",
+   "aliases": [
+    "instant oats",
+    "quick-cooking oats"
+   ],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 379,
+    "protein": 13,
+    "fat": 6.5,
+    "satFat": 1.1,
+    "carbs": 68,
+    "fiber": 10,
+    "sugar": 1,
+    "sodium": 6
+   },
+   "gramsPerCup": 81,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "rolled-oats"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 42,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "form": {
+    "family": "oats",
+    "qty": 1,
+    "unit": "cup"
+   }
+  },
+  {
+   "id": "raisin-bran",
+   "name": "raisin bran",
+   "aliases": [],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 321,
+    "protein": 9,
+    "fat": 2,
+    "satFat": 0.4,
+    "carbs": 79,
+    "fiber": 12,
+    "sugar": 31,
+    "sodium": 450
+   },
+   "gramsPerCup": 59,
+   "countUnits": {},
+   "allergens": [
+    "wheat"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 20,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "steel-cut-oats",
+   "name": "steel-cut oats",
+   "aliases": [
+    "irish oats"
+   ],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 379,
+    "protein": 13,
+    "fat": 6.5,
+    "satFat": 1.1,
+    "carbs": 68,
+    "fiber": 10,
+    "sugar": 1,
+    "sodium": 6
+   },
+   "gramsPerCup": 176,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "rolled-oats"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 24,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  },
+  {
+   "id": "oat-cereal",
+   "name": "toasted oat cereal",
+   "aliases": [
+    "cheerios",
+    "oat o's"
+   ],
+   "category": "breakfast & cereal",
+   "storage": "pantry",
+   "nutrition100g": {
+    "kcal": 367,
+    "protein": 12,
+    "fat": 6.7,
+    "satFat": 1.3,
+    "carbs": 73,
+    "fiber": 10,
+    "sugar": 4.4,
+    "sodium": 500
+   },
+   "gramsPerCup": 28,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   }
+  }
+ ]
+}

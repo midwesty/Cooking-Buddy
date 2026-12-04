@@ -3,7 +3,7 @@ import { esc, icon, $, toast, today, copyText, confirmDialog, announce } from '.
 import { resolveRef } from '../convert.js';
 import { emptyState, setTopActions } from './common.js';
 
-const AISLES = ['produce', 'meat', 'dairy', 'frozen', 'canned', 'dry goods', 'pasta & grains', 'baking', 'condiments & sauces', 'oils & vinegars', 'spices', 'snacks', 'other'];
+
 
 export async function render(main) {
   setTopActions(`<a class="btn small" href="#/plan">${icon('plan')}<span>Batch Day</span></a>`);
@@ -21,7 +21,7 @@ export async function render(main) {
         <a class="btn ghost" href="#/receipt">${icon('receipt')}<span>Add receipt prices</span></a>
       </div>
       ${!items.length ? emptyState('cart', 'Your list is empty', 'Add items here, from a recipe, from low cabinet items, or from a Batch Day plan.') :
-        AISLES.filter(a => groups[a]).map(a => `<section class="card" style="margin-top:1rem" aria-labelledby="sa-${a.replace(/\W/g, '')}"><h2 id="sa-${a.replace(/\W/g, '')}" style="text-transform:capitalize">${esc(a)}</h2>
+        S.aisles.filter(a => groups[a]).map(a => `<section class="card" style="margin-top:1rem" aria-labelledby="sa-${a.replace(/\W/g, '')}"><h2 id="sa-${a.replace(/\W/g, '')}" style="text-transform:capitalize">${esc(a)}</h2>
           <ul class="checklist">${groups[a].sort((x, y) => (x.checked - y.checked) || x.name.localeCompare(y.name)).map(it => `<li class="${it.checked ? 'done' : ''}">
             <input type="checkbox" id="sh-${esc(it.id)}" data-check="${esc(it.id)}" ${it.checked ? 'checked' : ''}>
             <label class="what" for="sh-${esc(it.id)}"><b>${esc(it.name)}</b>${(it.amounts || []).length ? ` <span class="muted">${esc(it.amounts.join(' + '))}</span>` : ''}${(it.from || []).length ? `<small>for ${esc(it.from.join(', '))}</small>` : ''}</label>

@@ -14,10 +14,17 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 
 ## Data
 - `data/recipes.json`: the featured collection (schema 2)
-- `data/ingredients.json`: the ingredient catalog (nutrition per 100 g, densities, starter prices, aliases, substitutes, allergens)
+- `data/ingredients/`: the ingredient catalog, one file per aisle (517 items). Each item has nutrition per 100 g, densities, starter prices, aliases, swaps, allergens, how long it keeps, and its form family (e.g. garlic cloves, jarred garlic and garlic powder, with conversions)
 - `data/equipment.json`: the equipment catalog
 - `data/food-safety.json`: conservative defaults based on USDA guidance
 - Everything a user adds is stored in IndexedDB on their own device.
+
+## Roadmap
+- **USDA data update:** replace the estimated ingredient numbers with values from USDA FoodData Central (SR Legacy CSV, to be added to the repo).
+- **Push notifications:** alarms when the app is closed. Needs a small push server; on iPhone this only works when the app is added to the home screen.
+- **Video picture-in-picture timer (experiment):** a floating timer on iPhone, drawn into a video.
+- **Landscape cook mode:** for phones and tablets propped on the counter.
+- **Builder:** an editor for the ingredient, equipment and recipe JSON files.
 
 Nutrition and prices are estimates. This app isn't medical or dietary advice. Fonts are licensed under the SIL Open Font License 1.1.
 

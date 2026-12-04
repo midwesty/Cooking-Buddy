@@ -1,0 +1,1538 @@
+{
+ "aisle": "meat & seafood",
+ "items": [
+  {
+   "id": "andouille",
+   "name": "andouille sausage",
+   "aliases": [
+    "cajun sausage"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 300,
+    "protein": 15,
+    "fat": 25,
+    "satFat": 9,
+    "carbs": 2,
+    "fiber": 0,
+    "sugar": 1,
+    "sodium": 950
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 85
+   },
+   "allergens": [],
+   "subs": [
+    "smoked-sausage",
+    "chorizo"
+   ],
+   "tags": [
+    "heat"
+   ],
+   "price": {
+    "amount": 5.0,
+    "qty": 14,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 2
+  },
+  {
+   "id": "bacon",
+   "name": "bacon",
+   "aliases": [],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 417,
+    "protein": 13,
+    "fat": 40,
+    "satFat": 13,
+    "carbs": 1.4,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 830
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "slice": 28
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "brisket",
+   "name": "beef brisket",
+   "aliases": [],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 250,
+    "protein": 18,
+    "fat": 19,
+    "satFat": 7,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 65
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "chuck-roast"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "chuck-roast",
+   "name": "beef chuck roast",
+   "aliases": [
+    "chuck roast",
+    "pot roast"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 250,
+    "protein": 19,
+    "fat": 19,
+    "satFat": 7.5,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 65
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "stew-meat"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "short-ribs",
+   "name": "beef short ribs",
+   "aliases": [
+    "short ribs"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 290,
+    "protein": 16,
+    "fat": 25,
+    "satFat": 11,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 60
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "chuck-roast"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Weight includes bone.",
+   "keepsDays": 180
+  },
+  {
+   "id": "soup-bones",
+   "name": "beef soup bones",
+   "aliases": [
+    "beef bones",
+    "marrow bones",
+    "oxtail"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 120,
+    "protein": 8,
+    "fat": 10,
+    "satFat": 4,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 40
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "For stock. Nutrition is a rough guess for what ends up in the broth.",
+   "keepsDays": 180
+  },
+  {
+   "id": "stew-meat",
+   "name": "beef stew meat",
+   "aliases": [
+    "stew beef",
+    "beef cubes"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 200,
+    "protein": 20,
+    "fat": 13,
+    "satFat": 5,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 65
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "chuck-roast"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "bone-in-thighs",
+   "name": "bone-in chicken thighs",
+   "aliases": [
+    "bone-in thighs",
+    "chicken thighs bone-in"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 190,
+    "protein": 17,
+    "fat": 13,
+    "satFat": 3.6,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 85
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 170
+   },
+   "allergens": [],
+   "subs": [
+    "chicken-thigh"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Weight includes bone.",
+   "keepsDays": 180
+  },
+  {
+   "id": "chicken-thigh",
+   "name": "boneless chicken thighs",
+   "aliases": [
+    "chicken thighs",
+    "chicken thigh"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 121,
+    "protein": 19.7,
+    "fat": 4.1,
+    "satFat": 1.0,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 85
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 110
+   },
+   "allergens": [],
+   "subs": [
+    "chicken-breast",
+    "rotisserie-chicken"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "breakfast-sausage",
+   "name": "breakfast sausage",
+   "aliases": [
+    "pork sausage",
+    "sausage links"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 320,
+    "protein": 13,
+    "fat": 29,
+    "satFat": 9.5,
+    "carbs": 1,
+    "fiber": 0,
+    "sugar": 1,
+    "sodium": 750
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 30
+   },
+   "allergens": [],
+   "subs": [
+    "italian-sausage"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "catfish",
+   "name": "catfish fillets",
+   "aliases": [
+    "catfish"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 105,
+    "protein": 16,
+    "fat": 4,
+    "satFat": 1,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 43
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 160
+   },
+   "allergens": [
+    "fish"
+   ],
+   "subs": [
+    "tilapia"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "chicken-backs",
+   "name": "chicken backs & carcasses",
+   "aliases": [
+    "chicken carcass",
+    "chicken bones",
+    "chicken frames"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 137,
+    "protein": 14,
+    "fat": 8.7,
+    "satFat": 2.4,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 70
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 1.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "For stock. Save rotisserie carcasses in the freezer.",
+   "keepsDays": 180
+  },
+  {
+   "id": "chicken-breast",
+   "name": "chicken breast",
+   "aliases": [
+    "chicken breasts",
+    "chicken tenders",
+    "chicken tenderloins",
+    "boneless skinless chicken breast"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 120,
+    "protein": 22.5,
+    "fat": 2.6,
+    "satFat": 0.6,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 45
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 225
+   },
+   "allergens": [],
+   "subs": [
+    "chicken-thigh",
+    "rotisserie-chicken",
+    "ground-turkey"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "chicken-drumsticks",
+   "name": "chicken drumsticks",
+   "aliases": [
+    "drumsticks",
+    "chicken legs"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 161,
+    "protein": 18,
+    "fat": 9,
+    "satFat": 2.5,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 90
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 110
+   },
+   "allergens": [],
+   "subs": [
+    "bone-in-thighs"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.8,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Weight includes bone.",
+   "keepsDays": 180
+  },
+  {
+   "id": "chicken-sausage",
+   "name": "chicken sausage",
+   "aliases": [
+    "chicken andouille",
+    "chicken apple sausage"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 170,
+    "protein": 15,
+    "fat": 11,
+    "satFat": 3,
+    "carbs": 3,
+    "fiber": 0,
+    "sugar": 2,
+    "sodium": 600
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 85
+   },
+   "allergens": [],
+   "subs": [
+    "smoked-sausage",
+    "italian-sausage"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 2
+  },
+  {
+   "id": "chicken-wings",
+   "name": "chicken wings",
+   "aliases": [
+    "wings"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 203,
+    "protein": 18,
+    "fat": 14,
+    "satFat": 3.9,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 82
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 90
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "cod",
+   "name": "cod fillets",
+   "aliases": [
+    "cod"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 82,
+    "protein": 18,
+    "fat": 0.7,
+    "satFat": 0.1,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 54
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 170
+   },
+   "allergens": [
+    "fish"
+   ],
+   "subs": [
+    "tilapia"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "ham",
+   "name": "diced ham",
+   "aliases": [
+    "ham"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 120,
+    "protein": 17,
+    "fat": 4,
+    "satFat": 1.4,
+    "carbs": 2,
+    "fiber": 0,
+    "sugar": 1,
+    "sodium": 1200
+   },
+   "gramsPerCup": 140,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 5
+  },
+  {
+   "id": "ground-beef",
+   "name": "ground beef",
+   "aliases": [
+    "hamburger",
+    "85/15 ground beef"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 215,
+    "protein": 18.6,
+    "fat": 15,
+    "satFat": 5.9,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 66
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "ground-turkey"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "ground-chicken",
+   "name": "ground chicken",
+   "aliases": [],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 143,
+    "protein": 17.4,
+    "fat": 8.1,
+    "satFat": 2.3,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 60
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "ground-turkey"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "ground-pork",
+   "name": "ground pork",
+   "aliases": [],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 263,
+    "protein": 16.9,
+    "fat": 21,
+    "satFat": 7.9,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 56
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "ground-turkey",
+    "italian-sausage"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "ground-turkey",
+   "name": "ground turkey",
+   "aliases": [
+    "93/7 ground turkey",
+    "lean ground turkey"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 150,
+    "protein": 18.7,
+    "fat": 8.3,
+    "satFat": 2.3,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 70
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "ground-beef",
+    "ground-chicken",
+    "chicken-breast"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "hot-dogs",
+   "name": "hot dogs",
+   "aliases": [
+    "franks",
+    "wieners"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 290,
+    "protein": 10,
+    "fat": 26,
+    "satFat": 10,
+    "carbs": 3,
+    "fiber": 0,
+    "sugar": 1.5,
+    "sodium": 1000
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 45
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "italian-sausage",
+   "name": "Italian sausage",
+   "aliases": [
+    "sweet italian sausage",
+    "hot italian sausage"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 320,
+    "protein": 14,
+    "fat": 28,
+    "satFat": 10,
+    "carbs": 2,
+    "fiber": 0,
+    "sugar": 1,
+    "sodium": 750
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 100
+   },
+   "allergens": [],
+   "subs": [
+    "ground-pork",
+    "smoked-sausage"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "ground-beef-lean",
+   "name": "lean ground beef (93/7)",
+   "aliases": [
+    "93/7 ground beef",
+    "lean ground beef"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 152,
+    "protein": 21,
+    "fat": 7,
+    "satFat": 3,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 66
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "ground-beef",
+    "ground-turkey"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "chorizo",
+   "name": "Mexican chorizo",
+   "aliases": [
+    "chorizo"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 455,
+    "protein": 24,
+    "fat": 38,
+    "satFat": 14,
+    "carbs": 2,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 1235
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 280
+   },
+   "allergens": [],
+   "subs": [
+    "italian-sausage"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 9,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 2
+  },
+  {
+   "id": "pepperoni",
+   "name": "pepperoni",
+   "aliases": [
+    "salami"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 504,
+    "protein": 19,
+    "fat": 46,
+    "satFat": 17,
+    "carbs": 1.2,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 1580
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "slice": 2
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 6,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 2
+  },
+  {
+   "id": "pork-chops",
+   "name": "pork chops",
+   "aliases": [
+    "pork chop"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 172,
+    "protein": 21,
+    "fat": 9,
+    "satFat": 3.2,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 60
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 170
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "pork-loin",
+   "name": "pork loin roast",
+   "aliases": [
+    "pork loin"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 180,
+    "protein": 20,
+    "fat": 10.5,
+    "satFat": 3.7,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 50
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "pork-shoulder"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "pork-shoulder",
+   "name": "pork shoulder",
+   "aliases": [
+    "pork butt"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 186,
+    "protein": 17,
+    "fat": 13,
+    "satFat": 4.5,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 65
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 2.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "pork-ribs",
+   "name": "pork spare ribs",
+   "aliases": [
+    "ribs",
+    "baby back ribs",
+    "country style ribs"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 277,
+    "protein": 15.5,
+    "fat": 23.4,
+    "satFat": 7.6,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 80
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Weight includes bone.",
+   "keepsDays": 180
+  },
+  {
+   "id": "pork-tenderloin",
+   "name": "pork tenderloin",
+   "aliases": [],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 120,
+    "protein": 21,
+    "fat": 3.5,
+    "satFat": 1.2,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 52
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 500
+   },
+   "allergens": [],
+   "subs": [
+    "pork-loin",
+    "chicken-breast"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "rotisserie-chicken",
+   "name": "rotisserie chicken (meat)",
+   "aliases": [
+    "rotisserie chicken",
+    "cooked chicken",
+    "shredded chicken"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 190,
+    "protein": 27,
+    "fat": 8,
+    "satFat": 2.3,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 400
+   },
+   "gramsPerCup": 140,
+   "countUnits": {
+    "whole": 900
+   },
+   "allergens": [],
+   "subs": [
+    "chicken-breast",
+    "chicken-thigh"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.99,
+    "qty": 1,
+    "unit": "whole",
+    "source": "estimate"
+   },
+   "keepsDays": 4
+  },
+  {
+   "id": "salmon",
+   "name": "salmon fillets",
+   "aliases": [
+    "salmon"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 208,
+    "protein": 20,
+    "fat": 13,
+    "satFat": 3,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 59
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 170
+   },
+   "allergens": [
+    "fish"
+   ],
+   "subs": [
+    "canned-salmon",
+    "tilapia"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 9.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "shrimp",
+   "name": "shrimp",
+   "aliases": [
+    "frozen shrimp",
+    "raw shrimp"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 85,
+    "protein": 20,
+    "fat": 0.5,
+    "satFat": 0.1,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 120
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [
+    "shellfish"
+   ],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "sirloin",
+   "name": "sirloin steak",
+   "aliases": [
+    "steak"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 160,
+    "protein": 21,
+    "fat": 8,
+    "satFat": 3,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 55
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 280
+   },
+   "allergens": [],
+   "subs": [
+    "stew-meat"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 8.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "deli-ham",
+   "name": "sliced deli ham",
+   "aliases": [
+    "lunch meat ham"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 120,
+    "protein": 17,
+    "fat": 4,
+    "satFat": 1.3,
+    "carbs": 3,
+    "fiber": 0,
+    "sugar": 1,
+    "sodium": 1100
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "slice": 28
+   },
+   "allergens": [],
+   "subs": [
+    "ham"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 4
+  },
+  {
+   "id": "deli-turkey",
+   "name": "sliced deli turkey",
+   "aliases": [
+    "lunch meat turkey"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 104,
+    "protein": 17,
+    "fat": 2,
+    "satFat": 0.5,
+    "carbs": 4,
+    "fiber": 0,
+    "sugar": 3,
+    "sodium": 1000
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "slice": 28
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 6.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 4
+  },
+  {
+   "id": "ham-hock",
+   "name": "smoked ham hock",
+   "aliases": [
+    "ham hock",
+    "ham bone",
+    "smoked hock"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 240,
+    "protein": 17,
+    "fat": 19,
+    "satFat": 6.5,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 900
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 450
+   },
+   "allergens": [],
+   "subs": [
+    "smoked-sausage",
+    "bacon"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 3.5,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Mostly bone — use for flavor in beans and greens.",
+   "keepsDays": 2
+  },
+  {
+   "id": "smoked-sausage",
+   "name": "smoked sausage",
+   "aliases": [
+    "kielbasa",
+    "polish sausage"
+   ],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 300,
+    "protein": 12,
+    "fat": 26,
+    "satFat": 9,
+    "carbs": 4,
+    "fiber": 0,
+    "sugar": 2,
+    "sodium": 900
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 396
+   },
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 7
+  },
+  {
+   "id": "tilapia",
+   "name": "tilapia fillets",
+   "aliases": [
+    "tilapia",
+    "white fish"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 96,
+    "protein": 20,
+    "fat": 1.7,
+    "satFat": 0.6,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 52
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 115
+   },
+   "allergens": [
+    "fish"
+   ],
+   "subs": [
+    "cod",
+    "catfish"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 5.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "turkey-bacon",
+   "name": "turkey bacon",
+   "aliases": [],
+   "category": "meat & seafood",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 226,
+    "protein": 16,
+    "fat": 16,
+    "satFat": 4.7,
+    "carbs": 2.4,
+    "fiber": 0,
+    "sugar": 1.6,
+    "sodium": 1300
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "slice": 15
+   },
+   "allergens": [],
+   "subs": [
+    "bacon"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 12,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 2
+  },
+  {
+   "id": "turkey-breast",
+   "name": "turkey breast",
+   "aliases": [
+    "turkey tenderloin"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 114,
+    "protein": 23.7,
+    "fat": 1.5,
+    "satFat": 0.4,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 55
+   },
+   "gramsPerCup": null,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [
+    "chicken-breast"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "keepsDays": 180
+  },
+  {
+   "id": "whole-chicken",
+   "name": "whole chicken",
+   "aliases": [
+    "roasting chicken",
+    "fryer chicken"
+   ],
+   "category": "meat & seafood",
+   "storage": "freezer",
+   "nutrition100g": {
+    "kcal": 215,
+    "protein": 18.6,
+    "fat": 15,
+    "satFat": 4.3,
+    "carbs": 0,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 70
+   },
+   "gramsPerCup": null,
+   "countUnits": {
+    "whole": 1800
+   },
+   "allergens": [],
+   "subs": [
+    "chicken-thigh",
+    "chicken-breast"
+   ],
+   "tags": [],
+   "price": {
+    "amount": 1.6,
+    "qty": 1,
+    "unit": "lb",
+    "source": "estimate"
+   },
+   "note": "Weight includes bone.",
+   "keepsDays": 180
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 import { S, on, getRecipe, myPots, stockOf, saveShop, catalogEquipment } from '../state.js';
 import { getSession, setSession } from '../cooking.js';
 import { esc, icon, $, openDialog, toast, today, confirmDialog } from '../ui.js';
-import { calcFor, hasCabinet, makeability } from '../logic.js';
+import { calcFor, hasCabinet, makeability, needToBuy, haveFor } from '../logic.js';
 import { counts } from '../calc.js';
 import { fmtIngAmount } from './recipe.js';
 import { convert, fmtNum, normUnit, VOLUME_ML, toGrams, fmtMoney } from '../units.js';
@@ -43,14 +43,15 @@ export async function render(main) {
     for (const { r, p } of rows) for (const ing of r.ingredients || []) {
       if (!counts(ing) || ing.ref === 'water') continue;
       const key = ing.ref || ing.name.toLowerCase();
-      if (!agg.has(key)) agg.set(key, { ref: ing.ref, name: S.catalog.byId.get(ing.ref)?.name || ing.name, uses: [], grams: 0, gramsKnown: true });
+      if (!agg.has(key)) agg.set(key, { ing, ref: ing.ref, name: S.catalog.byId.get(ing.ref)?.name || ing.name, uses: [], grams: 0, gramsKnown: true });
       const a = agg.get(key);
       a.uses.push({ title: r.title, amt: fmtIngAmount(ing, p.scale) });
       const g = toGrams((ing.qtyMax ?? ing.qty) * p.scale, ing.unit, S.catalog.byId.get(ing.ref));
       if (g == null) a.gramsKnown = false; else a.grams += g;
     }
-    const shared = [...agg.values()].filter(a => a.uses.length > 1 && S.catalog.byId.get(a.ref)?.category !== 'spices');
-    const needBuy = [...agg.values()].filter(a => !S.catalog.byId.get(a.ref)?.staple).filter(a => !hasCabinet() || !stockOf(a.ref) || stockOf(a.ref) === 'low');
+    const shared = [...agg.values()].filter(a => a.uses.length > 1 && S.catalog.byId.get(a.ref)?.category !== 'spices & seasonings');
+    const needBuy = [...agg.values()].filter(a => needToBuy(a.ing));
+    const covered = hasCabinet() ? [...agg.values()].map(a => ({ a, h: haveFor(a.ing) })).filter(x => x.h.kind === 'form') : [];
     const servings = rows.reduce((s, x) => s + (x.c.servings ? x.c.servings.max : 0), 0);
     const unknownServ = rows.filter(x => !x.c.servings).length;
     const totalCost = rows.reduce((s, x) => s + (x.c.cost.lo + x.c.cost.hi) / 2, 0);
@@ -87,7 +88,8 @@ export async function render(main) {
         </section>
       </div>
       <section class="card" style="margin-top:1rem" aria-labelledby="nb-h"><h2 id="nb-h">${hasCabinet() ? 'Need to buy' : 'Everything it takes'}</h2>
-        ${needBuy.length ? `<ul class="list small">${needBuy.map(a => `<li class="row between"><span><b>${esc(a.name)}</b> <span class="muted">${esc(a.uses.map(u => u.amt).filter(Boolean).join(' + '))}</span></span>${hasCabinet() && stockOf(a.ref) === 'low' ? '<span class="chip warn">low</span>' : ''}</li>`).join('')}</ul>` : '<p class="muted">You have everything. Go cook!</p>'}
+        ${needBuy.length ? `<ul class="list small">${needBuy.map(a => `<li class="row between"><span><b>${esc(a.name)}</b> <span class="muted">${esc(a.uses.map(u => u.amt).filter(Boolean).join(' + '))}</span></span>${hasCabinet() && stockOf(a.ref) === 'low' ? '<span class="chip warn">low</span>' : ''}${(h => h.kind === 'swap' ? `<span class="chip info">or use your ${esc(h.item.name)}</span>` : '')(haveFor(a.ing))}</li>`).join('')}</ul>` : '<p class="muted">You have everything. Go cook!</p>'}
+        ${covered.length ? `<p class="small" style="margin-top:.5rem">${icon('check')} <b>Already covered by what you have:</b> ${esc(covered.map(x => `${x.a.name} → your ${x.h.item.name}`).join('; '))}</p>` : ''}
       </section>`}`;
   };
   draw();
@@ -113,8 +115,7 @@ export async function render(main) {
         const r = getRecipe(id); if (!r) continue;
         for (const ing of r.ingredients) {
           if (!counts(ing) || ing.ref === 'water') continue;
-          if (hasCabinet() && stockOf(ing.ref) === 'have') continue;
-          if (S.catalog.byId.get(ing.ref)?.staple) continue;
+          if (!needToBuy(ing)) continue;
           const amt = fmtIngAmount(ing, scale);
           const ex = S.shopping.find(s => s.ref && s.ref === ing.ref && !s.checked);
           if (ex) { ex.from = [...new Set([...(ex.from || []), r.title])]; ex.amounts = [...(ex.amounts || []), amt].filter(Boolean); await saveShop(ex); }
