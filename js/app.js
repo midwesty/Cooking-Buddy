@@ -1,6 +1,8 @@
 // Boot + hash router.
 import { S, load, on, saveSettings } from './state.js';
 import { icon, logoSVG, esc, toast } from './ui.js';
+import { initCooking } from './cooking.js';
+import { mountCookbar } from './cookbar.js';
 
 const routes = [
   [/^\/?$/, 'home', () => import('./views/home.js')],
@@ -67,6 +69,8 @@ async function boot() {
     main.innerHTML = `<div class="card callout danger"><h1>Couldn't load the cookbook</h1><p>${esc(e.message)}</p><p>Check your connection and reload.</p></div>`;
     return;
   }
+  await initCooking();
+  mountCookbar();
   const saveLook = () => { try { const s = S.settings; localStorage.setItem('cb-look', JSON.stringify({ theme: s.theme, contrast: s.contrast, font: s.font, scale: s.scale })); } catch (e) { } };
   saveLook();
   on(w => { if (w === 'settings') saveLook(); });

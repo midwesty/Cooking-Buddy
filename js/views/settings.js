@@ -28,7 +28,18 @@ export async function render(main) {
       <label class="check"><input type="checkbox" data-bool="readAloud" ${s.readAloud ? 'checked' : ''}><span>Read each step aloud automatically</span></label>
       <label class="check"><input type="checkbox" data-bool="timerSound" ${s.timerSound ? 'checked' : ''}><span>Timer sound</span></label>
       <label class="check"><input type="checkbox" data-bool="vibrate" ${s.vibrate ? 'checked' : ''}><span>Vibrate when a timer finishes (where supported)</span></label>
+      <label class="field"><span>"Almost done" warning</span><select data-timerwarn>${[['0', 'Off'], ['30', '30 seconds before'], ['60', '1 minute before'], ['120', '2 minutes before'], ['300', '5 minutes before'], ['pct', 'At 10% of the timer']].map(([v, l]) => `<option value="${v}" ${String(s.timerWarn ?? 60) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <p class="tiny muted">The timer turns amber with a soft chime, then red with an alarm when it's done. Flashing is slow and gentle, and stays off if you reduce motion.</p>
       <div><div class="field"><span>Units</span></div>${seg('units', s.units, [['us', 'US (cups, lb)'], ['metric', 'Metric (ml, g)']])}</div>
+    </section>
+    <section class="card stack-sm" aria-labelledby="away-h"><h2 id="away-h">${icon('timer')} When you leave the app</h2>
+      <p class="small">While you're in Cooking Buddy, a cooking bar follows you to every page. Phones pause web apps in the background, so timers can't ring while you're in another app — when you come back, Cooking Buddy tells you what finished and when.</p>
+      <label class="check"><input type="checkbox" data-bool="iosShortcut" ${s.iosShortcut ? 'checked' : ''}><span>Show an "iPhone" button on timers (Apple Shortcuts)</span></label>
+      ${s.iosShortcut ? `<div class="callout small stack-sm"><b>One-time setup on iPhone</b>
+        <ol style="margin:0;padding-left:1.2rem"><li>Open the <b>Shortcuts</b> app and tap <b>+</b>.</li><li>Add the action <b>Start Timer</b>. Tap its time and choose <b>Shortcut Input</b>, set to minutes.</li><li>Name the shortcut exactly: <b>${esc(s.shortcutName || 'Cooking Buddy Timer')}</b>.</li></ol>
+        <p style="margin:0">Then the iPhone button starts a real Clock timer that rings in any app. <b>Heads up:</b> it's a copy — pausing or cancelling in Cooking Buddy won't change the Clock timer.</p>
+        <label class="field"><span>Shortcut name</span><input type="text" data-text="shortcutName" value="${esc(s.shortcutName || 'Cooking Buddy Timer')}"></label></div>` : ''}
+      <p class="tiny muted">On desktop Chrome and Edge, cook mode has a "Pop out" button for a floating mini timer window.</p>
     </section>
     <section class="card stack" aria-labelledby="det-h"><h2 id="det-h">How much detail?</h2>
       <p class="small muted">Track as much or as little as you like. You can override single features below.</p>
@@ -63,6 +74,8 @@ export async function render(main) {
     if (d.num) await saveSettings({ [d.num]: parseFloat(t.value) || null });
     if (d.text) await saveSettings({ [d.text]: t.value.trim() });
     if (d.list) await saveSettings({ [d.list]: t.value.split(',').map(x => x.trim()).filter(Boolean) });
+    if (t.dataset.timerwarn != null) await saveSettings({ timerWarn: t.value === 'pct' ? 'pct' : +t.value });
+    if (d.bool === 'iosShortcut') { draw(); }
     if (d.feature) { const v = t.value === '' ? null : t.value === 'true' ? true : t.value === 'false' ? false : t.value; await saveSettings({ features: { [d.feature]: v } }); }
     clearCalcCache();
     announce('Saved');

@@ -7,7 +7,7 @@ export const DEFAULT_SETTINGS = {
   theme: 'cozy', contrast: 'normal', font: 'default', spacing: 'normal', scale: 1, motion: 'auto', targets: 'normal',
   detail: 'home', units: 'us', calorieTarget: 400, servingFlOz: 15, avoid: [], avoidAllergens: [],
   features: { nutrition: null, cost: null, quantities: null, yieldPrompt: null },
-  readAloud: false, handsFree: false, keepAwake: true, timerSound: true, vibrate: true,
+  readAloud: false, handsFree: false, keepAwake: true, timerSound: true, vibrate: true, timerWarn: 60, iosShortcut: false, shortcutName: 'Cooking Buddy Timer',
   onboarded: false, authorMode: false, householdName: '', stores: [], lastBackup: null, favorites: []
 };
 

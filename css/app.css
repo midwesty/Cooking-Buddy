@@ -344,3 +344,60 @@ h2 .ic, h3 .ic { width: 1.05em; height: 1.05em; }
   .topbar #topbar-actions .btn { padding: 0; width: var(--tap); border-radius: 50%; }
   .tabbar a { font-size: .68rem; text-align: center; line-height: 1.1; }
 }
+
+/* ---------- Width discipline: nothing is ever wider than the screen ---------- */
+html, body { max-width: 100%; overflow-x: clip; }
+.app > *, main, .card, .stack > *, .grid > *, .grid-2 > *, .cook > *, .row > * { min-width: 0; }
+.zone-tabs, .timers, .cook-tabs, .thumbs, .seg-scroll {
+  max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  padding-right: 24px;
+}
+.zone-tabs > *, .cook-tabs > * { flex: none; }
+.seg { max-width: 100%; }
+h1, h2, h3, .rcard h2 { overflow-wrap: anywhere; }
+.steptext, .ing-list li, .checklist .what { overflow-wrap: anywhere; }
+.topbar { min-width: 0; }
+.topbar .brand { min-width: 0; flex: 0 1 auto; }
+.topbar .brand > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#topbar-actions { flex: none; }
+
+/* ---------- Cooking bar (mini player) ---------- */
+.cookbar { position: fixed; left: .5rem; right: .5rem; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 70; display: flex; align-items: center; gap: .4rem; padding: .35rem .4rem .35rem .5rem; border-radius: var(--radius); background: var(--surface); border: 2px solid var(--accent-2); box-shadow: 0 6px 24px rgb(0 0 0 / .22); }
+.cookbar[hidden] { display: none; }
+.cookbar .cb-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--text); min-height: 48px; }
+.cookbar .cb-ic { width: 38px; height: 38px; border-radius: 50%; background: var(--accent-2-soft); display: grid; place-items: center; flex: none; color: var(--accent-2); }
+.cookbar .cb-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.cookbar .cb-what { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cookbar .cb-timer { font-size: .85rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cookbar .cb-count { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; padding: 0 .35rem; }
+.cookbar.warning { border-color: var(--warn); background: var(--warn-soft); }
+.cookbar.final, .cookbar.done { border-color: var(--danger); background: var(--danger-soft); }
+.cookbar.final .cb-count, .cookbar.done .cb-count { color: var(--danger); }
+body.has-cookbar main { padding-bottom: calc(10rem + env(safe-area-inset-bottom)); }
+body.has-cookbar .toasts { bottom: calc(140px + env(safe-area-inset-bottom)); }
+@media (min-width: 960px) { .cookbar { left: auto; right: 1rem; bottom: 1rem; width: 420px; } body.has-cookbar .toasts { bottom: 100px; } }
+
+/* ---------- Timer stages ---------- */
+.timer-sec { display: flex; flex-direction: column; gap: .35rem; }
+#timer-head { gap: .4rem; }
+.timer { position: relative; min-width: 190px; }
+.timer .lbl.linkish { background: none; border: 0; padding: 0; text-align: left; color: var(--muted); font: inherit; font-size: .84rem; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.timer .stage { font-size: .8rem; font-weight: 800; min-height: 1.1em; display: flex; align-items: center; gap: .25rem; }
+.timer.warning { border-color: var(--warn); background: var(--warn-soft); }
+.timer.warning .stage { color: var(--warn); }
+.timer.final { border-color: var(--danger); background: var(--danger-soft); animation: pulse-slow 1s ease-in-out infinite; }
+.timer.final .t, .timer.done .t, .timer.final .stage, .timer.done .stage { color: var(--danger); }
+.timer.done { border-color: var(--danger); background: var(--danger-soft); animation: ring 1s infinite; }
+.timer.paused { opacity: .85; border-style: dashed; }
+.timer.warning .bar i { background: var(--warn); }
+.timer.final .bar i, .timer.done .bar i { background: var(--danger); }
+.timers .add-timer { flex: none; align-self: stretch; border-radius: var(--radius); }
+.cookbar.final, .cookbar.done { animation: pulse-slow 1s ease-in-out infinite; }
+/* slow (1 Hz) and soft: well under the 3-flashes-per-second seizure threshold */
+@keyframes pulse-slow { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--danger) 30%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .timer.final, .timer.done, .cookbar.final, .cookbar.done { animation: none; outline: 3px solid var(--danger); } }
+[data-motion="reduce"] .timer.final, [data-motion="reduce"] .timer.done, [data-motion="reduce"] .cookbar.final, [data-motion="reduce"] .cookbar.done { outline: 3px solid var(--danger); }
+@media (max-width: 480px) { .cook-head h1 { font-size: 1.35rem; } }
+.rcard .ph:not(:has(img)) { aspect-ratio: 16 / 4; }
+.rcard .ph:not(:has(img)) .ic { width: 40px; height: 40px; }

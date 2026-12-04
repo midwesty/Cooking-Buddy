@@ -1,6 +1,6 @@
 // Batch Day planner: pick a few recipes, see shared ingredients, pots, containers, freezer space and one shopping list.
 import { S, on, getRecipe, myPots, stockOf, saveShop, catalogEquipment } from '../state.js';
-import { db } from '../store.js';
+import { getSession, setSession } from '../cooking.js';
 import { esc, icon, $, openDialog, toast, today, confirmDialog } from '../ui.js';
 import { calcFor, hasCabinet, makeability } from '../logic.js';
 import { counts } from '../calc.js';
@@ -125,12 +125,14 @@ export async function render(main) {
       return;
     }
     if (b.dataset.cookall != null) {
-      const existing = await db.getKV('cookSession');
+      const existing = getSession();
       const blank = (id, scale) => ({ id, scale, step: 0, doneSteps: [], checked: {}, actual: {}, skipped: {}, subs: {}, added: [], changes: [], usedMaybe: {} });
       const order = plan.map(p => ({ ...p, r: getRecipe(p.id) })).filter(p => p.r).sort((a, b) => (ORDER[a.r.method] ?? 5) - (ORDER[b.r.method] ?? 5));
-      const session = existing && existing.recipes?.length ? existing : { started: Date.now(), active: 0, recipes: [], timers: [] };
+      const session = existing || { started: Date.now(), active: 0, recipes: [], timers: [] };
+      session.recipes = session.recipes || []; session.timers = session.timers || [];
       for (const p of order) if (!session.recipes.some(d => d.id === p.id)) session.recipes.push(blank(p.id, p.scale));
-      await db.setKV('cookSession', session);
+      if (!session.recipes.length) session.active = 0;
+      setSession(session);
       go('/cook');
     }
   });

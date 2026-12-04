@@ -1,5 +1,5 @@
 import { S, on, getRecipe, saveCabinetItem, deleteCabinetItem, ctx, saveSettings } from '../state.js';
-import { db } from '../store.js';
+import { getSession } from '../cooking.js';
 import { esc, icon, toast, relDays, daysUntil, fmtDate } from '../ui.js';
 import { searchRecipes, DEFAULT_FILTERS, hasCabinet, eatSoon, mealsIn, isFav } from '../logic.js';
 import { needsChecking } from '../calc.js';
@@ -7,7 +7,7 @@ import { recipeCard, hydratePhotos } from './common.js';
 
 export async function render(main) {
   const draw = async () => {
-    const session = await db.getKV('cookSession');
+    const session = getSession();
     const hour = new Date().getHours();
     const hello = hour < 5 ? 'Late-night pot?' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
     const name = S.settings.householdName;

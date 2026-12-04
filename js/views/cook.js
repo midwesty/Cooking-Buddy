@@ -8,15 +8,15 @@ import { needsChecking } from '../calc.js';
 import { parseRange, normUnit, potQuarts, fmtNum, VOLUME_ML } from '../units.js';
 import { setTopActions } from './common.js';
 import { go } from '../app.js';
+import { getSession, setSession, persist, onCook, addTimer, timerAction, sortedTimers, stageOf, remaining, mmss, agoText, shortcutURL, miniSupported, openMini } from '../cooking.js';
 
 const UNITS = ['whole', 'tsp', 'tbsp', 'cup', 'fl oz', 'oz', 'lb', 'g', 'ml', 'l', 'qt', 'can', 'clove', 'stalk', 'bag', 'jar', 'packet', 'bunch', 'pinch'];
 const STOP = new Set(['powder', 'pepper', 'sauce', 'juice', 'oil', 'blend', 'mix', 'base', 'fresh', 'frozen', 'canned', 'dried', 'ground', 'yellow', 'green', 'white', 'black', 'red', 'chicken', 'cubes', 'flakes', 'paste', 'seasoned', 'instant', 'large', 'small']);
 
-let session = null, tickTimer = null, saveTimer = null, wakeLock = null, audio = null, recog = null;
+let session = null, wakeLock = null, recog = null;
 
 const blankDish = (id, scale = 1) => ({ id, scale, step: 0, doneSteps: [], checked: {}, actual: {}, skipped: {}, subs: {}, added: [], changes: [], usedMaybe: {} });
-async function loadSession() { session = await db.getKV('cookSession') || null; return session; }
-function persist() { clearTimeout(saveTimer); saveTimer = setTimeout(() => db.setKV('cookSession', session), 250); }
+function loadSession() { session = getSession(); return session; }
 const dish = () => session.recipes[session.active] || session.recipes[0];
 const recipeOf = d => getRecipe(d.id);
 const stamp = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -40,12 +40,13 @@ export function ingredientsInStep(r, stepText) {
 
 export async function render(main, [id], query) {
   document.body.classList.add('cooking');
-  await loadSession();
+  loadSession();
   if (id) {
     id = decodeURIComponent(id);
     if (!getRecipe(id)) { main.innerHTML = `<div class="empty"><h1>Recipe not found</h1></div>`; return; }
     const scale = parseFloat(query.get('scale')) || 1;
-    if (!session) session = { started: Date.now(), active: 0, recipes: [blankDish(id, scale)], timers: [] };
+    if (!session) { setSession({ started: Date.now(), active: 0, recipes: [blankDish(id, scale)], timers: [] }); session = getSession(); }
+    else if (!session.recipes) session.recipes = [];
     else {
       const i = session.recipes.findIndex(d => d.id === id);
       if (i >= 0) session.active = i;
@@ -55,15 +56,15 @@ export async function render(main, [id], query) {
     history.replaceState(null, '', '#/cook');
   }
   if (!session || !session.recipes.length) {
-    session = null;
     main.innerHTML = `<div class="empty">${icon('pot')}<h1>Nothing cooking</h1><p>Pick a recipe and tap <b>Start cooking</b>. You can cook several dishes at once with all their timers in one place.</p><a class="btn primary" href="#/recipes">Choose a recipe</a></div>`;
     document.body.classList.remove('cooking');
     return;
   }
   session.recipes = session.recipes.filter(d => getRecipe(d.id));
   if (session.active >= session.recipes.length) session.active = 0;
+  mainRef = main;
   paint(main);
-  startTick();
+  const offCook = onCook(w => { if (w === 'tick') tickTimers(); else if (w === 'session') { session = getSession(); if (!session) return; drawTimers(); } });
   if (S.settings.keepAwake) requestWake();
   const vis = () => { if (document.visibilityState === 'visible' && S.settings.keepAwake) requestWake(); };
   document.addEventListener('visibilitychange', vis);
@@ -73,7 +74,7 @@ export async function render(main, [id], query) {
     if (e.key === 'ArrowLeft' || e.key === 'b') { prevStep(main); e.preventDefault(); }
   };
   document.addEventListener('keydown', keys);
-  return () => { clearInterval(tickTimer); document.removeEventListener('visibilitychange', vis); document.removeEventListener('keydown', keys); releaseWake(); stopAlarm(); stopVoice(); speechSynthesis && speechSynthesis.cancel && speechSynthesis.cancel(); };
+  return () => { offCook(); document.removeEventListener('visibilitychange', vis); document.removeEventListener('keydown', keys); releaseWake(); stopVoice(); speechSynthesis && speechSynthesis.cancel && speechSynthesis.cancel(); };
 }
 
 function paint(main) {
@@ -92,7 +93,7 @@ function paint(main) {
       <button class="btn small" data-act="add-dish">${icon('plus')}<span>Add a dish</span></button>
     </div>
     ${session.recipes.length > 1 ? `<div class="cook-tabs" role="tablist" aria-label="Dishes cooking now">${session.recipes.map((x, i) => `<button role="tab" class="chip" aria-selected="${i === session.active}" aria-pressed="${i === session.active}" data-tab="${i}">${esc(getRecipe(x.id)?.title || '')} · ${Math.min(x.step + 1, (getRecipe(x.id)?.steps || []).length)}/${(getRecipe(x.id)?.steps || []).length}</button>`).join('')}</div>` : ''}
-    <section aria-label="Timers"><div class="timers" id="timers"></div></section>
+    <section aria-label="Timers" class="timer-sec"><div class="row" id="timer-head" aria-live="off"></div><div class="timers" id="timers"></div></section>
     <div class="cook">
       <div class="stack">
         <section class="card now" aria-labelledby="now-h">
@@ -169,22 +170,26 @@ function wire(main) {
     if (ds.adjust) { await adjustDialog(d, r.ingredients.find(i => i.id === ds.adjust)); paint(main); return; }
     if (ds.unadd != null) { const a = d.added.splice(+ds.unadd, 1)[0]; logChange(d, `Removed added ${a.name}`); paint(main); return; }
     if (ds.quick) { logChange(d, ds.quick, 'note'); paint(main); announce('Noted'); return; }
-    if (ds.timer) return timerAction(ds.timer, ds.op, main);
+    if (ds.timer) { timerAction(ds.timer, ds.op, ds.arg ? +ds.arg : undefined); drawTimers(); return; }
+    if (ds.rename) { const t = session.timers.find(x => x.id === ds.rename); if (t) { await customTimer(t); drawTimers(); } return; }
+    if (ds.jump) { const t = session.timers.find(x => x.id === ds.jump); const i = t ? session.recipes.findIndex(x => x.id === t.recipeId) : -1; if (i >= 0) { session.active = i; if (t.step != null) session.recipes[i].step = t.step; persist(); paint(main); } return; }
+    if (ds.timernext) { const t = session.timers.find(x => x.id === ds.timernext); const i = session.recipes.findIndex(x => x.id === t.recipeId); timerAction(t.id, 'dismiss'); if (i >= 0) { session.active = i; nextStep(main); } return; }
     switch (ds.act) {
       case 'next': return nextStep(main);
       case 'prev': return prevStep(main);
       case 'read': return speak((r.steps[d.step] || {}).text);
-      case 'step-timer': { const s = r.steps[d.step]; addTimer(`${r.title.split(' ').slice(0, 3).join(' ')} · step ${d.step + 1}`, s.timerMin, d.id); return; }
+      case 'step-timer': { const s = r.steps[d.step]; addTimer(`${r.title.split(/[ ,]+/).slice(0, 2).join(' ')} · step ${d.step + 1}`, s.timerMin, d.id, d.step); drawTimers(); return; }
       case 'note': { const inp = $('#note-in', main); if (inp.value.trim()) { logChange(d, inp.value.trim()); inp.value = ''; paint(main); $('#note-in', main).focus(); } return; }
       case 'add-ing': return addIngredientDialog(d, main);
       case 'add-dish': return addDishDialog(main);
       case 'add-timer': return customTimer();
+      case 'mini': return openMini();
       case 'voice': return recog ? (stopVoice(), paint(main)) : startVoice(main);
       case 'finish': return wrapUp(main);
       case 'abandon': {
         if (await confirmDialog('Stop cooking without saving?', `This clears ${session.recipes.length > 1 ? 'this dish' : 'the session'} without logging anything.`, { ok: 'Stop', danger: true })) {
           session.recipes.splice(session.active, 1); session.active = 0;
-          if (!session.recipes.length) { session = null; await db.setKV('cookSession', null); go('/recipe/' + encodeURIComponent(r.id)); return; }
+          if (!session.recipes.length) { if (!session.timers.length) setSession(null); else persist(); session = getSession(); go('/recipe/' + encodeURIComponent(r.id)); return; }
           persist(); paint(main);
         }
       }
@@ -255,89 +260,66 @@ async function addDishDialog(main) {
   session.recipes.push(blankDish(res.form.elements.id.value)); session.active = session.recipes.length - 1; persist(); paint(main);
 }
 
-// ---------- timers ----------
-function addTimer(label, minutes, recipeId) {
-  const ms = Math.round(minutes * 60000);
-  session.timers.push({ id: newId('t'), label, recipeId, durationMs: ms, endsAt: Date.now() + ms, state: 'running' });
-  persist(); drawTimers(); announce(`${label}: ${fmtNum(minutes)} minute timer started`);
-  unlockAudio();
-}
-async function customTimer() {
+// ---------- timers (engine lives in cooking.js) ----------
+let mainRef = null;
+async function customTimer(prefill = {}) {
   const res = await openDialog({
-    title: 'New timer',
-    body: `<div class="stack-sm"><label class="field"><span>Label</span><input type="text" name="label" value="${esc((recipeOf(dish())?.title || 'Timer').split(' ').slice(0, 3).join(' '))}"></label>
-      <label class="field"><span>Minutes</span><input type="number" inputmode="decimal" name="min" min="0.1" step="0.5" value="10" autofocus></label>
-      <div class="row">${[1, 3, 5, 10, 15, 20, 30, 45, 60].map(m => `<button type="button" class="chip" onclick="this.form.min.value=${m}">${m} min</button>`).join('')}</div></div>`,
-    foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Start</button>`
+    title: prefill.id ? 'Rename timer' : 'New timer',
+    body: `<div class="stack-sm"><label class="field"><span>Label</span><input type="text" name="label" value="${esc(prefill.label || (recipeOf(dish())?.title || 'Timer').split(' ').slice(0, 3).join(' '))}"></label>
+      ${prefill.id ? '' : `<label class="field"><span>Minutes</span><input type="number" inputmode="decimal" name="min" min="0.1" step="0.5" value="10" autofocus></label>
+      <div class="row">${[1, 3, 5, 10, 15, 20, 30, 45, 60].map(m => `<button type="button" class="chip" data-min="${m}">${m} min</button>`).join('')}</div>`}</div>`,
+    foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">${prefill.id ? 'Save' : 'Start'}</button>`,
+    onOpen: d => d.addEventListener('click', e => { const b = e.target.closest('[data-min]'); if (b) d.querySelector('[name="min"]').value = b.dataset.min; })
   });
   if (res.value !== 'ok') return;
+  if (prefill.id) { timerAction(prefill.id, 'rename', res.form.elements.label.value); return; }
   const m = parseFloat(res.form.elements.min.value);
   if (m > 0) addTimer(res.form.elements.label.value || 'Timer', m, dish().id);
 }
-function remaining(t) { return t.state === 'running' ? t.endsAt - Date.now() : t.state === 'paused' ? t.remainingMs : 0; }
-const mmss = ms => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(ss).padStart(2, '0'); };
+const STAGE_LABEL = { running: '', warning: 'Almost done', final: 'Seconds left', done: 'Done!', paused: 'Paused' };
+function timerHTML(t, big = false) {
+  const st = stageOf(t), rem = remaining(t), pct = t.durationMs ? Math.min(100, 100 - rem / t.durationMs * 100) : 100;
+  const r = getRecipe(t.recipeId);
+  const onStep = t.step != null && session.recipes.some(d => d.id === t.recipeId && d.step === t.step);
+  return `<div class="timer ${st}${big ? ' big' : ''}" role="timer" aria-label="${esc(t.label)}" data-tid="${t.id}">
+    <button class="lbl linkish" data-jump="${t.id}" title="Go to this dish">${esc(t.label)}</button>
+    <span class="t" data-t>${st === 'done' ? 'Done!' : mmss(rem)}</span>
+    <span class="stage" data-stage>${st === 'done' ? `${icon('alert')} finished ${agoText(t)}` : STAGE_LABEL[st] ? `${st === 'paused' ? icon('pause') : icon('alert')} ${STAGE_LABEL[st]}` : ''}</span>
+    <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    <div class="row" style="gap:.25rem">${st === 'done'
+      ? `<button class="btn small primary" data-timer="${t.id}" data-op="dismiss">${icon('check')}<span>OK</span></button><button class="btn small" data-timer="${t.id}" data-op="plus" data-arg="1">+1</button><button class="btn small" data-timer="${t.id}" data-op="plus" data-arg="5">+5</button>${onStep ? `<button class="btn small" data-timernext="${t.id}">Next step ${icon('right')}</button>` : ''}`
+      : `<button class="btn small icon" data-timer="${t.id}" data-op="${t.state === 'running' ? 'pause' : 'resume'}" aria-label="${t.state === 'running' ? 'Pause' : 'Resume'} ${esc(t.label)}">${icon(t.state === 'running' ? 'pause' : 'play')}</button><button class="btn small" data-timer="${t.id}" data-op="plus" data-arg="1" aria-label="Add one minute to ${esc(t.label)}">+1</button><button class="btn small icon" data-rename="${t.id}" aria-label="Rename ${esc(t.label)}">${icon('edit')}</button><button class="btn small icon" data-timer="${t.id}" data-op="dismiss" aria-label="Cancel ${esc(t.label)}">${icon('x')}</button>${S.settings.iosShortcut ? `<a class="btn small" href="${shortcutURL(t)}" aria-label="Also set ${esc(t.label)} on iPhone">${icon('timer')}<span>iPhone</span></a>` : ''}`}</div></div>`;
+}
 function drawTimers() {
   const box = document.getElementById('timers');
   if (!box || !session) return;
-  box.innerHTML = session.timers.map(t => {
-    const rem = remaining(t), pct = t.durationMs ? Math.min(100, 100 - rem / t.durationMs * 100) : 100;
-    return `<div class="timer ${t.state}" role="timer" aria-label="${esc(t.label)}" data-tid="${t.id}">
-      <span class="lbl">${esc(t.label)}</span><span class="t" data-t>${t.state === 'done' ? 'Done!' : mmss(rem)}</span>
-      <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
-      <div class="row" style="gap:.25rem">${t.state === 'done' ? `<button class="btn small primary" data-timer="${t.id}" data-op="dismiss">${icon('check')}<span>OK</span></button><button class="btn small" data-timer="${t.id}" data-op="plus">+1 min</button>` :
-      `<button class="btn small icon" data-timer="${t.id}" data-op="${t.state === 'running' ? 'pause' : 'resume'}" aria-label="${t.state === 'running' ? 'Pause' : 'Resume'} ${esc(t.label)}">${icon(t.state === 'running' ? 'pause' : 'play')}</button><button class="btn small" data-timer="${t.id}" data-op="plus" aria-label="Add one minute to ${esc(t.label)}">+1</button><button class="btn small icon" data-timer="${t.id}" data-op="dismiss" aria-label="Cancel ${esc(t.label)}">${icon('x')}</button>`}</div></div>`;
-  }).join('') + `<button class="btn" data-act="add-timer" style="flex:none;align-self:stretch;border-radius:var(--radius)">${icon('timer')}<span>Add timer</span></button>`;
+  const ts = sortedTimers();
+  const head = document.getElementById('timer-head');
+  if (head) {
+    const top = ts[0];
+    head.innerHTML = top ? `<span class="small muted">${ts.length} timer${ts.length > 1 ? 's' : ''} · next:</span> <b>${esc(top.label)}</b> <span class="chip ${stageOf(top) === 'running' || stageOf(top) === 'paused' ? '' : stageOf(top) === 'warning' ? 'warn' : 'danger'}" data-headt>${stageOf(top) === 'done' ? 'Done!' : mmss(remaining(top))}</span>` : `<span class="small muted">No timers running.</span>`;
+  }
+  box.innerHTML = ts.map(t => timerHTML(t)).join('') + `<button class="btn add-timer" data-act="add-timer">${icon('timer')}<span>Add timer</span></button>${miniSupported() ? `<button class="btn add-timer" data-act="mini">${icon('copy')}<span>Pop out</span></button>` : ''}`;
 }
-function timerAction(id, op, main) {
-  const t = session.timers.find(x => x.id === id); if (!t) return;
-  if (op === 'pause') { t.remainingMs = t.endsAt - Date.now(); t.state = 'paused'; }
-  if (op === 'resume') { t.endsAt = Date.now() + t.remainingMs; t.state = 'running'; }
-  if (op === 'plus') { if (t.state === 'done') { t.state = 'running'; t.endsAt = Date.now() + 60000; t.durationMs = 60000; } else if (t.state === 'running') { t.endsAt += 60000; t.durationMs += 60000; } else { t.remainingMs += 60000; t.durationMs += 60000; } }
-  if (op === 'dismiss') session.timers = session.timers.filter(x => x !== t);
-  if (!session.timers.some(x => x.state === 'done')) stopAlarm();
-  persist(); drawTimers();
-}
-function startTick() {
-  clearInterval(tickTimer);
-  tickTimer = setInterval(() => {
-    if (!session) return;
-    let changed = false;
-    for (const t of session.timers) {
-      if (t.state === 'running' && t.endsAt <= Date.now()) { t.state = 'done'; changed = true; ring(t); }
-    }
-    if (changed) { persist(); drawTimers(); return; }
-    for (const el of document.querySelectorAll('[data-tid]')) {
-      const t = session.timers.find(x => x.id === el.dataset.tid); if (!t || t.state !== 'running') continue;
-      const rem = remaining(t);
-      el.querySelector('[data-t]').textContent = mmss(rem);
-      el.querySelector('.bar i').style.width = Math.min(100, 100 - rem / t.durationMs * 100) + '%';
-    }
-  }, 250);
+function tickTimers() {
+  if (!session) return;
+  let restage = false;
+  for (const el of document.querySelectorAll('#timers [data-tid]')) {
+    const t = session.timers.find(x => x.id === el.dataset.tid); if (!t) { restage = true; continue; }
+    const st = stageOf(t);
+    if (!el.classList.contains(st)) { restage = true; break; }
+    if (t.state !== 'running') continue;
+    const rem = remaining(t);
+    el.querySelector('[data-t]').textContent = mmss(rem);
+    el.querySelector('.bar i').style.width = Math.min(100, 100 - rem / t.durationMs * 100) + '%';
+  }
+  if (restage) { drawTimers(); return; }
+  const top = sortedTimers()[0], h = document.querySelector('[data-headt]');
+  if (top && h && top.state === 'running') h.textContent = mmss(remaining(top));
 }
 
-// ---------- alarm, speech, wake lock ----------
-function unlockAudio() { try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); } catch (e) { } }
-let alarmLoop = null;
-function ring(t) {
-  announce(`Timer done: ${t.label}`, true);
-  if (S.settings.vibrate && navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 600]);
-  if (!S.settings.timerSound) return;
-  unlockAudio();
-  if (alarmLoop) return;
-  const beep = () => {
-    if (!audio) return;
-    const now = audio.currentTime;
-    for (let i = 0; i < 3; i++) {
-      const o = audio.createOscillator(), g = audio.createGain();
-      o.type = 'sine'; o.frequency.value = i === 2 ? 1046 : 880;
-      g.gain.setValueAtTime(0.0001, now + i * 0.22); g.gain.exponentialRampToValueAtTime(0.35, now + i * 0.22 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.22 + 0.18);
-      o.connect(g).connect(audio.destination); o.start(now + i * 0.22); o.stop(now + i * 0.22 + 0.2);
-    }
-  };
-  beep(); alarmLoop = setInterval(beep, 1600);
-  setTimeout(stopAlarm, 90000);
-}
-function stopAlarm() { clearInterval(alarmLoop); alarmLoop = null; }
+// ---------- speech, wake lock ----------
+
 function speak(text) {
   if (!text || !window.speechSynthesis) { toast('Read-aloud isn\'t available in this browser'); return; }
   speechSynthesis.cancel();
@@ -356,8 +338,8 @@ function startVoice(main) {
     if (/\b(next|done)\b/.test(said)) nextStep(main);
     else if (/\b(back|previous)\b/.test(said)) prevStep(main);
     else if (/\b(read|repeat|again)\b/.test(said)) speak((recipeOf(dish()).steps[dish().step] || {}).text);
-    else if (/\btimer\b/.test(said)) { const m = said.match(/(\d+)/); const s = recipeOf(dish()).steps[dish().step]; if (m) addTimer('Voice timer', +m[1], dish().id); else if (s && s.timerMin) addTimer(`Step ${dish().step + 1}`, s.timerMin, dish().id); }
-    else if (/\b(stop|okay|ok)\b/.test(said)) { session.timers.filter(t => t.state === 'done').forEach(t => timerAction(t.id, 'dismiss', main)); }
+    else if (/\btimer\b/.test(said)) { const m = said.match(/(\d+)/); const s = recipeOf(dish()).steps[dish().step]; if (m) addTimer('Voice timer', +m[1], dish().id); else if (s && s.timerMin) addTimer(`Step ${dish().step + 1}`, s.timerMin, dish().id, dish().step); drawTimers(); }
+    else if (/\b(stop|okay|ok)\b/.test(said)) { session.timers.filter(t => t.state === 'done').forEach(t => timerAction(t.id, 'dismiss')); drawTimers(); }
   };
   recog.onend = () => { if (recog) try { recog.start(); } catch (e) { } };
   try { recog.start(); toast('Listening: say "next", "back", "read", "timer 5" or "OK".'); } catch (e) { recog = null; }
@@ -468,10 +450,10 @@ async function wrapUp(main) {
   session.recipes.splice(session.active, 1);
   session.timers = session.timers.filter(t => t.recipeId !== d.id || t.state === 'running');
   session.active = 0;
-  if (!session.recipes.length) { session = null; await db.setKV('cookSession', null); }
+  if (!session.recipes.length && !session.timers.length) { setSession(null); session = null; }
   else persist();
   toast(`Nice cook!${fz ? ` ${fz} portion${fz > 1 ? 's' : ''} in the freezer.` : ''}`);
-  go(session ? '/cook' : '/recipe/' + encodeURIComponent(target.id));
+  go(session && session.recipes.length ? '/cook' : '/recipe/' + encodeURIComponent(target.id));
 }
 
 function ratingRow(people, n) {
