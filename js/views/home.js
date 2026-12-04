@@ -1,0 +1,67 @@
+import { S, on, getRecipe, saveCabinetItem, deleteCabinetItem, ctx, saveSettings } from '../state.js';
+import { db } from '../store.js';
+import { esc, icon, toast, relDays, daysUntil, fmtDate } from '../ui.js';
+import { searchRecipes, DEFAULT_FILTERS, hasCabinet, eatSoon, mealsIn, isFav } from '../logic.js';
+import { needsChecking } from '../calc.js';
+import { recipeCard, hydratePhotos } from './common.js';
+
+export async function render(main) {
+  const draw = async () => {
+    const session = await db.getKV('cookSession');
+    const hour = new Date().getHours();
+    const hello = hour < 5 ? 'Late-night pot?' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+    const name = S.settings.householdName;
+    const soon = eatSoon().slice(0, 6);
+    const frozen = mealsIn('freezer').sort((a, b) => (a.addedOn || '').localeCompare(b.addedOn || ''));
+    const frozenTotal = frozen.reduce((a, c) => a + (c.portions || 1), 0);
+    const preserved = S.cabinet.filter(c => c.zone === 'preserved' && c.level !== 'out');
+    const makeNow = hasCabinet() ? searchRecipes({ ...DEFAULT_FILTERS, makeNow: true, hidAvoid: true }).slice(0, 3) : [];
+    const favs = [...S.recipes.values()].filter(isFav).slice(0, 3);
+    const checkCount = [...S.recipes.values()].filter(r => needsChecking(r, ctx()).some(x => x.kind !== 'maybe')).length;
+    const lowStock = S.cabinet.filter(c => !c.recipeId && c.level === 'low').length;
+    const hasData = S.userRecipes.length || S.logs.length || S.cabinet.length;
+    const staleBackup = hasData && (!S.settings.lastBackup || daysUntil(S.settings.lastBackup.slice(0, 10)) < -30);
+
+    main.innerHTML = `
+      <h1 class="home-hello">${hello}${name ? ', ' + esc(name) : ''}.</h1>
+      ${session && session.recipes && session.recipes.length ? `<a class="card callout ok row" href="#/cook" style="text-decoration:none;color:inherit">${icon('pot')}<span><b>Back to the stove</b><br><span class="small">${esc(session.recipes.map(d => getRecipe(d.id)?.title).filter(Boolean).join(' + '))}${session.timers?.length ? ` · ${session.timers.length} timer${session.timers.length > 1 ? 's' : ''}` : ''}</span></span></a>` : ''}
+      <div class="quick" style="margin-bottom:1rem">
+        <a class="btn" href="#/recipes">${icon('search')}<span>Find a recipe</span></a>
+        <a class="btn" href="#/cabinet">${icon('cabinet')}<span>My cabinet</span></a>
+        <a class="btn" href="#/plan">${icon('plan')}<span>Batch Day</span></a>
+        <a class="btn" href="#/receipt">${icon('receipt')}<span>Add a receipt</span></a>
+        <a class="btn" href="#/new">${icon('plus')}<span>New recipe</span></a>
+      </div>
+      ${staleBackup ? `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('alert')} Your recipes and cabinet live on this device. Save a backup now and then.</span><a class="btn small" href="#/data">Back up</a></div>` : ''}
+      <div class="grid-2">
+        <section class="card" aria-labelledby="soon-h"><h2 id="soon-h">${icon('fridge')} Eat these first</h2>
+          ${soon.length ? `<ul class="list">${soon.map(c => { const d = daysUntil(c.useBy); return `<li class="row between"><span><b>${esc(c.name || getRecipe(c.recipeId)?.title || 'Leftovers')}</b><br><span class="small ${d <= 0 ? '' : 'muted'}">${c.portions ? c.portions + ' portion' + (c.portions > 1 ? 's' : '') + ' · ' : ''}${d < 0 ? `<span class="chip danger">past use-by</span>` : `use ${relDays(c.useBy)}`}</span></span>${c.portions ? `<button class="btn small" data-eat="${esc(c.id)}">${icon('bowl')}<span>Ate one</span></button>` : ''}</li>`; }).join('')}</ul>` : '<p class="muted">Nothing waiting in the fridge.</p>'}
+        </section>
+        <section class="card" aria-labelledby="frz-h"><h2 id="frz-h">${icon('snow')} In the freezer</h2>
+          ${frozen.length ? `<p class="small muted">${frozenTotal} portion${frozenTotal > 1 ? 's' : ''} of ${frozen.length} dish${frozen.length > 1 ? 'es' : ''} — oldest first.</p><ul class="list">${frozen.slice(0, 6).map(c => `<li class="row between"><span><b>${esc(c.name || getRecipe(c.recipeId)?.title)}</b><br><span class="small muted">${c.portions ?? '?'} left · frozen ${fmtDate(c.addedOn)}</span></span><button class="btn small" data-eat="${esc(c.id)}">${icon('bowl')}<span>Ate one</span></button></li>`).join('')}</ul><a class="btn small" href="#/cabinet/freezer">Open freezer</a>` : `<p class="muted">Empty. Finish a cook and send portions here — or add what's already in there.</p><a class="btn small" href="#/cabinet/freezer">${icon('plus')}<span>Add freezer meals</span></a>`}
+        </section>
+      </div>
+      ${makeNow.length ? `<div class="section-title"><h2>Make it now</h2><a href="#/recipes?make=1">See all</a></div><div class="grid" id="mk">${makeNow.map(x => recipeCard(x.r, { mk: x.mk })).join('')}</div>` : ''}
+      ${!hasCabinet() ? `<div class="card callout" style="margin-top:1rem">${icon('cabinet')} <b>Tip:</b> add what's in your pantry and Cooking Buddy will show what you can make right now. <a href="#/cabinet">Stock the cabinet</a></div>` : ''}
+      ${favs.length ? `<div class="section-title"><h2>Favorites</h2><a href="#/recipes">All recipes</a></div><div class="grid" id="fv">${favs.map(r => recipeCard(r)).join('')}</div>` : ''}
+      <div class="grid-2" style="margin-top:1rem">
+        ${checkCount ? `<a class="card row" href="#/recipes" data-needs style="text-decoration:none;color:inherit">${icon('ruler')}<span><b>${checkCount} recipe${checkCount > 1 ? 's have' : ' has'} amounts to check</b><br><span class="small muted">Cook mode will ask as you go.</span></span></a>` : ''}
+        ${lowStock ? `<a class="card row" href="#/cabinet" style="text-decoration:none;color:inherit">${icon('alert')}<span><b>${lowStock} item${lowStock > 1 ? 's' : ''} running low</b><br><span class="small muted">Add them to your shopping list.</span></span></a>` : ''}
+        ${preserved.length ? `<a class="card row" href="#/cabinet/preserved" style="text-decoration:none;color:inherit">${icon('jar')}<span><b>${preserved.length} preserved item${preserved.length > 1 ? 's' : ''}</b><br><span class="small muted">Jars, dried and canned at home.</span></span></a>` : ''}
+      </div>`;
+    hydratePhotos(main);
+  };
+  await draw();
+  main.addEventListener('click', async e => {
+    const b = e.target.closest('[data-eat]');
+    if (b) {
+      const c = S.cabinet.find(x => x.id === b.dataset.eat); if (!c) return;
+      const left = (c.portions || 1) - 1;
+      if (left <= 0) { await deleteCabinetItem(c.id); toast(`That was the last ${c.name}`); }
+      else { await saveCabinetItem({ ...c, portions: left }); toast(`${left} left`); }
+      return;
+    }
+    if (e.target.closest('[data-needs]')) { e.preventDefault(); const f = JSON.parse(localStorage.getItem('cb-filters') || '{}'); f.needsCheck = true; localStorage.setItem('cb-filters', JSON.stringify(f)); location.hash = '#/recipes'; }
+  });
+  return on(w => { if (['cabinet', 'recipes', 'logs', 'settings'].includes(w)) draw(); });
+}

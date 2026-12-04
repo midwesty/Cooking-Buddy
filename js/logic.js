@@ -1,0 +1,152 @@
+// Search, "what can I make", and other cross-cutting helpers.
+import { S, ctx, stockOf, avgRating, logsFor, feature } from './state.js';
+import { calcRecipe, mid, needsChecking } from './calc.js';
+import { norm } from './convert.js';
+
+// ---------- calc cache ----------
+const cache = new Map();
+export function calcFor(r, scale = 1) {
+  const key = `${r.id}|${r.updated}|${scale}|${S.prices.length}|${S.logs.length}`;
+  if (!cache.has(key)) cache.set(key, calcRecipe(r, ctx(), { scale }));
+  return cache.get(key);
+}
+export function clearCalcCache() { cache.clear(); }
+
+// ---------- what can I make ----------
+const MINOR_GROUPS = new Set(['spice', 'finish', 'topping']);
+export function makeability(r) {
+  const missing = [], minorMissing = [], subs = [], low = [];
+  for (const ing of r.ingredients || []) {
+    if (ing.optional || ing.maybe || !ing.ref || ing.ref === 'water') continue;
+    const st = stockOf(ing.ref);
+    if (st === 'have' || st === 'low') { if (st === 'low') low.push(ing); continue; }
+    // try substitutes the cabinet has
+    const item = S.catalog.byId.get(ing.ref);
+    const sub = (item?.subs || []).find(s => stockOf(s));
+    if (sub) { subs.push({ ing, sub: S.catalog.byId.get(sub) }); continue; }
+    const minor = MINOR_GROUPS.has(ing.group) || item?.category === 'spices';
+    (minor ? minorMissing : missing).push(ing);
+  }
+  const n = missing.length;
+  const tier = n === 0 ? 'now' : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
+  return { tier, missing, minorMissing, subs, low };
+}
+export const TIER_LABEL = { now: 'Make it now', one: 'Missing 1 thing', two: 'Missing 2 things', more: 'Need a shopping trip' };
+export const hasCabinet = () => S.cabinet.some(c => !c.recipeId);
+
+// ---------- search & filters ----------
+export const DEFAULT_FILTERS = {
+  q: '', sort: 'smart', category: [], method: [], status: [], gooMin: 1, gooMax: 5, heatMax: 5,
+  kcalMax: null, proteinMin: null, fiberMin: null, sugarMax: null, sodiumMax: null, costMax: null,
+  makeNow: false, favorites: false, underTarget: false, highProtein: false, highFiber: false,
+  hidAvoid: true, allergens: [], photosOnly: false, mine: false, needsCheck: false
+};
+export function loadFilters() { try { return { ...DEFAULT_FILTERS, ...JSON.parse(localStorage.getItem('cb-filters') || '{}'), q: '' }; } catch (e) { return { ...DEFAULT_FILTERS }; } }
+export function saveFilters(f) { try { localStorage.setItem('cb-filters', JSON.stringify({ ...f, q: '' })); } catch (e) { } }
+export function activeFilterCount(f) {
+  let n = 0;
+  for (const k of ['category', 'method', 'status', 'allergens']) n += f[k].length ? 1 : 0;
+  if (f.gooMin > 1 || f.gooMax < 5) n++;
+  if (f.heatMax < 5) n++;
+  for (const k of ['kcalMax', 'proteinMin', 'fiberMin', 'sugarMax', 'sodiumMax', 'costMax']) if (f[k] != null && f[k] !== '') n++;
+  for (const k of ['photosOnly', 'mine', 'needsCheck']) if (f[k]) n++;
+  return n;
+}
+
+function haystack(r) {
+  const parts = [r.title, r.tagline, r.description, r.category, r.method, ...(r.flavorTags || []), ...(r.dietTags || []), ...(r.ingredients || []).map(i => i.name + ' ' + (S.catalog.byId.get(i.ref)?.aliases || []).join(' '))];
+  return norm(parts.join(' '));
+}
+// Nutrition words in the search box: "high protein", "low sodium", "under 300", "fiber"
+function queryNutrition(q) {
+  const out = {};
+  let m;
+  if ((m = q.match(/(?:under|below|less than|<)\s*(\d{2,4})\s*(?:cal|kcal|calories)?/))) { out.kcalMax = +m[1]; q = q.replace(m[0], ' '); }
+  if (/high[- ]?protein|protein/.test(q)) { out.proteinMin = 20; q = q.replace(/high[- ]?protein|protein/, ' '); }
+  if (/high[- ]?fiber|fiber|fibre/.test(q)) { out.fiberMin = 8; q = q.replace(/high[- ]?fiber|fiber|fibre/, ' '); }
+  if (/low[- ]?sodium/.test(q)) { out.sodiumMax = 700; q = q.replace(/low[- ]?sodium/, ' '); }
+  if (/low[- ]?sugar/.test(q)) { out.sugarMax = 8; q = q.replace(/low[- ]?sugar/, ' '); }
+  if (/cheap|budget/.test(q)) { out.costMax = 1.5; q = q.replace(/cheap|budget/, ' '); }
+  return { q: q.trim(), out };
+}
+
+export function searchRecipes(f) {
+  const target = S.settings.calorieTarget || 400;
+  let { q, out: nq } = queryNutrition(norm(f.q || ''));
+  const tokens = q.split(' ').filter(Boolean);
+  const avoid = (S.settings.avoid || []).map(norm).filter(Boolean);
+  const res = [];
+  for (const r of S.recipes.values()) {
+    const c = calcFor(r);
+    const per = c.perServing;
+    const hay = haystack(r);
+    let score = 0;
+    if (tokens.length) {
+      let all = true;
+      for (const t of tokens) {
+        if (norm(r.title).includes(t)) score += 10;
+        else if (hay.includes(t)) score += 3;
+        else if (t.length > 3 && hay.includes(t.slice(0, -1))) score += 1;
+        else { all = false; break; }
+      }
+      if (!all) continue;
+    }
+    const k = n => per ? mid(per, n) : null;
+    const want = (min, v) => min == null || min === '' || (v != null && v >= +min);
+    const cap = (max, v) => max == null || max === '' || (v != null && v <= +max);
+    if (f.category.length && !f.category.includes(r.category)) continue;
+    if (f.method.length && !f.method.includes(r.method)) continue;
+    if (f.status.length && !f.status.includes(r.inProgress ? 'testing' : r.status)) continue;
+    if ((r.gooMeter || 3) < f.gooMin || (r.gooMeter || 3) > f.gooMax) continue;
+    if ((r.heat || 0) > f.heatMax) continue;
+    if (!cap(f.kcalMax ?? nq.kcalMax, k('kcal'))) continue;
+    if (nq.kcalMax && f.kcalMax == null && k('kcal') == null) continue;
+    if (!want(f.proteinMin ?? nq.proteinMin, k('protein'))) continue;
+    if (!want(f.fiberMin ?? nq.fiberMin, k('fiber'))) continue;
+    if (!cap(f.sugarMax ?? nq.sugarMax, k('sugar'))) continue;
+    if (!cap(f.sodiumMax ?? nq.sodiumMax, k('sodium'))) continue;
+    const cps = c.cost.perServing ? (c.cost.perServing.lo + c.cost.perServing.hi) / 2 : null;
+    if (!cap(f.costMax ?? nq.costMax, cps)) continue;
+    if (f.underTarget && !(k('kcal') != null && k('kcal') <= target)) continue;
+    if (f.highProtein && !(k('protein') >= 20)) continue;
+    if (f.highFiber && !(k('fiber') >= 8)) continue;
+    if (f.favorites && !(isFav(r) || (avgRating(r.id)?.avg >= 4))) continue;
+    if (f.photosOnly && !(r.photos || []).length) continue;
+    if (f.mine && r.source !== 'user' && !r.edited) continue;
+    if (f.needsCheck && !needsChecking(r, ctx()).length) continue;
+    if (f.allergens.length && r.ingredients.some(i => counts(i) && (S.catalog.byId.get(i.ref)?.allergens || []).some(a => f.allergens.includes(a)))) continue;
+    if (f.hidAvoid && avoid.length && r.ingredients.some(i => counts(i) && avoid.some(a => norm(i.name).includes(a)))) continue;
+    let mk = null;
+    if (hasCabinet()) { mk = makeability(r); if (f.makeNow && mk.tier !== 'now') continue; }
+    res.push({ r, c, score, mk, cps });
+  }
+  const sorters = {
+    smart: (a, b) => (b.score - a.score) || (fav(b.r) - fav(a.r)) || (statusRank(a.r) - statusRank(b.r)) || lastCook(b.r).localeCompare(lastCook(a.r)) || a.r.title.localeCompare(b.r.title),
+    name: (a, b) => a.r.title.localeCompare(b.r.title),
+    recent: (a, b) => lastCook(b.r).localeCompare(lastCook(a.r)),
+    rating: (a, b) => (avgRating(b.r.id)?.avg || (isFav(b.r) ? 4.5 : 0)) - (avgRating(a.r.id)?.avg || (isFav(a.r) ? 4.5 : 0)),
+    kcal: (a, b) => nz(mid(a.c.perServing, 'kcal')) - nz(mid(b.c.perServing, 'kcal')),
+    protein: (a, b) => nz(mid(b.c.perServing, 'protein'), -1) - nz(mid(a.c.perServing, 'protein'), -1),
+    fiber: (a, b) => nz(mid(b.c.perServing, 'fiber'), -1) - nz(mid(a.c.perServing, 'fiber'), -1),
+    cost: (a, b) => nz(a.cps) - nz(b.cps),
+    goo: (a, b) => (b.r.gooMeter || 0) - (a.r.gooMeter || 0),
+    make: (a, b) => tierRank(a.mk) - tierRank(b.mk)
+  };
+  res.sort(sorters[f.sort] || sorters.smart);
+  return res;
+}
+const counts = i => !i.optional && !i.maybe && i.group !== 'topping';
+const nz = (v, d = 1e9) => v == null || isNaN(v) ? (d === -1 ? -1e9 : d) : v;
+export function isFav(r) { return !!(r.favorite || (S.settings.favorites || []).includes(r.id)); }
+const fav = r => (isFav(r) ? 2 : 0) + (r.status === 'staple' ? 1 : 0);
+const statusRank = r => r.inProgress ? 3 : ({ staple: 0, testing: 1, idea: 2 }[r.status] ?? 1);
+const tierRank = mk => mk ? ({ now: 0, one: 1, two: 2, more: 3 }[mk.tier]) : 4;
+export function lastCook(r) { const l = logsFor(r.id)[0]; return l ? l.date || '' : ''; }
+
+// ---------- freezer/fridge meals ----------
+export function mealsIn(zone) { return S.cabinet.filter(c => c.recipeId && c.zone === zone && (c.portions == null || c.portions > 0)); }
+export function eatSoon() {
+  const items = S.cabinet.filter(c => c.useBy && (c.zone === 'fridge' || c.zone === 'leftovers') && (c.portions == null || c.portions > 0) && c.level !== 'out');
+  return items.sort((a, b) => a.useBy.localeCompare(b.useBy));
+}
+export { feature };

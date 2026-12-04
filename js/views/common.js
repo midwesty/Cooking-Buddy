@@ -1,0 +1,72 @@
+// Shared bits for views: recipe cards, stat chips, photo hydration, nutrition table.
+import { S, feature, avgRating, photoURL, ctx } from '../state.js';
+import { esc, icon, dots, GOO_LABELS, HEAT_LABELS, starsDisplay } from '../ui.js';
+import { calcFor, TIER_LABEL, isFav } from '../logic.js';
+import { NUTRIENTS, fmtNR, needsChecking } from '../calc.js';
+import { fmtMoney } from '../units.js';
+
+export const CATEGORIES = [['soup', 'Soup'], ['stew', 'Stew'], ['chili', 'Chili'], ['curry', 'Curry'], ['goo', 'Goo'], ['sauce', 'Sauce'], ['stock', 'Stock'], ['side', 'Side'], ['snack', 'Snack'], ['other', 'Other']];
+export const METHODS = [['stovetop', 'Stovetop'], ['slow cooker', 'Slow cooker'], ['pressure cooker', 'Pressure cooker'], ['oven', 'Oven'], ['microwave', 'Microwave'], ['other', 'Other']];
+export const STATUSES = [['staple', 'Tried & true'], ['testing', 'Still tweaking'], ['idea', 'Idea box']];
+export const label = (list, v) => (list.find(x => x[0] === v) || [v, v])[1];
+export const ZONES = [['pantry', 'Pantry', 'pantry'], ['fridge', 'Fridge', 'fridge'], ['freezer', 'Freezer', 'snow'], ['preserved', 'Preserved', 'jar'], ['leftovers', 'Leftovers', 'bowl']];
+
+export function statusChip(r) {
+  if (r.inProgress) return `<span class="chip warn">${icon('pot')} In progress</span>`;
+  if (r.status === 'staple') return `<span class="chip ok">${icon('check')} Tried &amp; true</span>`;
+  if (r.status === 'idea') return `<span class="chip info">${icon('sparkle')} Idea</span>`;
+  return `<span class="chip">${icon('edit')} Still tweaking</span>`;
+}
+
+export function kcalChip(c) {
+  const p = c.perServing;
+  if (!p) return `<span class="chip" title="Count the bowls next time to get per-serving numbers">${Math.round(c.batch.lo.kcal) ? fmtNR(c.batch.lo.kcal, c.batch.hi.kcal, 'kcal') + ' cal/batch' : 'Calories: ?'}</span>`;
+  const target = S.settings.calorieTarget || 400;
+  const v = (p.lo.kcal + p.hi.kcal) / 2;
+  return `<span class="chip ${v <= target ? 'ok' : ''}">${fmtNR(p.lo.kcal, p.hi.kcal, 'kcal')} cal</span>`;
+}
+
+export function recipeCard(r, { mk } = {}) {
+  const c = calcFor(r);
+  const nutr = feature('nutrition');
+  const p = c.perServing;
+  const rating = avgRating(r.id);
+  const chk = needsChecking(r, ctx()).filter(x => x.kind === 'amount' || x.kind === 'yield').length;
+  const chips = [];
+  if (nutr) chips.push(kcalChip(c));
+  if (nutr && p && nutr !== 'basic') chips.push(`<span class="chip">${fmtNR(p.lo.protein, p.hi.protein, 'protein')}g protein</span>`);
+  if (nutr && p && nutr === 'full') chips.push(`<span class="chip">${fmtNR(p.lo.fiber, p.hi.fiber, 'fiber')}g fiber</span>`);
+  if (feature('cost') && c.cost.perServing && c.cost.lo > 0) chips.push(`<span class="chip">${fmtMoney((c.cost.perServing.lo + c.cost.perServing.hi) / 2)}/serving</span>`);
+  if (mk) chips.push(`<span class="chip ${mk.tier === 'now' ? 'ok' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span>`);
+  return `<a class="card rcard" href="#/recipe/${encodeURIComponent(r.id)}">
+    <div class="ph">${(r.photos || []).length ? `<img alt="" data-photo="${esc(r.photos[0])}" loading="lazy">` : icon(r.category === 'side' ? 'bowl' : r.category === 'snack' ? 'jar' : 'pot')}</div>
+    ${isFav(r) ? `<span class="fav chip accent">${icon('heart')}<span class="sr-only">House favorite</span></span>` : ''}
+    <div class="body">
+      <h3>${esc(r.title)}</h3>
+      ${r.tagline ? `<div class="tag">${esc(r.tagline)}</div>` : ''}
+      <div class="row small muted">${dots(r.gooMeter || 3)}<span>${GOO_LABELS[r.gooMeter || 3]}</span>${r.heat ? `<span aria-hidden="true">·</span>${dots(r.heat, 5, 'heat')}<span class="sr-only">Heat ${r.heat} of 5</span>` : ''}${rating ? `<span aria-hidden="true">·</span>${starsDisplay(rating.avg)}` : ''}</div>
+      <div class="stats">${statusChip(r)}${chips.join('')}${chk ? `<span class="chip warn" title="Things to measure next time">${icon('ruler')} ${chk} to measure</span>` : ''}</div>
+    </div></a>`;
+}
+
+export async function hydratePhotos(root) {
+  for (const img of root.querySelectorAll('img[data-photo]')) {
+    const u = await photoURL(img.dataset.photo);
+    if (u) img.src = u; else img.remove();
+  }
+}
+
+export function nutritionTable(c, { perServing = true, level = 'full' } = {}) {
+  const src = perServing && c.perServing ? c.perServing : c.batch;
+  const keys = level === 'basic' ? ['kcal', 'protein'] : level === 'key' ? ['kcal', 'protein', 'fat', 'carbs', 'fiber', 'sugar', 'sodium'] : NUTRIENTS.map(n => n.key);
+  let rows = '';
+  for (const n of NUTRIENTS) if (keys.includes(n.key)) rows += `<tr class="${n.indent ? 'indent' : ''}"><th scope="row">${n.label}</th><td>${fmtNR(src.lo[n.key], src.hi[n.key], n.key)}${n.unit ? ' ' + n.unit : ''}</td></tr>`;
+  return `<table class="nutri"><caption class="sr-only">Nutrition ${perServing && c.perServing ? 'per serving' : 'for the whole batch'}</caption><tbody>${rows}</tbody></table>`;
+}
+
+export function emptyState(ic, title, text, action = '') {
+  return `<div class="empty">${icon(ic)}<h2>${esc(title)}</h2><p>${esc(text)}</p>${action}</div>`;
+}
+
+export function heatLabel(n) { return HEAT_LABELS[n || 0]; }
+export function setTopActions(html) { document.getElementById('topbar-actions').innerHTML = html; }

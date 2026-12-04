@@ -1,0 +1,18 @@
+import { S } from '../state.js';
+import { icon } from '../ui.js';
+
+export async function render(main) {
+  const link = (href, ic, title, text) => `<a class="card row" href="${href}" style="text-decoration:none;color:inherit;align-items:flex-start">${icon(ic)}<span><b>${title}</b><br><span class="small muted">${text}</span></span></a>`;
+  main.innerHTML = `<h1>More</h1>
+    <div class="grid">
+      ${link('#/kitchen', 'pot', 'My kitchen', 'Your pots, slow cookers, microwave, freezer and containers — used for sizing, scaling and Batch Day.')}
+      ${link('#/prices', 'receipt', 'Prices', 'What you actually pay, per item. Makes cost per serving real.')}
+      ${link('#/receipt', 'camera', 'Add a receipt', 'Paste or photograph a receipt; Cooking Buddy learns your store\'s abbreviations.')}
+      ${link('#/shop', 'cart', 'Shopping list', 'Everything you need, grouped by aisle.')}
+      ${link('#/people', 'people', 'People & ratings', 'Your household and the guests you feed.')}
+      ${link('#/data', 'share', 'Your data', 'Back up, share recipes or your cabinet, and import recipes from an AI chat or a file.')}
+      ${link('#/settings', 'gear', 'Settings & accessibility', 'Look and feel, text size, reading font, detail level, calorie target, units.')}
+      ${link('#/about', 'info', 'About', 'Where the numbers come from, food safety, and credits.')}
+    </div>
+    <p class="tiny muted" style="margin-top:1.5rem">Everything you add is stored on this device${S.settings.lastBackup ? `. Last backup ${new Date(S.settings.lastBackup).toLocaleDateString()}` : '. Back up from Your data'}.</p>`;
+}

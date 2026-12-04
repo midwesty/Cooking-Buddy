@@ -1,0 +1,24 @@
+// Offline support: app shell cached, data refreshed from the network when online.
+const VERSION = 'cb-v1.0.0';
+const SHELL = ['./', 'css/app.css', 'data/equipment.json', 'data/food-safety.json', 'data/ingredients.json', 'data/recipes.json', 'data/starter-mats-kitchen.json', 'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-700-normal.woff2', 'fonts/fraunces-latin-400-normal.woff2', 'fonts/fraunces-latin-600-normal.woff2', 'fonts/opendyslexic-latin-400-normal.woff2', 'fonts/opendyslexic-latin-700-normal.woff2', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/icon.svg', 'index.html', 'js/app.js', 'js/calc.js', 'js/convert.js', 'js/logic.js', 'js/parse.js', 'js/state.js', 'js/store.js', 'js/ui.js', 'js/units.js', 'js/views/about.js', 'js/views/cabinet.js', 'js/views/common.js', 'js/views/cook.js', 'js/views/data.js', 'js/views/editor.js', 'js/views/home.js', 'js/views/kitchen.js', 'js/views/more.js', 'js/views/onboarding.js', 'js/views/people.js', 'js/views/plan.js', 'js/views/prices.js', 'js/views/receipt.js', 'js/views/recipe.js', 'js/views/recipes.js', 'js/views/settings.js', 'js/views/shop.js', 'manifest.webmanifest'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  const fresh = url.pathname.endsWith('.json') || e.request.mode === 'navigate';
+  if (fresh) {
+    e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./'))));
+    return;
+  }
+  e.respondWith(caches.match(e.request).then(hit => {
+    const net = fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r; }).catch(() => hit);
+    return hit || net;
+  }));
+});

@@ -1,0 +1,5264 @@
+{
+ "schema": 2,
+ "collection": {
+  "id": "mats-kitchen",
+  "name": "Mat's Kitchen",
+  "description": "Tried-and-true one-pot soups, stews, chilis and goo — cooked in big batches, portioned into 15 fl oz bowls and frozen. Most land under 400 calories a bowl.",
+  "author": "Mat · Cooking Buddy Kitchen",
+  "updated": "2026-12-03"
+ },
+ "recipes": [
+  {
+   "schema": 2,
+   "id": "mexican-chicken-lentil-black-bean-soup",
+   "title": "Mexican-Inspired Chicken, Lentil & Black Bean Soup",
+   "tagline": "The big slow-cooker pot with peppers, beans and a cilantro finish.",
+   "description": "A loaded slow-cooker soup: chicken, lentils and potatoes simmer with poblano, bell pepper and celery, then corn, tomatoes, black beans and a bag of mixed veg bulk it out. Mild enough to share; add heat at the table.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "soup",
+   "method": "slow cooker",
+   "equipment": [
+    {
+     "name": "large slow cooker",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 3,
+   "heat": 2,
+   "tableHeat": [
+    "cayenne",
+    "hot sauce"
+   ],
+   "flavorTags": [
+    "Mexican-inspired",
+    "cumin",
+    "chili",
+    "cilantro"
+   ],
+   "dietTags": [
+    "chicken",
+    "high-fiber",
+    "dairy-free"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "chicken-breast",
+     "name": "chicken breast",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Used chicken tenders.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "chicken-broth",
+     "name": "chicken broth",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "water",
+     "name": "water",
+     "qty": 5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "brown-lentils",
+     "name": "brown lentils",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "yukon-potato",
+     "name": "Yukon gold potato",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "small, diced",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "diced",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "poblano",
+     "name": "poblano pepper",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "diced",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "yellow-bell-pepper",
+     "name": "yellow bell pepper",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "diced",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "celery",
+     "name": "celery",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "stalks, chopped",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "frozen-mixed-veg",
+     "name": "frozen mixed vegetables",
+     "qty": 0.67,
+     "qtyMax": null,
+     "unit": "bag",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "About two-thirds of a 16-oz bag.",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "canned-corn",
+     "name": "corn",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "15.25-oz can, drained",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "diced-tomatoes",
+     "name": "diced tomatoes",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "14.5-oz can, drained",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "black-beans",
+     "name": "black beans",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "15.5-oz can, rinsed",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i15",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i16",
+     "ref": "cayenne",
+     "name": "cayenne pepper",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i17",
+     "ref": "chili-powder",
+     "name": "chili powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i18",
+     "ref": "salt",
+     "name": "salt",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i19",
+     "ref": "black-pepper",
+     "name": "black pepper",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i20",
+     "ref": "cilantro",
+     "name": "cilantro",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "finish",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Added at the end; amount not recorded.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Put the chicken, broth, water, lentils, potatoes, onion, poblano, bell pepper and celery in the slow cooker.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Season with cumin, garlic powder, chili powder, a little cayenne, salt and pepper. Cook until the chicken is done and the lentils and potatoes are soft.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Partway through, stir in the frozen mixed vegetables, the drained corn and tomatoes, and the rinsed black beans. (When exactly wasn't recorded — log it next time.)",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Stir in the cilantro, taste, adjust the seasoning and portion it out.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "Initial chicken, lentil, potato and fresh vegetable soup.",
+     "why": "Base cooker recipe"
+    },
+    {
+     "label": "v2",
+     "change": "Added roughly 2/3 bag frozen mixed vegetables, canned corn, drained tomatoes, rinsed black beans and cilantro.",
+     "why": "Expanded volume and flavor"
+    }
+   ],
+   "estimates": {
+    "costTotal": 18,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-mexican-chicken-lentil-black-bean-soup-0",
+     "date": "2026-10-14",
+     "note": "First big slow-cooker batch. Expanded with frozen veg, corn, tomatoes and black beans partway through.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Servings",
+    "Total yield",
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-10-14",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "creamy-tomato-chicken-refried-bean-lentil-stew",
+   "title": "Creamy Tomato Chicken, Lentil & Refried Bean Stew",
+   "tagline": "A thick tomato-and-bean gravy that tastes creamy with zero cream.",
+   "description": "Refried beans melt into tomato paste and broth to make a rich, creamy stew around chicken and lentils. A little honey rounds off the tomato.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "stew",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "large stovetop pot",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 4,
+   "heat": 1,
+   "tableHeat": [],
+   "flavorTags": [
+    "creamy tomato",
+    "savory",
+    "slightly sweet"
+   ],
+   "dietTags": [
+    "chicken",
+    "high-fiber",
+    "dairy-free"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "chicken-breast",
+     "name": "chicken breast",
+     "qty": 3,
+     "qtyMax": 3.3,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "brown-lentils",
+     "name": "brown lentils",
+     "qty": 1,
+     "qtyMax": 1.25,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Just over 1 cup dry.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "refried-beans",
+     "name": "refried beans",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "16-oz cans; labels together approximately 840 calories",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "tomato-paste",
+     "name": "tomato paste",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "6-oz can.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "chicken-broth",
+     "name": "chicken broth",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "14.5-oz can.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "water",
+     "name": "water",
+     "qty": 6,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "diced",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "tomato",
+     "name": "tomato",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "diced",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "frozen-spinach",
+     "name": "frozen spinach",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "bag",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "About half a bag.",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "onion-soup-mix",
+     "name": "French onion soup mix",
+     "qty": 0.75,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "A small amount — about 20 calories' worth. Estimated.",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "honey",
+     "name": "honey",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "finish",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "In a big pot, combine the chicken, broth, water, tomato paste, lentils, onion and fresh tomato. Simmer until the chicken is cooked and the lentils are tender.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Stir in both cans of refried beans and the spinach. Keep stirring until it all comes together — it thickens fast.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Add a small amount of the onion soup mix and the honey, then season to taste.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Let it simmer until it's as creamy as you like, then portion.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "2 cans refried beans, 6 oz tomato paste, 6 cups water, and 1½ tbsp honey.",
+     "why": "Recorded final ingredient set"
+    }
+   ],
+   "estimates": {
+    "costTotal": 17,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-creamy-tomato-chicken-refried-bean-lentil-stew-0",
+     "date": "2026-10-20",
+     "note": "Two cans of refried beans, 6 cups water, 1½ tbsp honey.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Servings",
+    "Total yield",
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-10-20",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "mediterranean-lemon-garlic-chicken-chickpea-lentil-soup",
+   "title": "Mediterranean Lemon-Garlic Chicken, Chickpea & Lentil Soup",
+   "tagline": "Bright, herby and brothy — the break from chili night.",
+   "description": "Chicken, chickpeas and lentils in an herb broth with carrots, celery, corn and spinach, brightened at the end with lemon and a splash of pickle juice.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "soup",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "large stovetop pot",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 2,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "Mediterranean",
+    "lemon",
+    "garlic",
+    "herbs",
+    "chickpea"
+   ],
+   "dietTags": [
+    "chicken",
+    "high-fiber",
+    "dairy-free"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "chicken-breast",
+     "name": "chicken breast",
+     "qty": 2.5,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "chicken-broth",
+     "name": "chicken broth",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "unsalted",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "water",
+     "name": "water",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "2 cups to start, 2 more later.",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "chickpeas",
+     "name": "chickpeas",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "15.5-oz cans, drained",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "brown-lentils",
+     "name": "brown lentils",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "carrot",
+     "name": "carrot",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "julienne",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "celery",
+     "name": "celery",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "stalks",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "frozen-corn",
+     "name": "frozen corn",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "frozen-spinach",
+     "name": "frozen spinach",
+     "qty": 0.25,
+     "qtyMax": 0.5,
+     "unit": "lb",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "rosemary",
+     "name": "rosemary",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "thyme",
+     "name": "thyme",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i15",
+     "ref": "bay-leaf",
+     "name": "bay leaf",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i16",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Roughly 1½ tsp.",
+     "substitutes": []
+    },
+    {
+     "id": "i17",
+     "ref": "lemon-juice",
+     "name": "lemon juice",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "finish",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i18",
+     "ref": "pickle-juice",
+     "name": "pickle juice",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "finish",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Simmer the chicken in the broth and the first 2 cups of water with the garlic powder, rosemary, thyme, oregano, smoked paprika and bay leaf.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Add the rinsed lentils, onions, carrots and celery and cook until tender.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Add the chickpeas, corn and spinach, plus the other 2 cups of water if it needs loosening.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Finish with lemon juice and the pickle juice. Taste, adjust, remove the bay leaf and portion.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "Started with 4 cups broth + 2 cups water.",
+     "why": "Initial liquid"
+    },
+    {
+     "label": "v2",
+     "change": "Added 2 more cups water; used roughly 1½ tsp smoked paprika and 2 tbsp pickle juice.",
+     "why": "Liquid/flavor adjusted during cooking"
+    }
+   ],
+   "estimates": {
+    "costTotal": 15,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-mediterranean-lemon-garlic-chicken-chickpea-lentil-soup-0",
+     "date": "2026-10-25",
+     "note": "Added 2 more cups of water while cooking; lemon and spinach by eye.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Servings",
+    "Total yield",
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-10-25",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "smoky-chicken-potato-three-bean-chili",
+   "title": "Smoky Chicken, Potato & Three-Bean Chili",
+   "tagline": "Peppery, potato-packed chili built for big bowls.",
+   "description": "Three cans of seasoned chili beans and marinara do the heavy lifting; potatoes, corn and green beans stretch it into a freezer-filling batch.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "chili",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "large stovetop pot",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 4,
+   "heat": 3,
+   "tableHeat": [
+    "cayenne",
+    "hot sauce"
+   ],
+   "flavorTags": [
+    "smoky",
+    "chili",
+    "potato",
+    "cumin"
+   ],
+   "dietTags": [
+    "chicken",
+    "high-fiber",
+    "dairy-free"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "chicken-breast",
+     "name": "chicken breast",
+     "qty": 1.5,
+     "qtyMax": 2,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "russet-potato",
+     "name": "russet potato",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "diced",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 0.75,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "diced",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "chili-beans",
+     "name": "chili beans",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "15-oz seasoned cans; 420 cal/can",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "marinara",
+     "name": "marinara sauce",
+     "qty": 1,
+     "qtyMax": 1.5,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "frozen-corn",
+     "name": "frozen corn",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "frozen-green-beans",
+     "name": "frozen green beans",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "water",
+     "name": "water",
+     "qty": 2.75,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "chicken-base",
+     "name": "Better Than Bouillon chicken base",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "chili-powder",
+     "name": "chili powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i15",
+     "ref": "black-pepper",
+     "name": "black pepper",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i16",
+     "ref": "cayenne",
+     "name": "cayenne pepper",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i17",
+     "ref": "hot-sauce",
+     "name": "green habanero hot sauce",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "finish",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "To taste, per bowl.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Simmer the chicken in the water and bouillon base with the potatoes and onion until the chicken is cooked and the potatoes start to soften.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Stir in the three cans of chili beans and the marinara.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Add the corn, green beans and the chili seasonings. Simmer until everything is hot.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Keep the pot moderate and add cayenne or hot sauce to individual bowls.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "Three cans of chili beans, potatoes, marinara, corn and green beans, with spicy seasoning.",
+     "why": "Final remembered composition"
+    }
+   ],
+   "estimates": {
+    "costTotal": 13,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": "Chat estimate; the batch yield wasn't measured.",
+    "kcalPerServing": {
+     "min": 320,
+     "max": 375
+    },
+    "kcalTotal": {
+     "min": 2850,
+     "max": 3190
+    }
+   },
+   "history": [
+    {
+     "id": "seed-smoky-chicken-potato-three-bean-chili-0",
+     "date": "2026-11-10",
+     "note": "Three cans of chili beans, potatoes, marinara, corn and green beans.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Servings",
+    "Total yield",
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-11-10",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "creamy-turkey-potato-broccoli-red-lentil-stew",
+   "title": "Creamy Turkey, Potato, Broccoli & Red Lentil Stew",
+   "tagline": "Turkey and potato comfort food with a smoky edge.",
+   "description": "Browned turkey, potatoes and red lentils that melt into the broth, with broccoli and a splash of oat milk for a creamy finish.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "stew",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "6.6-quart pot",
+     "sizeQt": 6.6
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 4,
+   "heat": 1,
+   "tableHeat": [],
+   "flavorTags": [
+    "creamy",
+    "garlic",
+    "smoked paprika",
+    "rosemary"
+   ],
+   "dietTags": [
+    "turkey",
+    "high-fiber"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "ground-turkey",
+     "name": "ground turkey",
+     "qty": 1.67,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "93/7 lean, browned",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "russet-potato",
+     "name": "russet potato",
+     "qty": 5,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "diced",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "About one onion.",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "red-lentils",
+     "name": "red lentils",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "water",
+     "name": "water",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Started with 3 cups, ended around 4.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "frozen-broccoli",
+     "name": "frozen broccoli",
+     "qty": 12,
+     "qtyMax": null,
+     "unit": "oz",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "12 oz, roughly 2 cups.",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "oat-milk",
+     "name": "oat milk",
+     "qty": 0.5,
+     "qtyMax": 1,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Somewhere between ½ and 1 cup.",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "chicken-base",
+     "name": "Better Than Bouillon chicken base",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 0.75,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "rosemary",
+     "name": "rosemary",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "four-pepper",
+     "name": "four-pepper blend",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "salt",
+     "name": "salt",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "msg",
+     "name": "MSG",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Brown the turkey with the onion and the dry seasonings.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Add the potatoes, rinsed red lentils, water and bouillon base. Partly cover and simmer until the potatoes are tender.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Add the frozen broccoli for the last 5 minutes or so.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Stir in the oat milk, then taste and adjust the salt, pepper and seasoning.",
+     "timerMin": 5
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": ""
+   },
+   "serveWith": [
+    "Chicken-Herb Microwave Rice"
+   ],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "Water initially 3 cups; paprika, garlic, pepper and rosemary.",
+     "why": "Early plan"
+    },
+    {
+     "label": "v2",
+     "change": "Increased water to about 4 cups, rosemary to ½ tsp, added MSG and broccoli; oat milk used/planned ½–1 cup.",
+     "why": "Changes recorded during cooking"
+    }
+   ],
+   "estimates": {
+    "costTotal": 12,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-creamy-turkey-potato-broccoli-red-lentil-stew-0",
+     "date": "2026-11-12",
+     "note": "Served with chicken-herb rice.",
+     "ratings": [
+      {
+       "who": "Mat",
+       "stars": null,
+       "comment": "Liked it."
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Servings",
+    "Total yield",
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-11-12",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "cabbage-chicken-lentil-great-northern-bean-soup",
+   "title": "Cabbage, Chicken, Lentil & Great Northern Bean Soup",
+   "tagline": "A big, hearty pot of cabbage, beans and chicken.",
+   "description": "Half a head of cabbage, two kinds of lentils and white beans make a filling, inexpensive soup.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "soup",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "large stovetop pot",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 3,
+   "heat": 1,
+   "tableHeat": [],
+   "flavorTags": [
+    "cabbage",
+    "savory",
+    "herb"
+   ],
+   "dietTags": [
+    "chicken",
+    "high-fiber",
+    "dairy-free"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "chicken-breast",
+     "name": "chicken breast",
+     "qty": 2.5,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "Frozen tenders.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "chicken-broth",
+     "name": "chicken broth",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "water",
+     "name": "water",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "celery",
+     "name": "celery",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "stalks",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "russet-potato",
+     "name": "russet potato",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "small or medium",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "carrot",
+     "name": "carrot",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "julienne",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "green-cabbage",
+     "name": "green cabbage",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "half of a 3.6-lb head",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "great-northern-beans",
+     "name": "great northern beans",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "drained and rinsed",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "15.5-oz can.",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "brown-lentils",
+     "name": "brown lentils",
+     "qty": 0.75,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "red-lentils",
+     "name": "red lentils",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "black-pepper",
+     "name": "black pepper",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i15",
+     "ref": "rosemary",
+     "name": "rosemary",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i16",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i17",
+     "ref": "chili-powder",
+     "name": "chili powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i18",
+     "ref": "paprika",
+     "name": "paprika",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Start the chicken in the broth and water and bring it to a gentle simmer.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Add the onions, celery, potatoes, carrots and cabbage and keep simmering.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Rinse both lentils, add them, and cook until tender.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Add the drained, rinsed great northern beans, season to taste and heat through.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [],
+   "estimates": {
+    "costTotal": 14.5,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-cabbage-chicken-lentil-great-northern-bean-soup-0",
+     "date": "2026-11-14",
+     "note": "Seasoning amounts, yield and verdict weren't recorded.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Servings",
+    "Total yield",
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-11-14",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "creamy-garlic-herb-chicken-potato-great-northern-soup",
+   "title": "Creamy Garlic-Herb Chicken, Potato & White Bean Soup",
+   "tagline": "The original pot-pie-style white bean favorite.",
+   "description": "Shredded chicken, potatoes, carrots and white beans in a garlic-and-herb broth made creamy with oat milk. Made across two pots the first time. Great over rice; a spoon of Greek yogurt in your own bowl is a nice touch.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "soup",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "6.6-quart pot",
+     "sizeQt": 6.6
+    },
+    {
+     "name": "3-quart pot",
+     "sizeQt": 3
+    }
+   ],
+   "status": "staple",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": {
+    "qty": 6.5,
+    "qtyMax": 7,
+    "unit": "qt",
+    "confidence": "approx",
+    "method": "estimate"
+   },
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 3,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "chicken pot pie",
+    "garlic",
+    "rosemary",
+    "creamy"
+   ],
+   "dietTags": [
+    "chicken",
+    "high-fiber"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "chicken-breast",
+     "name": "chicken breast",
+     "qty": 1.54,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "One Costco pack, cooked and shredded.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water",
+     "qty": 9.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "6 cups initially, 2 cups big pot, 1 cup plus ½ cup small pot",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "chicken-base",
+     "name": "Better Than Bouillon chicken base",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "corrected final total",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "russet-potato",
+     "name": "russet potato",
+     "qty": 6,
+     "qtyMax": 8,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Six chopped at first; possibly eight in the end.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "celery",
+     "name": "celery",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "stalks",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "carrot",
+     "name": "carrot",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "carrot sticks, chopped",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "red-lentils",
+     "name": "red lentils",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry; split between pots",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "great-northern-beans",
+     "name": "great northern beans",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "drained and rinsed",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "15.5-oz cans.",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "oat-milk",
+     "name": "oat milk",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "frozen-green-beans",
+     "name": "frozen green beans",
+     "qty": null,
+     "qtyMax": 2,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Less than the planned 2 cups.",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "frozen-corn",
+     "name": "frozen corn",
+     "qty": 1,
+     "qtyMax": 1.5,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "About a cup, plus extra to make up for fewer green beans.",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "1 tsp to start, then about ¾ + ¼ tsp more.",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i15",
+     "ref": "rosemary",
+     "name": "rosemary",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i16",
+     "ref": "four-pepper",
+     "name": "four-pepper blend",
+     "qty": 1.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "½ tsp to start, then ½ + ¼ tsp more.",
+     "substitutes": []
+    },
+    {
+     "id": "i17",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i18",
+     "ref": "msg",
+     "name": "MSG",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Simmer the chicken in 6 cups of water with the bouillon base and the first round of garlic and herbs until cooked, then shred it.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "If your pot is too small, split the broth and chicken about 75/25 between a big pot and a small one.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Add the potatoes, onions, celery and carrots. Add up to 3½ more cups of water over time as it reduces. Simmer until tender.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Add the rinsed red lentils and cook about 12–20 minutes.",
+     "timerMin": 15
+    },
+    {
+     "id": "s5",
+     "text": "Add the drained great northern beans, the oat milk, and the green beans and corn.",
+     "timerMin": null
+    },
+    {
+     "id": "s6",
+     "text": "Simmer until the frozen veg is hot. Adjust the garlic, pepper and salt. Serve over rice if you like.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": ""
+   },
+   "serveWith": [
+    "Chicken-Herb Microwave Rice"
+   ],
+   "toppings": [
+    "plain Greek yogurt (in your own bowl)"
+   ],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "Initial chicken base estimate 2 tsp; 6 cups broth to begin.",
+     "why": "Initial instructions"
+    },
+    {
+     "label": "v2",
+     "change": "Chicken base corrected by user to 1 tbsp total; two-pot 75/25 split; water increased to ~9½ cups; fewer green beans and extra corn.",
+     "why": "Actual live-cooking changes"
+    }
+   ],
+   "estimates": {
+    "costTotal": 15,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": "Chat estimate per 15 fl oz bowl.",
+    "kcalPerServing": {
+     "min": 250,
+     "max": 300
+    }
+   },
+   "history": [
+    {
+     "id": "seed-creamy-garlic-herb-chicken-potato-great-northern-soup-0",
+     "date": "2026-11-17",
+     "note": "Corrected base to 1 tbsp total; two-pot split; fewer green beans, extra corn.",
+     "ratings": [
+      {
+       "who": "Mat",
+       "stars": null,
+       "comment": "Liked it with rice."
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Servings",
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-11-17",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "thai-curry-chicken-rice-black-bean-chili",
+   "title": "Smoky Chicken, Black Bean, Rice & Thai Curry Chili",
+   "tagline": "A spoonful of red curry paste turned a big smoky chili into a keeper.",
+   "description": "A huge, thick chili of chicken, black beans, rice and lentils in a whole jar of pasta sauce. It was bland until about a tablespoon of Thai red curry paste and some salt brought it to life.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "chili",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "12-quart stockpot",
+     "sizeQt": 12
+    }
+   ],
+   "status": "staple",
+   "servings": 14,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": {
+    "qty": 6.6,
+    "qtyMax": 7.2,
+    "unit": "qt",
+    "confidence": "approx",
+    "method": "estimate",
+    "note": "Filled about 55–60% of the 12-qt pot."
+   },
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 4,
+   "heat": 2,
+   "tableHeat": [
+    "hot sauce"
+   ],
+   "flavorTags": [
+    "smoky",
+    "chili",
+    "Thai curry",
+    "tomato",
+    "garlic"
+   ],
+   "dietTags": [
+    "chicken",
+    "high-fiber",
+    "dairy-free"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "chicken-breast",
+     "name": "chicken breast",
+     "qty": 1.54,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "one Costco packet, shredded",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water",
+     "qty": 9,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "8 cups to start, 1 cup more later.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "chicken-base",
+     "name": "Better Than Bouillon chicken base",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": true,
+     "maybe": true,
+     "confidence": "approx",
+     "note": "Used if you have one — not confirmed.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "red-lentils",
+     "name": "red lentils",
+     "qty": 0.67,
+     "qtyMax": 0.75,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Just under ¾ cup dry.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "brown-lentils",
+     "name": "brown lentils",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "white-rice",
+     "name": "white rice",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "marinara",
+     "name": "pasta sauce",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "jar",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "The whole 24-oz jar.",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "black-beans",
+     "name": "black beans",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "15-oz cans, drained and rinsed",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "refried-beans",
+     "name": "refried beans",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "One can. A second can made it too thick.",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "frozen-green-beans",
+     "name": "frozen green beans",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Starting amount; maybe more later.",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "initial",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "chili-powder",
+     "name": "chili powder",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "initial",
+     "substitutes": []
+    },
+    {
+     "id": "i15",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "initial",
+     "substitutes": []
+    },
+    {
+     "id": "i16",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "initial",
+     "substitutes": []
+    },
+    {
+     "id": "i17",
+     "ref": "four-pepper",
+     "name": "four-pepper blend",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "initial",
+     "substitutes": []
+    },
+    {
+     "id": "i18",
+     "ref": "msg",
+     "name": "MSG",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i19",
+     "ref": "curry-paste",
+     "name": "Thai red curry paste",
+     "qty": 1,
+     "qtyMax": 1.5,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "finish",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i20",
+     "ref": "salt",
+     "name": "salt",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "finish",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "To taste.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Simmer the chicken in 8 cups of water with the bouillon base and the first garlic and chili seasonings until cooked. Pull it out and shred it.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Add the rinsed lentils, the onion if you have one, and the whole jar of pasta sauce. Simmer about 15 minutes.",
+     "timerMin": 15
+    },
+    {
+     "id": "s3",
+     "text": "Add the rice and the shredded chicken. Simmer gently 15–20 minutes, stirring often, until the rice and brown lentils are tender.",
+     "timerMin": 18
+    },
+    {
+     "id": "s4",
+     "text": "Add the black beans and refried beans. When it gets thick, stir in a cup of hot water.",
+     "timerMin": null
+    },
+    {
+     "id": "s5",
+     "text": "Add the green beans and cook until tender.",
+     "timerMin": null
+    },
+    {
+     "id": "s6",
+     "text": "Taste-test a spoonful with a dab of curry paste first, then stir in the curry paste and salt. Simmer 3–5 more minutes.",
+     "timerMin": 4
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": "Rice and pasta soften a little after freezing."
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [
+    {
+     "name": "Add broccoli",
+     "change": "Frozen broccoli was planned but held back. Try a couple of cups with the green beans.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "Originally planned 6 cups water, 2 cans refried beans, 2 cups pasta sauce, ½ cup brown lentils, ¼–½ cup red lentils.",
+     "why": "Early recipe"
+    },
+    {
+     "label": "v2",
+     "change": "User already added 8 cups water, substituted just under ¾ cup red lentils + ¼ cup brown, used whole 24-oz pasta sauce jar.",
+     "why": "Actual modifications"
+    },
+    {
+     "label": "v3",
+     "change": "Used 1 can refried beans after mixture became too thick; added 1 cup water; broccoli held; ~1–1½ tbsp Thai Kitchen red curry paste and extra salt improved taste.",
+     "why": "Final taste and consistency"
+    }
+   ],
+   "estimates": {
+    "costTotal": 12.5,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": "Chat estimate.",
+    "kcalPerServing": {
+     "min": 260,
+     "max": 275
+    },
+    "kcalTotal": {
+     "min": 3820,
+     "max": 3820
+    }
+   },
+   "history": [
+    {
+     "id": "seed-thai-curry-chicken-rice-black-bean-chili-0",
+     "date": "2026-11-28",
+     "note": "One can of refried beans instead of two; curry paste and salt fixed the blandness.",
+     "ratings": [
+      {
+       "who": "Mat",
+       "stars": null,
+       "comment": "Curry paste and salt made it good."
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-11-28",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "creamy-turkey-potato-penne-pot-pie-soup",
+   "title": "Creamy Turkey, Potato & Penne Pot Pie Soup",
+   "tagline": "The house favorite. Optionally crowned with crispy stuffing.",
+   "description": "Ground turkey, penne cooked right in the broth, green beans and broccoli, made creamy with oat milk and instant potato flakes. It tastes like chicken pot pie in a bowl. For the full experience, top a bowl with stuffing cubes and bake until crisp.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "soup",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "12-quart stockpot",
+     "sizeQt": 12
+    }
+   ],
+   "status": "staple",
+   "servings": 14,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": {
+    "qty": 6.6,
+    "qtyMax": 7.2,
+    "unit": "qt",
+    "confidence": "approx",
+    "method": "estimate",
+    "note": "Filled about 55–60% of the 12-qt pot."
+   },
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 3,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "creamy",
+    "pot pie",
+    "garlic",
+    "rosemary",
+    "potato",
+    "pasta"
+   ],
+   "dietTags": [
+    "turkey"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "ground-turkey",
+     "name": "ground turkey",
+     "qty": 1.67,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "93/7 lean; browned",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "penne",
+     "name": "penne pasta",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "dry, cooked in broth",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "water",
+     "name": "water",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "l",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "Measured in the kettle (about 3¼ quarts).",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "chicken-base",
+     "name": "Better Than Bouillon chicken base",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Planned amount; the actual scoop wasn't re-measured.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "oat-milk",
+     "name": "oat milk",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "One cup confirmed.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "potato-flakes",
+     "name": "instant potato flakes",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "80 kcal per ⅓ cup",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "frozen-green-beans",
+     "name": "frozen green beans",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Whatever was left in the bag.",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "frozen-broccoli",
+     "name": "frozen broccoli",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Whatever was left in the bag.",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "dehydrated-onion",
+     "name": "dehydrated onion",
+     "qty": 0.33,
+     "qtyMax": 0.5,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Generous — at least the planned ⅓ cup.",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Generous; planned 1 tbsp.",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "olive-oil",
+     "name": "olive oil",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "A splash.",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Planned amount.",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "rosemary",
+     "name": "rosemary",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Planned amount.",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "four-pepper",
+     "name": "four-pepper blend",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Planned amount.",
+     "substitutes": []
+    },
+    {
+     "id": "i15",
+     "ref": "msg",
+     "name": "MSG",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Planned amount.",
+     "substitutes": []
+    },
+    {
+     "id": "i16",
+     "ref": "stuffing-cubes",
+     "name": "herb-seasoned stuffing cubes",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "topping",
+     "optional": true,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "Per bowl, for the baked crust.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Brown the thawed turkey in a splash of oil with the dehydrated onion, garlic powder, oregano, rosemary, pepper blend and MSG.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Add about 3 liters of hot water and the bouillon base. Bring to a simmer and season the broth boldly.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Bring it to a boil and add the whole pound of penne. Cook in the broth until nearly tender, stirring often.",
+     "timerMin": 10
+    },
+    {
+     "id": "s4",
+     "text": "Add the frozen green beans and broccoli and cook until tender.",
+     "timerMin": null
+    },
+    {
+     "id": "s5",
+     "text": "Turn the heat down and stir in the oat milk.",
+     "timerMin": null
+    },
+    {
+     "id": "s6",
+     "text": "Sprinkle in the potato flakes a little at a time, stirring. Taste and season. It's meant to stay a bit soupy.",
+     "timerMin": null
+    },
+    {
+     "id": "s7",
+     "text": "Optional crust: put a bowl of soup in an oven-safe dish, top with ½ cup stuffing cubes, let the bottoms soak, and bake at 375°F for 10–15 minutes until crisp.",
+     "timerMin": 12
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": "Rice and pasta soften a little after freezing."
+   },
+   "serveWith": [],
+   "toppings": [
+    "½ cup herb-seasoned stuffing cubes (~68 kcal)"
+   ],
+   "remixes": [
+    {
+     "name": "Baked stuffing crust",
+     "howTo": "Top a 15 fl oz bowl with ½ cup herb stuffing cubes, let the bottoms soak, bake at 375°F for 10–15 minutes. Adds about 70 calories."
+    }
+   ],
+   "variations": [
+    {
+     "name": "Extra-creamy",
+     "change": "A second cup of oat milk was suggested but not confirmed. Try it and log it.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "Proposed ½ lb pasta, 6 cups water, optional ¼ cup red lentils, and separate pasta cooking.",
+     "why": "Early discussion"
+    },
+    {
+     "label": "v2",
+     "change": "Expanded to 1 lb then 1½ lb pasta for higher volume; considered pot-pie/shepherd’s-pie texture.",
+     "why": "More leftovers desired"
+    },
+    {
+     "label": "v3",
+     "change": "Committed to 1 lb penne cooked in broth plus 1½ cups instant potato flakes, 3 liters water, remaining frozen vegetables, 1 cup oat milk confirmed; thin but delicious.",
+     "why": "Actual cook on Dec 1"
+    }
+   ],
+   "estimates": {
+    "costTotal": 10.5,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": "Chat estimate; about 300–315 with the stuffing crust.",
+    "kcalPerServing": {
+     "min": 225,
+     "max": 250
+    },
+    "kcalTotal": {
+     "min": 3440,
+     "max": 3500
+    }
+   },
+   "history": [
+    {
+     "id": "seed-creamy-turkey-potato-penne-pot-pie-soup-0",
+     "date": "2026-12-01",
+     "note": "1 lb penne cooked in broth, 1½ cups potato flakes, 3 L water, one cup oat milk.",
+     "ratings": [
+      {
+       "who": "Mat",
+       "stars": null,
+       "comment": "One of the best we've made."
+      },
+      {
+       "who": "Partner",
+       "stars": null,
+       "comment": "Liked it."
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Cook times",
+    "final absolute measured volume",
+    "exact final spices"
+   ],
+   "photos": [],
+   "created": "2026-12-01",
+   "updated": "2026-12-03",
+   "favorite": true
+  },
+  {
+   "schema": 2,
+   "id": "french-country-chicken-cabbage-potato-lentil-rice-soup",
+   "title": "French Country Chicken, Cabbage, Potato, Lentil & Rice Soup",
+   "tagline": "A tomato-free country pot of cabbage, lentils, rice and herbs.",
+   "description": "Rustic and savory: chicken, potatoes, a whole small head of cabbage, brown lentils and rice in an herb broth. Still being perfected — log your first full cook.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "soup",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "12-quart stockpot",
+     "sizeQt": 12
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 3,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "French country",
+    "savory",
+    "cabbage",
+    "rosemary",
+    "thyme if used"
+   ],
+   "dietTags": [
+    "chicken",
+    "high-fiber",
+    "dairy-free"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "chicken-breast",
+     "name": "chicken breast",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "One Costco pack — weight not checked.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "l",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "2 liters to start; more only if needed.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "chicken-base",
+     "name": "Better Than Bouillon chicken base",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "russet-potato",
+     "name": "russet potato",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "purchased and added",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "From a fresh bag; how many wasn't recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "carrot",
+     "name": "carrot",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Chopped; count not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "celery",
+     "name": "celery",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Chopped; count not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "green-cabbage",
+     "name": "green cabbage",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "entire small head, cored and chopped",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "brown-lentils",
+     "name": "brown lentils",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry, rinsed",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "white-rice",
+     "name": "white rice",
+     "qty": 0.75,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry, rinsed",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "thyme",
+     "name": "thyme",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": true,
+     "confidence": "approx",
+     "note": "Suggested; not confirmed used.",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "rosemary",
+     "name": "rosemary",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i15",
+     "ref": "four-pepper",
+     "name": "four-pepper blend",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i16",
+     "ref": "bay-leaf",
+     "name": "bay leaf",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": true,
+     "confidence": "approx",
+     "note": "Suggested if bought; not confirmed.",
+     "substitutes": []
+    },
+    {
+     "id": "i17",
+     "ref": "msg",
+     "name": "MSG",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Optional.",
+     "substitutes": []
+    },
+    {
+     "id": "i18",
+     "ref": "dijon",
+     "name": "Dijon mustard",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "finish",
+     "optional": true,
+     "maybe": true,
+     "confidence": "unknown",
+     "note": "Discussed as a finish; not confirmed.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Put the thawed chicken in the stockpot with 2 liters of hot water and the bouillon base. Simmer gently until cooked, skimming any foam.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "While it simmers, add the onions, carrots, celery, potatoes, garlic powder and herbs.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Take the chicken out and shred it. Set it aside.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Add the rinsed brown lentils and simmer about 10 minutes.",
+     "timerMin": 10
+    },
+    {
+     "id": "s5",
+     "text": "Add the chopped cabbage and simmer 5 more minutes.",
+     "timerMin": 5
+    },
+    {
+     "id": "s6",
+     "text": "Add the rinsed rice and simmer 15–20 minutes until the rice, lentils and potatoes are tender. Add water only if the broth stops flowing.",
+     "timerMin": 20
+    },
+    {
+     "id": "s7",
+     "text": "Return the chicken, reheat, and adjust the seasoning.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": "Rice and pasta soften a little after freezing."
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "Half a cabbage and ¾ cup rice proposed; no tomato or creamy dairy.",
+     "why": "Initial concept"
+    },
+    {
+     "label": "v2",
+     "change": "Used three potatoes, full small cabbage head, 1 cup brown lentils, ¾ cup rice; potatoes entered before lentils, cabbage after 10 minutes lentil simmer, rice after another five.",
+     "why": "Changes confirmed up to Dec 3 at 17:10 local time"
+    }
+   ],
+   "estimates": {
+    "costTotal": 14.5,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-french-country-chicken-cabbage-potato-lentil-rice-soup-0",
+     "date": "2026-12-03",
+     "note": "In progress at export time — final yield and verdict still to come.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Servings",
+    "Total yield",
+    "Cook times",
+    "additional water",
+    "final seasonings",
+    "final verdict"
+   ],
+   "photos": [],
+   "created": "2026-12-03",
+   "updated": "2026-12-03",
+   "inProgress": true
+  },
+  {
+   "schema": 2,
+   "id": "mexican-style-microwave-rice",
+   "title": "Mexican-Style Microwave Rice",
+   "tagline": "A compact tomato-cumin rice to portion next to stew.",
+   "description": "Rice cooked in the microwave with a little marinara, bouillon and chili spices. It came out a bit bland — season more boldly next time.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "side",
+   "method": "microwave",
+   "equipment": [
+    {
+     "name": "microwave-safe covered bowl",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": 5,
+   "servingSize": {
+    "qty": 0.5,
+    "unit": "cup"
+   },
+   "yield": {
+    "qty": 2.75,
+    "qtyMax": null,
+    "unit": "cup",
+    "confidence": "approx",
+    "note": "about 2¾ cups cooked"
+   },
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 1,
+   "heat": 1,
+   "tableHeat": [],
+   "flavorTags": [
+    "tomato",
+    "cumin",
+    "chili"
+   ],
+   "dietTags": [
+    "vegetarian if chicken base omitted"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "white-rice",
+     "name": "white rice",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "1¾ cups to start plus about ¼ cup more.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "marinara",
+     "name": "marinara sauce",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "chicken-base",
+     "name": "Better Than Bouillon chicken base",
+     "qty": 0.5,
+     "qtyMax": 0.75,
+     "unit": "tsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "chili-powder",
+     "name": "chili powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Combine the rice, water, marinara and seasonings in a covered microwave-safe bowl.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Microwave 5 minutes on high, then 13½ minutes at 50% power.",
+     "timerMin": 18.5
+    },
+    {
+     "id": "s3",
+     "text": "If it's still firm, add about 2 tbsp water and microwave 3 more minutes at 50%; repeat once with 2 minutes if needed.",
+     "timerMin": 3
+    },
+    {
+     "id": "s4",
+     "text": "Let it rest covered, then divide into about five ½-cup portions.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Flatten ½-cup portions and chill promptly; freeze portions not eaten within a few days.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": "Rice and pasta soften a little after freezing."
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "5 min high + 13½ min half-power, 1¾ cups water +¼ cup marinara.",
+     "why": "Original"
+    },
+    {
+     "label": "v2",
+     "change": "Added water twice and 5 more half-power minutes; flavor somewhat bland.",
+     "why": "Undercooked after first cycle"
+    }
+   ],
+   "estimates": {
+    "costTotal": 0.75,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-mexican-style-microwave-rice-0",
+     "date": "2026-11-12",
+     "note": "Undercooked after the first cycle; a bit bland.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-11-12",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "chicken-herb-microwave-rice",
+   "title": "Chicken-Herb Microwave Rice",
+   "tagline": "The fragrant sidekick for creamy soups.",
+   "description": "Microwave rice with chicken bouillon, garlic, onion and herbs. A pinch more salt and oregano at the end made it delicious.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "side",
+   "method": "microwave",
+   "equipment": [
+    {
+     "name": "microwave-safe covered bowl",
+     "sizeQt": null
+    }
+   ],
+   "status": "staple",
+   "servings": 5,
+   "servingSize": {
+    "qty": 0.5,
+    "unit": "cup"
+   },
+   "yield": {
+    "qty": 2.5,
+    "qtyMax": null,
+    "unit": "cup",
+    "confidence": "approx",
+    "note": "about 2½ cups cooked"
+   },
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 1,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "chicken",
+    "garlic",
+    "onion",
+    "oregano"
+   ],
+   "dietTags": [
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "white-rice",
+     "name": "white rice",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry, not rinsed that time",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water",
+     "qty": 1.8,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "A little over 1¾ cups, plus 1 tbsp at the end.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "chicken-base",
+     "name": "Better Than Bouillon chicken base",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "A scraped spoonful.",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "A heavy ½ tsp.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "dehydrated-onion",
+     "name": "dehydrated onion",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "¼ tsp plus extra ¼ tsp",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "rosemary",
+     "name": "rosemary",
+     "qty": 0.125,
+     "qtyMax": 0.25,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "four-pepper",
+     "name": "four-pepper blend",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "salt",
+     "name": "salt",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "pinch",
+     "prep": "",
+     "group": "finish",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Combine everything except the final pinch of salt in a covered microwave-safe bowl.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Microwave 5 minutes on high, then 16 minutes at 50% power.",
+     "timerMin": 21
+    },
+    {
+     "id": "s3",
+     "text": "Let it rest, covered, for 10 minutes.",
+     "timerMin": 10
+    },
+    {
+     "id": "s4",
+     "text": "If it's a little dry, stir in 1 tbsp water, a pinch of salt and a bit more oregano. Divide into about five ½-cup portions.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly and freeze ½-cup portions if not eating within a few days.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": "Rice and pasta soften a little after freezing."
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "5 high +16 at half +10 rest with initial oregano.",
+     "why": "Baseline"
+    },
+    {
+     "label": "v2",
+     "change": "Added 1 tbsp water at rest, extra oregano and salt for better flavor.",
+     "why": "Slightly dry and bland initially"
+    }
+   ],
+   "estimates": {
+    "costTotal": 0.65,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-chicken-herb-microwave-rice-0",
+     "date": "2026-11-12",
+     "note": "Fixed with salt and oregano at the end.",
+     "ratings": [
+      {
+       "who": "Mat",
+       "stars": null,
+       "comment": "Delicious after the seasoning fix."
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-11-12",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "cajun-microwave-rice",
+   "title": "Cajun-Seasoned Microwave Rice",
+   "tagline": "Smoky paprika rice with a spicy garlic kick.",
+   "description": "Microwave rice with smoked paprika, garlic and a little chili-garlic sauce. 2 cups of water came out slightly sticky — try 1¾ to 1⅞ next time.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "side",
+   "method": "microwave",
+   "equipment": [
+    {
+     "name": "microwave-safe covered bowl",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": 5,
+   "servingSize": {
+    "qty": 0.5,
+    "unit": "cup"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 1,
+   "heat": 2,
+   "tableHeat": [],
+   "flavorTags": [
+    "Cajun-inspired",
+    "smoked paprika",
+    "spicy garlic"
+   ],
+   "dietTags": [
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "white-rice",
+     "name": "white rice",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry, rinsed",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "Slightly too much — try 1¾–1⅞ cups.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "dehydrated-onion",
+     "name": "dehydrated onion",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": 0.125,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "chili-garlic-sauce",
+     "name": "spicy garlic sauce",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "salt",
+     "name": "salt",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Plus a little to taste at the end.",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "four-pepper",
+     "name": "four-pepper blend",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "msg",
+     "name": "MSG",
+     "qty": 0.125,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "added after cooking",
+     "group": "finish",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Rinse the rice and combine it with the water and seasonings in a covered microwave-safe bowl.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Microwave 5 minutes on high, then 16 minutes at 50% power.",
+     "timerMin": 21
+    },
+    {
+     "id": "s3",
+     "text": "Rest covered for 10 minutes, then fluff. If it's tacky, let it sit uncovered for a few minutes.",
+     "timerMin": 10
+    },
+    {
+     "id": "s4",
+     "text": "Finish with the MSG and a little extra salt.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly and freeze ½-cup portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": "Rice and pasta soften a little after freezing."
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "2 cups water resulted in slightly tacky rice.",
+     "why": "Initial proportions"
+    },
+    {
+     "label": "v2",
+     "change": "Added MSG and extra salt; advised 1¾–1⅞ cups water on future batch.",
+     "why": "Tasted improved; texture fix proposed"
+    }
+   ],
+   "estimates": {
+    "costTotal": 0.6,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-cajun-microwave-rice-0",
+     "date": "2026-11-12",
+     "note": "Flavor approved after MSG and salt; slightly sticky texture.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Total yield",
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-11-12",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "microwave-rice-seasoned-black-bean-tomato-broccoli-bowls",
+   "title": "Microwave Rice, Seasoned Black Bean, Tomato & Broccoli Bowls",
+   "tagline": "Two burrito-style bowls, no stovetop needed.",
+   "description": "Microwave rice topped with seasoned black beans, tomatoes and broccoli. A quick two-person meal from pantry staples.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "side",
+   "method": "microwave",
+   "equipment": [
+    {
+     "name": "microwave-safe bowls",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": 2,
+   "servingSize": {
+    "qty": null,
+    "unit": "serving",
+    "text": "half the batch"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 2,
+   "heat": 1,
+   "tableHeat": [],
+   "flavorTags": [
+    "cumin",
+    "tomato",
+    "beans"
+   ],
+   "dietTags": [
+    "vegetarian",
+    "high-fiber"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "white-rice",
+     "name": "white rice",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "dry",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "seasoned-black-beans",
+     "name": "seasoned black beans",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "15 oz can; alternate brand rather than Costco organic",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "diced-tomatoes",
+     "name": "diced tomatoes",
+     "qty": 0.5,
+     "qtyMax": 0.6,
+     "unit": "can",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "A little more than half a can.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "frozen-broccoli",
+     "name": "frozen broccoli",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Large florets, by eye.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": true,
+     "confidence": "approx",
+     "note": "initial recipe; actual use unconfirmed",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": true,
+     "confidence": "approx",
+     "note": "initial recipe; actual use unconfirmed",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "chili-powder",
+     "name": "chili powder",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": true,
+     "confidence": "approx",
+     "note": "initial recipe; actual use unconfirmed",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": true,
+     "confidence": "approx",
+     "note": "initial recipe; actual use unconfirmed",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "oregano",
+     "name": "oregano",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": true,
+     "confidence": "approx",
+     "note": "initial recipe; actual use unconfirmed",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "msg",
+     "name": "MSG",
+     "qty": 0.125,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "optional",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Microwave the rice and water, covered: 5 minutes on high, then 10–14 minutes at 50%. Rest covered 5 minutes.",
+     "timerMin": 17
+    },
+    {
+     "id": "s2",
+     "text": "In another bowl, combine the drained seasoned black beans, a little over half the can of tomatoes, the broccoli and the seasonings.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Cover loosely and microwave about 4 minutes. Stir, and give it another minute or two if the veg needs it.",
+     "timerMin": 4
+    },
+    {
+     "id": "s4",
+     "text": "Mix the rice and beans together and split between two bowls. Refrigerate the second one promptly.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Cool promptly in shallow containers; freeze meal-size portions early.",
+    "container": "Shallow, airtight, freezer-safe individual containers or bags",
+    "thaw": "Thaw in the fridge overnight, or reheat straight from frozen.",
+    "reheat": "Reheat until steaming hot all the way through. Add a splash of water if it thickened.",
+    "notes": "Rice and pasta soften a little after freezing."
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [
+    {
+     "name": "With corn",
+     "change": "Add ½ cup frozen corn with the broccoli (planned originally, not used).",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "½ can tomato plus optional frozen corn.",
+     "why": "Proposed recipe"
+    },
+    {
+     "label": "v2",
+     "change": "Used a little over ½ can tomato, a 15-oz can of seasoned black beans, and frozen broccoli instead of corn.",
+     "why": "User-reported actual ingredients"
+    }
+   ],
+   "estimates": {
+    "costTotal": 2.8,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": "An earlier ~355 calories/bowl estimate assumed corn; without it, likely a bit lower."
+   },
+   "history": [
+    {
+     "id": "seed-microwave-rice-seasoned-black-bean-tomato-broccoli-bowls-0",
+     "date": "2026-11-24",
+     "note": "Broccoli instead of corn.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "Total yield",
+    "Cook times"
+   ],
+   "photos": [],
+   "created": "2026-11-24",
+   "updated": "2026-12-03"
+  },
+  {
+   "schema": 2,
+   "id": "smoky-garlic-mustard-snack-mix",
+   "title": "Smoky Garlic-Mustard Snack Mix",
+   "tagline": "The trial batch vanished. Thanksgiving got the family size.",
+   "description": "A butter-free cereal snack mix: three kinds of Chex tossed with oil, mustard, cider vinegar and smoky spices, then slow-baked until crisp.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "snack",
+   "method": "oven",
+   "equipment": [
+    {
+     "name": "rimmed baking sheets or 9-inch glass baking dish",
+     "sizeQt": null
+    }
+   ],
+   "status": "staple",
+   "servings": 24,
+   "servingSize": {
+    "qty": 0.5,
+    "unit": "cup"
+   },
+   "yield": {
+    "qty": 12,
+    "qtyMax": null,
+    "unit": "cup",
+    "confidence": "confirmed",
+    "note": "12 cups"
+   },
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 1,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "smoky",
+    "garlic",
+    "mustard",
+    "tangy"
+   ],
+   "dietTags": [
+    "vegetarian",
+    "no butter"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "rice-chex",
+     "name": "Rice Chex",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "corn-chex",
+     "name": "Corn Chex",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "wheat-chex",
+     "name": "Wheat Chex",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "canola-oil",
+     "name": "canola oil",
+     "qty": 2.667,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "2 tbsp + 2 tsp. Olive oil works too.",
+     "substitutes": [
+      "olive oil"
+     ]
+    },
+    {
+     "id": "i5",
+     "ref": "yellow-mustard",
+     "name": "yellow mustard",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "cider-vinegar",
+     "name": "apple cider vinegar",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "dehydrated-onion",
+     "name": "dehydrated onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "four-pepper",
+     "name": "four-pepper blend",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "msg",
+     "name": "MSG",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "Left out of the Thanksgiving batch.",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "salt",
+     "name": "salt",
+     "qty": 0.25,
+     "qtyMax": 0.5,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Suggested if you skip the MSG; actual amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "honey",
+     "name": "honey",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "finish",
+     "optional": true,
+     "maybe": true,
+     "confidence": "unknown",
+     "note": "Optional; not confirmed in the original.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Heat the oven to 250°F. Put all three cereals in your largest bowl.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Whisk the oil, mustard, vinegar, garlic powder, smoked paprika, dehydrated onion and pepper blend (plus MSG if you have it).",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Drizzle the mixture over the cereal in three or four rounds, tossing gently each time so it coats evenly.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Spread on two rimmed baking sheets. Bake 55–65 minutes, stirring every 10–15 minutes and swapping the pans if needed.",
+     "timerMin": 60
+    },
+    {
+     "id": "s5",
+     "text": "Cool completely so it crisps up, then store airtight.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": null,
+    "freezable": false,
+    "freezerMonths": null,
+    "portionTip": "½-cup servings. Cool completely before sealing.",
+    "container": "Airtight container at room temperature",
+    "thaw": "",
+    "reheat": "Serve at room temperature.",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [
+    {
+     "name": "Worcestershire twist",
+     "change": "Add a little Worcestershire and ease back on the vinegar. Untested idea.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "v1",
+     "change": "3-cup trial: 1 cup each Chex, 2 tsp oil, 1 tsp mustard, ½ tsp vinegar, ½ tsp each garlic/paprika, ¼ tsp onion, ⅛ tsp pepper and MSG.",
+     "why": "Initial small-batch version"
+    },
+    {
+     "label": "v2",
+     "change": "Thanksgiving 12-cup batch: all ingredients x4; canola oil substituted, MSG unavailable; honey optional and original use unconfirmed.",
+     "why": "Family size"
+    }
+   ],
+   "estimates": {
+    "costTotal": 5.6,
+    "costNote": "Rough chat estimate, not a receipt.",
+    "note": "Chat estimate per ½ cup, from the trial batch.",
+    "kcalPerServing": {
+     "min": 88,
+     "max": 88
+    }
+   },
+   "history": [
+    {
+     "id": "seed-smoky-garlic-mustard-snack-mix-0",
+     "date": "2026-11-20",
+     "note": "3-cup trial batch.",
+     "ratings": [
+      {
+       "who": "Mat",
+       "stars": null,
+       "comment": "Ate the entire batch."
+      }
+     ]
+    },
+    {
+     "id": "seed-smoky-garlic-mustard-snack-mix-1",
+     "date": "2026-11-26",
+     "note": "Thanksgiving 12-cup batch: everything ×4, canola oil, no MSG.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [
+    "times.prepMin",
+    "times.handsOnMin"
+   ],
+   "photos": [],
+   "created": "2026-11-20",
+   "updated": "2026-12-03",
+   "favorite": true
+  }
+ ]
+}

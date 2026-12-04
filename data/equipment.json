@@ -1,0 +1,764 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "saucepan-1",
+   "name": "1-quart saucepan",
+   "type": "saucepan",
+   "capacityQt": 1,
+   "diameterIn": 6,
+   "heightIn": 2.0,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "saucepan-1.5",
+   "name": "1.5-quart saucepan",
+   "type": "saucepan",
+   "capacityQt": 1.5,
+   "diameterIn": 6.5,
+   "heightIn": 2.6,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "saucepan-2",
+   "name": "2-quart saucepan",
+   "type": "saucepan",
+   "capacityQt": 2,
+   "diameterIn": 7,
+   "heightIn": 3.0,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "saucepan-3",
+   "name": "3-quart saucepan",
+   "type": "saucepan",
+   "capacityQt": 3,
+   "diameterIn": 8,
+   "heightIn": 3.4,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "saucepan-4",
+   "name": "4-quart saucepan",
+   "type": "saucepan",
+   "capacityQt": 4,
+   "diameterIn": 8.5,
+   "heightIn": 4.1,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "stockpot-5",
+   "name": "5-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 5,
+   "diameterIn": 9.5,
+   "heightIn": 4.1,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "stockpot-6",
+   "name": "6-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 6,
+   "diameterIn": 9.5,
+   "heightIn": 4.9,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "stockpot-6.6",
+   "name": "6.6-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 6.6,
+   "diameterIn": 10,
+   "heightIn": 4.9,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "stockpot-8",
+   "name": "8-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 8,
+   "diameterIn": 10.5,
+   "heightIn": 5.3,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "stockpot-10",
+   "name": "10-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 10,
+   "diameterIn": 11,
+   "heightIn": 6.1,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "stockpot-12",
+   "name": "12-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 12,
+   "diameterIn": 11.5,
+   "heightIn": 6.7,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "stockpot-16",
+   "name": "16-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 16,
+   "diameterIn": 12,
+   "heightIn": 8.2,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "stockpot-20",
+   "name": "20-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 20,
+   "diameterIn": 13.5,
+   "heightIn": 8.1,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "stockpot-24",
+   "name": "24-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 24,
+   "diameterIn": 14,
+   "heightIn": 9.0,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "stockpot-32",
+   "name": "32-quart stockpot",
+   "type": "stockpot",
+   "capacityQt": 32,
+   "diameterIn": 15,
+   "heightIn": 10.5,
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "soup pot",
+    "stock pot"
+   ]
+  },
+  {
+   "id": "dutch-oven-3.5",
+   "name": "3.5-quart Dutch oven",
+   "type": "dutch oven",
+   "capacityQt": 3.5,
+   "diameterIn": 9.5,
+   "heightIn": 2.9,
+   "heat": [
+    "stovetop",
+    "oven"
+   ],
+   "aliases": [
+    "enameled cast iron",
+    "french oven"
+   ]
+  },
+  {
+   "id": "dutch-oven-5.5",
+   "name": "5.5-quart Dutch oven",
+   "type": "dutch oven",
+   "capacityQt": 5.5,
+   "diameterIn": 10.5,
+   "heightIn": 3.7,
+   "heat": [
+    "stovetop",
+    "oven"
+   ],
+   "aliases": [
+    "enameled cast iron",
+    "french oven"
+   ]
+  },
+  {
+   "id": "dutch-oven-7.25",
+   "name": "7.25-quart Dutch oven",
+   "type": "dutch oven",
+   "capacityQt": 7.25,
+   "diameterIn": 11.25,
+   "heightIn": 4.2,
+   "heat": [
+    "stovetop",
+    "oven"
+   ],
+   "aliases": [
+    "enameled cast iron",
+    "french oven"
+   ]
+  },
+  {
+   "id": "dutch-oven-9",
+   "name": "9-quart Dutch oven",
+   "type": "dutch oven",
+   "capacityQt": 9,
+   "diameterIn": 12,
+   "heightIn": 4.6,
+   "heat": [
+    "stovetop",
+    "oven"
+   ],
+   "aliases": [
+    "enameled cast iron",
+    "french oven"
+   ]
+  },
+  {
+   "id": "slow-cooker-1.5",
+   "name": "1.5-quart slow cooker",
+   "type": "slow cooker",
+   "capacityQt": 1.5,
+   "diameterIn": 6.5,
+   "heightIn": 2.6,
+   "heat": [
+    "slow cooker"
+   ],
+   "aliases": [
+    "crockpot",
+    "crock pot"
+   ],
+   "notes": "Fill between half and three-quarters full."
+  },
+  {
+   "id": "slow-cooker-4",
+   "name": "4-quart slow cooker",
+   "type": "slow cooker",
+   "capacityQt": 4,
+   "diameterIn": 8,
+   "heightIn": 4.6,
+   "heat": [
+    "slow cooker"
+   ],
+   "aliases": [
+    "crockpot",
+    "crock pot"
+   ],
+   "notes": "Fill between half and three-quarters full."
+  },
+  {
+   "id": "slow-cooker-6",
+   "name": "6-quart slow cooker",
+   "type": "slow cooker",
+   "capacityQt": 6,
+   "diameterIn": 9.5,
+   "heightIn": 4.9,
+   "heat": [
+    "slow cooker"
+   ],
+   "aliases": [
+    "crockpot",
+    "crock pot"
+   ],
+   "notes": "Fill between half and three-quarters full."
+  },
+  {
+   "id": "slow-cooker-7",
+   "name": "7-quart slow cooker",
+   "type": "slow cooker",
+   "capacityQt": 7,
+   "diameterIn": 10,
+   "heightIn": 5.1,
+   "heat": [
+    "slow cooker"
+   ],
+   "aliases": [
+    "crockpot",
+    "crock pot"
+   ],
+   "notes": "Fill between half and three-quarters full."
+  },
+  {
+   "id": "slow-cooker-8",
+   "name": "8-quart slow cooker",
+   "type": "slow cooker",
+   "capacityQt": 8,
+   "diameterIn": 10.5,
+   "heightIn": 5.3,
+   "heat": [
+    "slow cooker"
+   ],
+   "aliases": [
+    "crockpot",
+    "crock pot"
+   ],
+   "notes": "Fill between half and three-quarters full."
+  },
+  {
+   "id": "slow-cooker-10",
+   "name": "10-quart slow cooker",
+   "type": "slow cooker",
+   "capacityQt": 10,
+   "diameterIn": 11.5,
+   "heightIn": 5.6,
+   "heat": [
+    "slow cooker"
+   ],
+   "aliases": [
+    "crockpot",
+    "crock pot"
+   ],
+   "notes": "Fill between half and three-quarters full."
+  },
+  {
+   "id": "pressure-cooker-3",
+   "name": "3-quart electric pressure cooker",
+   "type": "pressure cooker",
+   "capacityQt": 3,
+   "diameterIn": 7.5,
+   "heightIn": 3.9,
+   "heat": [
+    "pressure cooker",
+    "slow cooker"
+   ],
+   "aliases": [
+    "instant pot",
+    "multicooker"
+   ],
+   "notes": "Max fill line is about two-thirds; half for beans, grains and foamy foods."
+  },
+  {
+   "id": "pressure-cooker-6",
+   "name": "6-quart electric pressure cooker",
+   "type": "pressure cooker",
+   "capacityQt": 6,
+   "diameterIn": 8.7,
+   "heightIn": 5.8,
+   "heat": [
+    "pressure cooker",
+    "slow cooker"
+   ],
+   "aliases": [
+    "instant pot",
+    "multicooker"
+   ],
+   "notes": "Max fill line is about two-thirds; half for beans, grains and foamy foods."
+  },
+  {
+   "id": "pressure-cooker-8",
+   "name": "8-quart electric pressure cooker",
+   "type": "pressure cooker",
+   "capacityQt": 8,
+   "diameterIn": 9.5,
+   "heightIn": 6.5,
+   "heat": [
+    "pressure cooker",
+    "slow cooker"
+   ],
+   "aliases": [
+    "instant pot",
+    "multicooker"
+   ],
+   "notes": "Max fill line is about two-thirds; half for beans, grains and foamy foods."
+  },
+  {
+   "id": "pressure-cooker-10",
+   "name": "10-quart electric pressure cooker",
+   "type": "pressure cooker",
+   "capacityQt": 10,
+   "diameterIn": 10.5,
+   "heightIn": 6.7,
+   "heat": [
+    "pressure cooker",
+    "slow cooker"
+   ],
+   "aliases": [
+    "instant pot",
+    "multicooker"
+   ],
+   "notes": "Max fill line is about two-thirds; half for beans, grains and foamy foods."
+  },
+  {
+   "id": "skillet-8",
+   "name": "8-inch skillet",
+   "type": "skillet",
+   "diameterIn": 8,
+   "heat": [
+    "stovetop",
+    "oven"
+   ],
+   "aliases": [
+    "frying pan",
+    "cast iron"
+   ]
+  },
+  {
+   "id": "skillet-10",
+   "name": "10-inch skillet",
+   "type": "skillet",
+   "diameterIn": 10,
+   "heat": [
+    "stovetop",
+    "oven"
+   ],
+   "aliases": [
+    "frying pan",
+    "cast iron"
+   ]
+  },
+  {
+   "id": "skillet-12",
+   "name": "12-inch skillet",
+   "type": "skillet",
+   "diameterIn": 12,
+   "heat": [
+    "stovetop",
+    "oven"
+   ],
+   "aliases": [
+    "frying pan",
+    "cast iron"
+   ]
+  },
+  {
+   "id": "saute-pan-5",
+   "name": "5-quart saut\u00e9 pan",
+   "type": "skillet",
+   "capacityQt": 5,
+   "diameterIn": 12,
+   "heightIn": 3,
+   "heat": [
+    "stovetop",
+    "oven"
+   ],
+   "aliases": [
+    "chicken fryer",
+    "deep skillet"
+   ]
+  },
+  {
+   "id": "sheet-pan-half",
+   "name": "half sheet pan (18\u00d713)",
+   "type": "sheet pan",
+   "widthIn": 18,
+   "lengthIn": 13,
+   "heat": [
+    "oven"
+   ],
+   "aliases": [
+    "rimmed baking sheet",
+    "baking sheet"
+   ]
+  },
+  {
+   "id": "sheet-pan-quarter",
+   "name": "quarter sheet pan (13\u00d79)",
+   "type": "sheet pan",
+   "widthIn": 13,
+   "lengthIn": 9,
+   "heat": [
+    "oven"
+   ],
+   "aliases": [
+    "rimmed baking sheet",
+    "baking sheet"
+   ]
+  },
+  {
+   "id": "baking-dish-9x13",
+   "name": "9\u00d713 baking dish",
+   "type": "baking dish",
+   "capacityQt": 3,
+   "heat": [
+    "oven"
+   ],
+   "aliases": [
+    "casserole dish"
+   ]
+  },
+  {
+   "id": "baking-dish-8x8",
+   "name": "8\u00d78 baking dish",
+   "type": "baking dish",
+   "capacityQt": 2,
+   "heat": [
+    "oven"
+   ],
+   "aliases": [
+    "casserole dish"
+   ]
+  },
+  {
+   "id": "baking-dish-5x5",
+   "name": "5\u00d75 baking dish",
+   "type": "baking dish",
+   "capacityQt": 0.75,
+   "heat": [
+    "oven"
+   ],
+   "aliases": [
+    "casserole dish"
+   ]
+  },
+  {
+   "id": "pie-dish-9",
+   "name": "9-inch pie dish",
+   "type": "baking dish",
+   "capacityQt": 1.2,
+   "heat": [
+    "oven"
+   ],
+   "aliases": [
+    "casserole dish"
+   ]
+  },
+  {
+   "id": "microwave-700",
+   "name": "700-watt microwave",
+   "type": "microwave",
+   "watts": 700,
+   "heat": [
+    "microwave"
+   ]
+  },
+  {
+   "id": "microwave-900",
+   "name": "900-watt microwave",
+   "type": "microwave",
+   "watts": 900,
+   "heat": [
+    "microwave"
+   ]
+  },
+  {
+   "id": "microwave-1000",
+   "name": "1000-watt microwave",
+   "type": "microwave",
+   "watts": 1000,
+   "heat": [
+    "microwave"
+   ]
+  },
+  {
+   "id": "microwave-1100",
+   "name": "1100-watt microwave",
+   "type": "microwave",
+   "watts": 1100,
+   "heat": [
+    "microwave"
+   ]
+  },
+  {
+   "id": "microwave-1200",
+   "name": "1200-watt microwave",
+   "type": "microwave",
+   "watts": 1200,
+   "heat": [
+    "microwave"
+   ]
+  },
+  {
+   "id": "microwave-bowl",
+   "name": "covered microwave-safe bowl",
+   "type": "bowl",
+   "capacityQt": 2.5,
+   "heat": [
+    "microwave"
+   ]
+  },
+  {
+   "id": "rice-cooker-6",
+   "name": "6-cup rice cooker",
+   "type": "rice cooker",
+   "capacityQt": 1.5,
+   "heat": [
+    "rice cooker"
+   ]
+  },
+  {
+   "id": "kettle",
+   "name": "electric kettle",
+   "type": "kettle",
+   "capacityQt": 1.8,
+   "heat": [
+    "kettle"
+   ],
+   "notes": "Great for measuring water in liters."
+  },
+  {
+   "id": "immersion-blender",
+   "name": "immersion blender",
+   "type": "tool",
+   "aliases": [
+    "stick blender"
+   ]
+  },
+  {
+   "id": "air-fryer",
+   "name": "air fryer",
+   "type": "air fryer",
+   "capacityQt": 5,
+   "heat": [
+    "air fryer"
+   ]
+  },
+  {
+   "id": "freezer-fridge-top",
+   "name": "fridge freezer compartment",
+   "type": "freezer",
+   "capacityCuFt": 4
+  },
+  {
+   "id": "freezer-chest-5",
+   "name": "5 cu ft chest freezer",
+   "type": "freezer",
+   "capacityCuFt": 5
+  },
+  {
+   "id": "freezer-chest-7",
+   "name": "7 cu ft chest freezer",
+   "type": "freezer",
+   "capacityCuFt": 7
+  },
+  {
+   "id": "freezer-upright-13",
+   "name": "13 cu ft upright freezer",
+   "type": "freezer",
+   "capacityCuFt": 13
+  },
+  {
+   "id": "bowl-15",
+   "name": "15 fl oz freezer bowl with lid",
+   "type": "container",
+   "portionFlOz": 15,
+   "notes": "Cooking Buddy's standard soup portion."
+  },
+  {
+   "id": "deli-16",
+   "name": "16 oz deli container",
+   "type": "container",
+   "portionFlOz": 16
+  },
+  {
+   "id": "deli-32",
+   "name": "32 oz deli container",
+   "type": "container",
+   "portionFlOz": 32
+  },
+  {
+   "id": "glass-2cup",
+   "name": "2-cup glass container",
+   "type": "container",
+   "portionFlOz": 16
+  },
+  {
+   "id": "glass-4cup",
+   "name": "4-cup glass container",
+   "type": "container",
+   "portionFlOz": 32
+  },
+  {
+   "id": "bag-quart",
+   "name": "quart freezer bag",
+   "type": "container",
+   "portionFlOz": 32,
+   "notes": "Freeze flat to save space."
+  },
+  {
+   "id": "bag-gallon",
+   "name": "gallon freezer bag",
+   "type": "container",
+   "portionFlOz": 128,
+   "notes": "Freeze flat to save space."
+  },
+  {
+   "id": "cube-1cup",
+   "name": "1-cup silicone freezer tray (per cube)",
+   "type": "container",
+   "portionFlOz": 8,
+   "notes": "Freeze, pop out, store cubes in a bag."
+  },
+  {
+   "id": "cube-2cup",
+   "name": "2-cup silicone freezer tray (per cube)",
+   "type": "container",
+   "portionFlOz": 16,
+   "notes": "Freeze, pop out, store cubes in a bag."
+  },
+  {
+   "id": "jar-pint",
+   "name": "pint mason jar",
+   "type": "container",
+   "portionFlOz": 16,
+   "notes": "Leave 1 inch headspace when freezing."
+  },
+  {
+   "id": "jar-quart",
+   "name": "quart mason jar",
+   "type": "container",
+   "portionFlOz": 32,
+   "notes": "Leave 1 inch headspace when freezing."
+  }
+ ]
+}

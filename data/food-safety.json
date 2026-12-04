@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "source": "Based on USDA food safety guidance (leftovers, cold storage). Conservative defaults; you can edit them per recipe.",
+ "fridgeLeftoverDays": 4,
+ "freezerQualityMonths": {
+  "soup": 3,
+  "stew": 3,
+  "chili": 3,
+  "curry": 3,
+  "sauce": 4,
+  "stock": 4,
+  "side": 2,
+  "snack": 0,
+  "other": 2
+ },
+ "rules": [
+  {
+   "id": "two-hour",
+   "text": "Get cooked food into the fridge within 2 hours (1 hour if it's above 90\u00b0F in the room)."
+  },
+  {
+   "id": "shallow",
+   "text": "Big pots cool too slowly. Split into shallow containers so they chill fast."
+  },
+  {
+   "id": "reheat",
+   "text": "Reheat leftovers until steaming hot all the way through (165\u00b0F)."
+  },
+  {
+   "id": "thaw",
+   "text": "Thaw in the fridge, in cold water, or in the microwave \u2014 not on the counter."
+  },
+  {
+   "id": "freezer-safe",
+   "text": "Food kept frozen at 0\u00b0F stays safe; the freezer time is about best taste and texture."
+  },
+  {
+   "id": "rice",
+   "text": "Cool cooked rice quickly and refrigerate within an hour or two."
+  }
+ ]
+}

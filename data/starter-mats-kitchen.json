@@ -1,0 +1,79 @@
+{
+ "schema": 2,
+ "type": "household",
+ "name": "Mat's kitchen (test setup)",
+ "settings": {
+  "calorieTarget": 400,
+  "servingFlOz": 15,
+  "avoid": [
+   "mushrooms",
+   "lemon pepper"
+  ]
+ },
+ "people": [
+  {
+   "id": "p-mat",
+   "name": "Mat",
+   "kind": "household"
+  },
+  {
+   "id": "p-partner",
+   "name": "Partner",
+   "kind": "household",
+   "note": "Prefers milder pots; add heat per bowl."
+  }
+ ],
+ "stores": [
+  "Costco",
+  "ALDI"
+ ],
+ "equipment": [
+  {
+   "ref": "stockpot-12",
+   "name": "12-quart stainless stockpot",
+   "capacityQt": 12
+  },
+  {
+   "ref": "stockpot-16",
+   "name": "16-quart stainless stockpot",
+   "capacityQt": 16
+  },
+  {
+   "ref": "stockpot-6.6",
+   "name": "older 6.6-quart pot",
+   "capacityQt": 6.6
+  },
+  {
+   "ref": "saucepan-3",
+   "name": "small pot (about 3 quarts)",
+   "capacityQt": 3
+  },
+  {
+   "ref": "slow-cooker-7",
+   "name": "large slow cooker (size not checked)",
+   "capacityQt": null
+  },
+  {
+   "ref": "kettle",
+   "name": "electric kettle"
+  },
+  {
+   "ref": "microwave-bowl",
+   "name": "covered microwave-safe bowl"
+  },
+  {
+   "ref": "sheet-pan-half",
+   "name": "rimmed baking sheets",
+   "count": 2
+  },
+  {
+   "ref": "baking-dish-5x5",
+   "name": "5×5 baking dish"
+  },
+  {
+   "ref": "bowl-15",
+   "name": "15 fl oz freezer bowls",
+   "count": null
+  }
+ ]
+}
