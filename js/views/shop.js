@@ -41,6 +41,7 @@ export async function render(main) {
       <div class="row" style="margin:1rem 0">
         ${checked ? `<button class="btn" data-putaway>${icon('cabinet')}<span>Put ${checked} checked item${checked > 1 ? 's' : ''} in the cabinet</span></button><button class="btn ghost" data-clearchecked>Clear checked</button>` : ''}
         ${items.length ? `<button class="btn ghost" data-copy>${icon('copy')}<span>Copy list</span></button>` : ''}
+        <button class="btn ghost" data-scan>${icon('scan')}<span>Scan</span></button>
         <a class="btn ghost" href="#/receipt">${icon('receipt')}<span>Add receipt prices</span></a>
         ${items.length ? `<button class="btn ghost" data-aisles>${icon('list')}<span>${store ? `Aisle order for ${esc(store)}` : 'Aisle order'}</span></button>` : ''}
       </div>
@@ -75,6 +76,7 @@ export async function render(main) {
     const ds = t.dataset;
     if (ds.check) { const it = S.shopping.find(x => x.id === ds.check); await saveShop({ ...it, checked: t.checked }); $(`[data-check="${CSS.escape(ds.check)}"]`, main)?.focus(); return; }
     if (ds.del) { await deleteShop(ds.del); return; }
+    if (ds.scan != null) { const { scanAndAdd } = await import('../barcode.js'); await scanAndAdd('shop'); return; }
     if (ds.aisles != null) { await arrangeAisles(S.settings.shopStore || ''); return; }
     if (ds.clearchecked != null) { if (await confirmDialog('Clear checked items?', 'They\'ll be removed from the list (not added to the cabinet).', { ok: 'Clear' })) for (const it of S.shopping.filter(i => i.checked)) await deleteShop(it.id); return; }
     if (ds.putaway != null) {

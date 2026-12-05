@@ -13,6 +13,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Helpers**: diet badges, a nutrition facts label, "make it lighter" copies, a fix-it guide while cooking, leftover remix ideas, a freezer scrap bag for stock, seal checks for canned jars, weigh-the-pot yield, and microwave wattage adjustments.
 - **How it's going**: meals eaten, money saved compared with takeout, and food tossed.
 - **Print**: a cookbook of your recipes, or freezer and jar labels.
+- **Barcodes**: scan with the camera, a photo, or typed digits. Products are looked up in USDA FoodData Central and remembered on the device.
 - **Import**: recipes from photos, screenshots, PDFs, websites (bookmark button or iPhone Shortcut) and pasted text. Optional AI reading with your own key for handwriting and receipts.
 - **Sharing**: back up, share recipes or your cabinet, and import JSON from an AI chat.
 - **Accessibility**: screen reader and keyboard support, high contrast, text size, Atkinson Hyperlegible and OpenDyslexic fonts, reduced motion, larger tap targets, steps read aloud and hands-free voice commands.
@@ -33,7 +34,8 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Builder:** an editor for the ingredient, equipment and recipe JSON files.
 - **Name review:** another app called FridgeBuddy exists. Check names before a public launch.
 - **Android recipe links:** a small Cloudflare Worker so links can be shared from Android (iPhone and computers already work).
-- **Barcode scanning (to scope):** scan groceries into the cabinet. Open Food Facts data is free but has a share-alike license to decide on.
+- **Open Food Facts fallback for barcodes:** for products USDA doesn't have (share-alike license to decide on first).
+- **Brand nutrition from barcodes:** use a scanned product's own nutrition in recipe totals.
 - **Shared household sync:** keep two phones in step without an account, or with an optional one.
 - **Canning times (to scope):** only from cited, tested USDA/NCHFP tables.
 - **Farm Buddy link:** send harvests and preserved jars from Farm Buddy into the cabinet.

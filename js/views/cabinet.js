@@ -37,6 +37,7 @@ export async function render(main, [zone]) {
         ${micButton('cab-mic')}<button class="btn primary">${icon('plus')}<span>Add</span></button>
       </form>${dictationTip()}
       <div class="row" style="margin-bottom:1rem">
+        <button class="btn small" data-scan>${icon('scan')}<span>Scan a barcode</span></button>
         <button class="btn small" data-stock>${icon('list')}<span>Stock up from a checklist</span></button>
         ${low.length ? `<button class="btn small" data-lowshop>${icon('cart')}<span>Low items → shopping list (${low.length})</span></button>` : ''}
         ${zone === 'freezer' || zone === 'leftovers' || zone === 'all' ? `<button class="btn small" data-addmeal>${icon('bowl')}<span>Add a meal / leftovers</span></button>` : ''}
@@ -93,6 +94,7 @@ export async function render(main, [zone]) {
     if (!b) return;
     const ds = b.dataset;
     if (ds.level) { const c = S.cabinet.find(x => x.id === ds.id); await saveCabinetItem({ ...c, level: ds.level }); announce(`${c.name}: ${ds.level}`); return; }
+    if (ds.scan != null) { const { scanAndAdd } = await import('../barcode.js'); await scanAndAdd('cabinet', { zone }); return; }
     if (ds.inc) { const c = S.cabinet.find(x => x.id === ds.inc); await saveCabinetItem({ ...c, portions: (c.portions || 0) + 1 }); return; }
     if (ds.dec) { const c = S.cabinet.find(x => x.id === ds.dec); const left = await eatPortion(c); toast(left <= 0 ? `That was the last ${c.name}` : `Enjoy! ${left} left`); return; }
     if (ds.edit) return editItem(S.cabinet.find(x => x.id === ds.edit));

@@ -255,7 +255,7 @@ export async function loadStarterKitchen() {
 
 // ---------- backup ----------
 export async function exportAll({ photos = false } = {}) {
-  const out = { app: 'cooking-buddy', schema: 2, type: 'backup', exported: new Date().toISOString(), settings: S.settings, recipes: S.userRecipes, logs: S.logs, cabinet: S.cabinet, prices: S.prices, people: S.people, equipment: S.kitchen, shopping: S.shopping, receiptDict: S.receiptDict, eats: S.eats, waste: S.waste, mealPlan: S.mealPlan };
+  const out = { app: 'cooking-buddy', schema: 2, type: 'backup', exported: new Date().toISOString(), settings: S.settings, recipes: S.userRecipes, logs: S.logs, cabinet: S.cabinet, prices: S.prices, people: S.people, equipment: S.kitchen, shopping: S.shopping, receiptDict: S.receiptDict, eats: S.eats, waste: S.waste, mealPlan: S.mealPlan, barcodes: (await db.getKV('barcodes')) || {} };
   if (photos) {
     const all = await db.all('photos');
     out.photos = await Promise.all(all.map(async p => ({ id: p.id, data: await blobToDataURL(p.blob) })));
@@ -271,6 +271,7 @@ export async function importBackup(data, { merge = true } = {}) {
   }
   if (Array.isArray(data.photos)) for (const p of data.photos) { const blob = await (await fetch(p.data)).blob(); await db.put('photos', { id: p.id, blob, type: blob.type }); }
   if (data.settings && !merge) await db.setKV('settings', data.settings);
+  if (data.barcodes) { const { importBarcodes } = await import('./barcode.js'); await importBarcodes(data.barcodes); }
   if (data.mealPlan && typeof data.mealPlan === 'object') { S.mealPlan = merge ? { ...data.mealPlan, ...S.mealPlan } : data.mealPlan; await db.setKV('mealPlan', S.mealPlan); }
   await load();
   emit('all');

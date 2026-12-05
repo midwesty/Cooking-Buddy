@@ -80,6 +80,10 @@ export async function render(main) {
       <p class="small"><a href="#/people">Manage people</a> · <a href="#/kitchen">Manage kitchen equipment</a></p>
     </section>
     ${aiSection()}
+    <section class="card stack-sm" aria-labelledby="bc-h"><h2 id="bc-h">${icon('scan')} Barcode lookups</h2>
+      <p class="small">Scanned products are looked up in the USDA's free product database, then remembered on this device. The shared free lookup allows a few dozen lookups an hour. If you scan a lot, get your own free key from <a href="https://api.data.gov/signup/" target="_blank" rel="noopener">api.data.gov</a> and paste it here.</p>
+      <label class="field"><span>Your free USDA key <span class="hint">optional</span></span><input type="text" id="usda-key" spellcheck="false" autocomplete="off" value="${esc((() => { try { const k = localStorage.getItem('cb-usda-key'); return k || ''; } catch { return ''; } })())}" placeholder="Leave blank to use the shared key"></label>
+    </section>
     <section class="card stack-sm"><h2>For recipe authors</h2>
       <label class="check"><input type="checkbox" data-bool="authorMode" ${s.authorMode ? 'checked' : ''}><span>Author mode: show "Export featured collection" in Your data</span></label>
       <button class="btn small" data-onboard>Show the welcome tour again</button>
@@ -104,6 +108,7 @@ export async function render(main) {
   });
   main.addEventListener('change', async e => {
     const t = e.target, d = t.dataset;
+    if (t.id === 'usda-key') { try { t.value.trim() ? localStorage.setItem('cb-usda-key', t.value.trim()) : localStorage.removeItem('cb-usda-key'); } catch { } toast('Saved'); return; }
     if (d.bool) await saveSettings({ [d.bool]: t.checked });
     if (d.num) await saveSettings({ [d.num]: parseFloat(t.value) || null });
     if (d.text) await saveSettings({ [d.text]: t.value.trim() });

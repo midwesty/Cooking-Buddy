@@ -458,3 +458,8 @@ table.bars .bv { font-variant-numeric: tabular-nums; font-size: .9rem; }
 .seg a[aria-current="page"] { background: var(--surface); box-shadow: var(--shadow); color: var(--accent); }
 .card.day.today { border: 2px solid var(--accent); }
 .list li.done b { text-decoration: line-through; opacity: .85; }
+
+/* ---------- barcode scanner ---------- */
+.scanbox { position: relative; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; max-height: 46vh; }
+.scanbox video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scanbox .scanline { position: absolute; left: 10%; right: 10%; top: 50%; height: 2px; background: #ff4d4d; box-shadow: 0 0 8px #ff4d4d; }
