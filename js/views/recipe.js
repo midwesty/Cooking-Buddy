@@ -11,6 +11,18 @@ const GROUP_ORDER = ['protein', 'base', 'veg', 'liquid', 'spice', 'finish', 'top
 const view = { scale: 1, perServing: true };
 
 
+// Ingredients the USDA says not to put in home-canned soups
+const NO_CAN = /\b(noodle|pasta|penne|macaroni|spaghetti|rice|flour|cream|milk|cheese|cornstarch|potato flakes|instant potato|oat|thicken|roux|masa)/i;
+export function cannotCan(r) {
+  const hits = new Set();
+  for (const i of r.ingredients || []) {
+    if (i.optional || i.group === 'topping') continue;
+    const item = S.catalog.byId.get(i.ref);
+    if (NO_CAN.test(i.name) || (item && ((item.allergens || []).includes('milk') || (item.tags || []).includes('thickener') || NO_CAN.test(item.name)))) hits.add(i.name.replace(/\s*\(.*?\)/, ''));
+  }
+  return [...hits].slice(0, 5);
+}
+
 export function fmtIngAmount(ing, scale = 1, system = S.settings.units) {
   if (ing.qty == null && ing.qtyMax == null) return '';
   const item = S.catalog.byId.get(ing.ref);
@@ -173,6 +185,10 @@ function paint(main, r) {
       </dl>
       ${r.storage?.portionTip ? `<p class="small" style="margin-top:.5rem">${esc(r.storage.portionTip)}</p>` : ''}
       ${r.storage?.notes ? `<p class="small muted">${esc(r.storage.notes)}</p>` : ''}
+      ${(cc => `<details><summary class="small"><b>${icon('jar')} Can I can this?</b></summary><div class="small stack-sm" style="margin-top:.4rem">
+        <p><b>Freeze it instead.</b> Home canning is only safe with a lab-tested recipe followed exactly, and this recipe hasn't been tested for canning. Low-acid foods like meat, beans and most vegetables also need a pressure canner.</p>
+        ${cc.length ? `<p>It also has ${esc(cc.join(', '))}. The USDA says not to add noodles or other pasta, rice, flour, cream, milk or other thickening agents to home-canned soups.</p>` : ''}
+        <p>Want to can? Start from a tested recipe: <a href="https://nchfp.uga.edu/how/can/canning-vegetables/soups" target="_blank" rel="noopener">National Center for Home Food Preservation</a>.</p></div></details>`)(cannotCan(r))}
       <details><summary class="small"><b>Food safety basics</b></summary><ul class="small">${S.safety.rules.map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>
     </section>
 

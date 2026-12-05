@@ -1,3 +1,4 @@
+import { hasAI, aiRead } from '../ai.js';
 // Receipts: paste text or snap a photo, match lines to ingredients, learn the store's abbreviations, save prices.
 import { S, savePrice, learnReceipt, saveCabinetItem, saveSettings } from '../state.js';
 import { esc, icon, $, $$, toast, today, announce } from '../ui.js';
@@ -65,6 +66,7 @@ function draw(main) {
             <button class="btn primary" data-act="parse">${icon('check')}<span>Read it</span></button></div>
           <div class="card stack-sm"><h2>${icon('camera')} Snap a photo</h2><p class="small muted">Reads the photo right on your device. The first time, it downloads the text-reading engine (needs internet). Flat, bright, straight-on photos work best.</p>
             <label class="btn" for="rphoto">${icon('camera')}<span>Take or choose a photo</span></label><input id="rphoto" type="file" accept="image/*" capture="environment" class="sr-only">
+            ${hasAI() ? '<label class="check"><input type="checkbox" id="r-ai"><span>Read it with AI (better for faded or crumpled receipts)</span></label>' : '<p class="tiny muted">Faded receipts? Turn on <a href="#/settings#ai">AI reading</a> in Settings.</p>'}
             <p class="small" id="ocr-status" aria-live="polite"></p></div>
         </div>
         <p class="small muted">Prefer typing? Use the <a href="#/prices">price book</a>.</p>
@@ -100,6 +102,11 @@ function toLines(main, text) {
 
 async function ocr(main, file) {
   const st = $('#ocr-status', main);
+  if ($('#r-ai', main)?.checked) {
+    try { st.textContent = 'Sending to your AI…'; const text = await aiRead([file], 'receipt'); st.textContent = 'Done.'; toLines(main, text); }
+    catch (e) { st.textContent = 'AI reading failed: ' + e.message; }
+    return;
+  }
   st.textContent = 'Getting the reader ready…';
   try {
     if (!window.Tesseract) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload = res; s.onerror = () => rej(new Error('Couldn\'t download the reader. Are you online?')); document.head.appendChild(s); });

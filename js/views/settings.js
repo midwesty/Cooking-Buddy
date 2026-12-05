@@ -1,3 +1,4 @@
+import { aiConfig, saveAiConfig, testAI, PROVIDERS } from '../ai.js';
 import { S, on, saveSettings } from '../state.js';
 import { esc, icon, $, toast, announce } from '../ui.js';
 import { clearCalcCache } from '../logic.js';
@@ -5,6 +6,27 @@ import { setTopActions } from './common.js';
 
 const THEMES = [['cozy', 'Cozy Kitchen', 'Warm cream, cast-iron browns, tomato red'], ['clean', 'Clean Modern', 'Crisp white, slate and green'], ['midnight', 'Midnight Diner', 'Dark, easy on the eyes, amber accents']];
 const seg = (name, val, opts) => `<div class="seg" role="radiogroup" aria-label="${esc(name)}">${opts.map(([v, l]) => `<button type="button" role="radio" aria-checked="${String(val) === String(v)}" data-set="${esc(name)}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+
+function aiSection() {
+  const c = aiConfig();
+  const p = c ? PROVIDERS[c.provider] : null;
+  return `<section class="card stack-sm" aria-labelledby="ai-h" id="ai"><h2 id="ai-h">${icon('sparkle')} AI reading (optional)</h2>
+    <p class="small">Lets the app read handwritten recipe cards and tricky receipts. You use your own account with an AI company, so you pay them directly — usually a few cents a photo. Everything else in the app works without this.</p>
+    ${c ? `<p class="callout ok small">${icon('check')} On, using <b>${esc(p.name)}</b>${c.model ? ` (${esc(c.model)})` : ''}.</p><button type="button" class="btn small danger" data-ai="remove">Remove my key</button>` : `
+    <details><summary class="small"><b>How to get a key</b></summary><ol class="small">
+      <li>A chat subscription (Claude Pro, ChatGPT Plus) doesn't include this. Make a developer account: <a href="${PROVIDERS.anthropic.signup}" target="_blank" rel="noopener">Claude Console</a> or <a href="${PROVIDERS.openai.signup}" target="_blank" rel="noopener">OpenAI Platform</a>.</li>
+      <li>Add a payment method and set a low monthly spending limit (for example $5).</li>
+      <li>Create an API key, copy it, and paste it here.</li></ol></details>
+    <form id="ai-form" class="stack-sm" onsubmit="return false">
+      <label class="field"><span>Company</span><select name="provider">${Object.entries(PROVIDERS).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('')}</select></label>
+      <label class="field"><span>API key</span><input type="password" name="key" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
+      <details><summary class="small">Model (advanced)</summary><label class="field"><span>Model name <span class="hint">leave blank for the default</span></span><input type="text" name="model" spellcheck="false" placeholder="${esc(PROVIDERS.anthropic.model)} / ${esc(PROVIDERS.openai.model)}"></label></details>
+      <button type="button" class="btn primary small" data-ai="save">Check and save</button>
+      <p class="small" id="ai-status" aria-live="polite"></p>
+    </form>`}
+    <p class="tiny muted">Your key stays in this browser on this device only. It's never put in backups or shared files. Photos you send go to that company under its privacy terms.</p>
+  </section>`;
+}
 
 export async function render(main) {
   setTopActions('');
@@ -57,6 +79,7 @@ export async function render(main) {
       </div>
       <p class="small"><a href="#/people">Manage people</a> · <a href="#/kitchen">Manage kitchen equipment</a></p>
     </section>
+    ${aiSection()}
     <section class="card stack-sm"><h2>For recipe authors</h2>
       <label class="check"><input type="checkbox" data-bool="authorMode" ${s.authorMode ? 'checked' : ''}><span>Author mode: show "Export featured collection" in Your data</span></label>
       <button class="btn small" data-onboard>Show the welcome tour again</button>
@@ -64,6 +87,17 @@ export async function render(main) {
   };
   draw();
   main.addEventListener('click', async e => {
+    const ab = e.target.closest('[data-ai]');
+    if (ab) {
+      const f = main.querySelector('#ai-form');
+      if (ab.dataset.ai === 'remove') { saveAiConfig(null); draw(); toast('AI key removed from this device'); return; }
+      const cfg = { provider: f.provider.value, key: f.key.value.trim(), model: f.model.value.trim() };
+      if (!cfg.key) { toast('Paste your key first'); f.key.focus(); return; }
+      ab.disabled = true; const st = main.querySelector('#ai-status'); st.textContent = 'Checking your key…';
+      try { await testAI(cfg); saveAiConfig(cfg); draw(); toast('AI reading is on'); main.querySelector('#ai-h')?.scrollIntoView({ block: 'start' }); }
+      catch (err) { st.textContent = err.message; ab.disabled = false; }
+      return;
+    }
     const b = e.target.closest('[data-set]');
     if (b) { let v = b.dataset.v; if (b.dataset.set === 'scale') v = +v; await saveSettings({ [b.dataset.set]: v }); clearCalcCache(); announce('Saved'); return; }
     if (e.target.closest('[data-onboard]')) { (await import('./onboarding.js')).run(true); }

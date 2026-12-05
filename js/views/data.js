@@ -50,7 +50,7 @@ export async function render(main) {
     <section class="card stack-sm"><h2>${icon('note')} Paste any recipe</h2>
       <p class="small">From a note, a message or a website you have rights to use. Cooking Buddy pulls out the title, ingredients and steps, then opens the editor so you can tidy up.</p>
       <label class="field"><span class="sr-only">Recipe text</span><textarea id="plain" rows="6" placeholder="Title&#10;Ingredients&#10;2 cups lentils…&#10;Steps&#10;1. Simmer…"></textarea></label>
-      <button class="btn" data-act="plain">${icon('edit')}<span>Turn it into a recipe</span></button>
+      <button class="btn" data-act="plain">${icon('edit')}<span>Turn it into a recipe</span></button> <a class="btn ghost" href="#/import">${icon('camera')}<span>From a photo, PDF or website</span></a>
     </section>
     ${hidden.length ? `<section class="card stack-sm"><h2>Hidden recipes</h2><ul class="list">${hidden.map(h => { const o = S.featured.find(f => f.id === h.id); return o ? `<li class="row between"><span>${esc(o.title)}</span><button class="btn small" data-unhide="${esc(h.id)}">Bring back</button></li>` : ''; }).join('')}</ul></section>` : ''}
     <section class="card stack-sm"><h2>${icon('alert')} Start fresh</h2><p class="small">Erase everything you've added on this device. Featured recipes stay.</p><button class="btn danger" data-act="erase">Erase my data</button></section>`;
@@ -116,7 +116,7 @@ export async function render(main) {
     if (act === 'erase') {
       if (!await confirmDialog('Erase everything?', 'Your recipes, edits, cook logs, cabinet, prices, people, kitchen and settings will be deleted from this device. This can\'t be undone without a backup.', { ok: 'Erase', danger: true })) return;
       for (const s of STORES) await db.clear(s);
-      localStorage.removeItem('cb-plan'); localStorage.removeItem('cb-filters'); localStorage.removeItem('cb-look');
+      localStorage.removeItem('cb-plan'); localStorage.removeItem('cb-filters'); localStorage.removeItem('cb-look'); localStorage.removeItem('cb-ai');
       location.hash = '#/'; location.reload();
     }
   });

@@ -10,7 +10,7 @@ export async function render(main, _p, query) {
   const f = loadFilters();
   if (query.get('q')) f.q = query.get('q');
   if (query.get('make')) f.makeNow = true;
-  setTopActions(`<a class="btn primary small" href="#/new">${icon('plus')}<span>New recipe</span></a>`);
+  setTopActions(`<a class="btn small" href="#/import">${icon('upload')}<span>Import</span></a><a class="btn primary small" href="#/new">${icon('plus')}<span>New</span></a>`);
   main.innerHTML = `
     <h1>Recipes</h1>
     <div class="stack-sm">

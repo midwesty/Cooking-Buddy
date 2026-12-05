@@ -28,7 +28,7 @@ function recipeHTML(r) {
 }
 
 export async function render(main, _m, query = {}) {
-  const which = query.which || 'all';
+  const which = (query.get ? query.get('which') : query.which) || 'all';
   const all = [...S.recipes.values()].sort((a, b) => a.title.localeCompare(b.title));
   const pick = which === 'fav' ? all.filter(isFav) : which === 'tried' ? all.filter(r => r.status === 'staple') : CATEGORIES.some(([k]) => k === which) ? all.filter(r => r.category === which) : all;
   const name = S.settings.householdName ? `${S.settings.householdName}'s Cookbook` : 'My Cooking Buddy Cookbook';
