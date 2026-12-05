@@ -8,7 +8,7 @@ export const DEFAULT_SETTINGS = {
   detail: 'home', units: 'us', calorieTarget: 400, servingFlOz: 15, avoid: [], avoidAllergens: [],
   features: { nutrition: null, cost: null, quantities: null, yieldPrompt: null },
   readAloud: false, handsFree: false, keepAwake: true, timerSound: true, vibrate: true, timerWarn: 60, iosShortcut: false, shortcutName: 'Cooking Buddy Timer',
-  onboarded: false, authorMode: false, householdName: '', stores: [], lastBackup: null, favorites: [], takeoutPrice: 12, aisleOrder: {}, shopStore: ''
+  onboarded: false, authorMode: false, householdName: '', stores: [], lastBackup: null, favorites: [], mealSlots: ['Lunch', 'Dinner'], takeoutPrice: 12, aisleOrder: {}, shopStore: ''
 };
 
 // What each detail level turns on (null in settings.features means "follow the level")
@@ -22,7 +22,7 @@ const listeners = new Set();
 export const S = {
   aisles: [], catalog: null, equipmentCatalog: [], safety: null, collection: null,
   featured: [], userRecipes: [], recipes: new Map(),
-  logs: [], cabinet: [], prices: [], people: [], kitchen: [], shopping: [], receiptDict: [], eats: [], waste: [],
+  logs: [], cabinet: [], prices: [], people: [], kitchen: [], shopping: [], receiptDict: [], eats: [], waste: [], mealPlan: {},
   settings: { ...DEFAULT_SETTINGS },
   photoURLs: new Map()
 };
@@ -41,10 +41,10 @@ export async function load() {
   S.safety = safety;
   S.collection = rec.collection;
   S.featured = rec.recipes;
-  const [userRecipes, logs, cabinet, prices, people, kitchen, shopping, dict, settings, eats, waste] = await Promise.all([
-    db.all('recipes'), db.all('logs'), db.all('cabinet'), db.all('prices'), db.all('people'), db.all('equipment'), db.all('shopping'), db.all('receiptDict'), db.getKV('settings'), db.all('eats'), db.all('waste')
+  const [userRecipes, logs, cabinet, prices, people, kitchen, shopping, dict, settings, eats, waste, mealPlan] = await Promise.all([
+    db.all('recipes'), db.all('logs'), db.all('cabinet'), db.all('prices'), db.all('people'), db.all('equipment'), db.all('shopping'), db.all('receiptDict'), db.getKV('settings'), db.all('eats'), db.all('waste'), db.getKV('mealPlan')
   ]);
-  Object.assign(S, { userRecipes, logs, cabinet, prices, people, kitchen, shopping, receiptDict: dict, eats, waste });
+  Object.assign(S, { userRecipes, logs, cabinet, prices, people, kitchen, shopping, receiptDict: dict, eats, waste, mealPlan: mealPlan || {} });
   S.settings = { ...DEFAULT_SETTINGS, ...(settings || {}), features: { ...DEFAULT_SETTINGS.features, ...((settings || {}).features || {}) } };
   rebuildRecipes();
   applySettings();
@@ -255,7 +255,7 @@ export async function loadStarterKitchen() {
 
 // ---------- backup ----------
 export async function exportAll({ photos = false } = {}) {
-  const out = { app: 'cooking-buddy', schema: 2, type: 'backup', exported: new Date().toISOString(), settings: S.settings, recipes: S.userRecipes, logs: S.logs, cabinet: S.cabinet, prices: S.prices, people: S.people, equipment: S.kitchen, shopping: S.shopping, receiptDict: S.receiptDict, eats: S.eats, waste: S.waste };
+  const out = { app: 'cooking-buddy', schema: 2, type: 'backup', exported: new Date().toISOString(), settings: S.settings, recipes: S.userRecipes, logs: S.logs, cabinet: S.cabinet, prices: S.prices, people: S.people, equipment: S.kitchen, shopping: S.shopping, receiptDict: S.receiptDict, eats: S.eats, waste: S.waste, mealPlan: S.mealPlan };
   if (photos) {
     const all = await db.all('photos');
     out.photos = await Promise.all(all.map(async p => ({ id: p.id, data: await blobToDataURL(p.blob) })));
@@ -271,6 +271,7 @@ export async function importBackup(data, { merge = true } = {}) {
   }
   if (Array.isArray(data.photos)) for (const p of data.photos) { const blob = await (await fetch(p.data)).blob(); await db.put('photos', { id: p.id, blob, type: blob.type }); }
   if (data.settings && !merge) await db.setKV('settings', data.settings);
+  if (data.mealPlan && typeof data.mealPlan === 'object') { S.mealPlan = merge ? { ...data.mealPlan, ...S.mealPlan } : data.mealPlan; await db.setKV('mealPlan', S.mealPlan); }
   await load();
   emit('all');
 }
@@ -295,5 +296,13 @@ export async function tossItem(item, { portions = null, reason = '', cost = null
   else await deleteCabinetItem(item.id);
   emit('waste'); return w;
 }
+// ---------- meal plan: { 'YYYY-MM-DD': [{ id, slot, kind: 'cabinet'|'recipe', cabinetId, recipeId, name, eaten }] } ----------
+export async function saveMealPlan(plan = S.mealPlan) {
+  // keep only the last 60 days
+  const cut = addDaysISO(today(), -60);
+  for (const d of Object.keys(plan)) if (d < cut || !plan[d].length) delete plan[d];
+  S.mealPlan = plan; await db.setKV('mealPlan', plan); emit('mealPlan');
+}
+function addDaysISO(d, n) { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }
 export async function deleteWaste(id) { await db.del('waste', id); S.waste = S.waste.filter(w => w.id !== id); emit('waste'); }
 export { newId };

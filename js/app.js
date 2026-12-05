@@ -14,6 +14,7 @@ const routes = [
   [/^\/cabinet(?:\/([a-z]+))?$/, 'cabinet', () => import('./views/cabinet.js')],
   [/^\/plan$/, 'plan', () => import('./views/plan.js')],
   [/^\/shop$/, 'plan', () => import('./views/shop.js')],
+  [/^\/week$/, 'plan', () => import('./views/week.js')],
   [/^\/more$/, 'more', () => import('./views/more.js')],
   [/^\/kitchen$/, 'more', () => import('./views/kitchen.js')],
   [/^\/prices$/, 'more', () => import('./views/prices.js')],

@@ -33,6 +33,7 @@ export async function render(main) {
     for (const it of items.filter(i => !i.checked)) { const p = pkgPrice(it); if (p) { total += p.amt; priced++; if (p.est) est++; } }
     const open = items.filter(i => !i.checked).length;
     main.innerHTML = `
+      <nav class="seg" aria-label="Planning" style="margin-bottom:.75rem"><a href="#/week">This week</a><a href="#/plan">Batch Day</a><a href="#/shop" aria-current="page">Shopping</a></nav>
       <h1>Shopping list</h1>
       <form class="pill-input" id="add" autocomplete="off"><label class="sr-only" for="si">Add to the list — you can add several, separated by commas</label><input id="si" type="text" list="shop-cat" placeholder="e.g. 2 cans black beans, onions, garlic"><datalist id="shop-cat">${S.catalog.items.map(i => `<option value="${esc(i.name)}">`).join('')}</datalist>${micButton('shop-mic')}<button class="btn primary">${icon('plus')}<span>Add</span></button></form>
       ${open ? `<div class="row between card" style="margin-top:.75rem;padding:.6rem .9rem"><span><b>About ${fmtMoney(total)}</b> <span class="small muted">for ${priced} of ${open} item${open > 1 ? 's' : ''}${est ? ` · ${est} starter estimate${est > 1 ? 's' : ''}` : ''}</span></span>

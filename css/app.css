@@ -454,3 +454,7 @@ table.bars .bv { font-variant-numeric: tabular-nums; font-size: .9rem; }
   .pr-recipe { page-break-before: always; font-size: 11pt; }
   .cookbar { display: none !important; }
 }
+.seg a { min-height: 38px; display: inline-flex; align-items: center; padding: .2rem .85rem; border-radius: 999px; font-weight: 700; color: var(--text); text-decoration: none; }
+.seg a[aria-current="page"] { background: var(--surface); box-shadow: var(--shadow); color: var(--accent); }
+.card.day.today { border: 2px solid var(--accent); }
+.list li.done b { text-decoration: line-through; opacity: .85; }

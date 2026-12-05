@@ -37,7 +37,7 @@ function render() {
   const urgent = top && ['warning', 'final', 'done'].includes(st);
   const what = urgent ? esc(top.label) : dishes.length ? `${esc(dishes[0])}${dishes.length > 1 ? ` <span class="muted">+${dishes.length - 1}</span>` : ''}` : 'Timers';
   const sub = urgent ? (st === 'done' ? `Done — finished ${agoText(top)}` : 'Almost done') : null;
-  el.innerHTML = `<a href="#/cook" class="cb-main" aria-label="Back to the stove: ${esc(dishes.join(', ') || 'timers')}${top ? `. ${esc(top.label)} ${st === 'done' ? 'is done' : mmss(remaining(top)) + ' left'}` : ''}">
+  el.innerHTML = `<a href="#/cook" class="cb-main"><span class="sr-only">Back to the stove: </span>
       <span class="cb-ic">${icon('pot')}</span>
       <span class="cb-text"><span class="cb-what">${what}</span>${sub ? `<span class="cb-timer"><b>${sub}</b></span>` : top ? `<span class="cb-timer"><span class="cb-lbl">${esc(top.label)}</span>${ts.length > 1 ? ` <span class="muted">+${ts.length - 1}</span>` : ''}</span>` : '<span class="cb-timer muted">Tap to go back to the stove</span>'}</span>
       ${top ? `<span class="cb-count" data-cbt>${st === 'done' ? 'Done!' : mmss(remaining(top))}</span>` : ''}

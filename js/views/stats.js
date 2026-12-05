@@ -11,6 +11,16 @@ function servingCost(recipeId) {
   return c?.perServing ? (c.perServing.lo + c.perServing.hi) / 2 : null;
 }
 
+const i0 = d => d === today() ? 'Today' : new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+export function dayTotals(d) {
+  let n = 0, kcal = 0, protein = 0, unknown = false;
+  for (const e of S.eats.filter(x => x.date === d)) {
+    const k = e.portions || 1; n += k;
+    const r = e.recipeId && getRecipe(e.recipeId); const c = r && calcFor(r);
+    if (c?.perServing) { kcal += k * (c.perServing.lo.kcal + c.perServing.hi.kcal) / 2; protein += k * (c.perServing.lo.protein + c.perServing.hi.protein) / 2; } else unknown = true;
+  }
+  return { n, kcal, protein, unknown };
+}
 export function totals(sinceDate) {
   const take = S.settings.takeoutPrice ?? 12;
   const eats = S.eats.filter(e => !sinceDate || e.date >= sinceDate);
@@ -50,6 +60,9 @@ export async function render(main) {
         <div class="statgrid">${stat(month.meals, 'home meals eaten')}${stat(fmtMoney(month.saved), 'saved vs takeout')}${stat(month.tossed, month.tossed === 1 ? 'thing tossed' : 'things tossed')}</div>
         <p class="small muted" style="margin-top:.5rem">Compared with ${fmtMoney(S.settings.takeoutPrice ?? 12)} per takeout meal${month.meals > month.known ? '. Meals without prices assume home food is about a quarter of that' : ''}. <label class="row" style="display:inline-flex;gap:.35rem">Takeout meal costs <input type="number" inputmode="decimal" step="0.5" min="0" id="takeout" value="${S.settings.takeoutPrice ?? 12}" style="width:5.5rem"></label></p>
       </section>
+      <section class="card" aria-labelledby="st-d"><h2 id="st-d">Last 7 days</h2>
+        <table class="nutri"><caption class="sr-only">Calories and protein from logged home meals each day</caption><thead><tr><th scope="col">Day</th><th scope="col">Meals</th><th scope="col">Calories</th><th scope="col">Protein</th></tr></thead><tbody>${Array.from({ length: 7 }, (_, i) => addDays(today(), -i)).map(d => { const day = dayTotals(d); return `<tr><th scope="row">${i0(d)}</th><td>${day.n}</td><td>${day.n ? (day.unknown ? '~' : '') + Math.round(day.kcal) : '—'}</td><td>${day.n ? Math.round(day.protein) + ' g' : '—'}</td></tr>`; }).join('')}</tbody></table>
+        <p class="tiny muted">Only counts meals you log here. Estimates, not medical advice.</p></section>
       <section class="card" aria-labelledby="st-w"><h2 id="st-w">Meals eaten per week</h2>
         <table class="bars"><caption class="sr-only">Home meals eaten each week for the last 8 weeks</caption><tbody>${weeks.map(w => `<tr><th scope="row">${esc(w.label)}</th><td><span class="bar" style="width:${w.n / max * 100}%"></span><span class="bv">${w.n}</span></td></tr>`).join('')}</tbody></table>
       </section>

@@ -61,6 +61,7 @@ export async function render(main) {
     const freezers = S.kitchen.map(k => ({ ...catalogEquipment(k.ref), ...k })).filter(k => (k.type || catalogEquipment(k.ref)?.type) === 'freezer');
 
     main.innerHTML = `
+      <nav class="seg" aria-label="Planning" style="margin-bottom:.75rem"><a href="#/week">This week</a><a href="#/plan" aria-current="page">Batch Day</a><a href="#/shop">Shopping</a></nav>
       <h1>Batch Day</h1>
       <p class="muted">Plan a big cooking day: pick a few recipes and see the pots, containers, freezer space and one combined shopping list.</p>
       <div class="row" style="margin-bottom:1rem"><button class="btn primary" data-add>${icon('plus')}<span>Add a recipe</span></button>

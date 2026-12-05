@@ -28,11 +28,14 @@ export async function render(main) {
       <div class="quick" style="margin-bottom:1rem">
         <a class="btn" href="#/recipes">${icon('search')}<span>Find a recipe</span></a>
         <a class="btn" href="#/cabinet">${icon('cabinet')}<span>My cabinet</span></a>
+        <a class="btn" href="#/week">${icon('calendar')}<span>This week</span></a>
         <a class="btn" href="#/plan">${icon('plan')}<span>Batch Day</span></a>
         <a class="btn" href="#/receipt">${icon('receipt')}<span>Add a receipt</span></a>
         <a class="btn" href="#/new">${icon('plus')}<span>New recipe</span></a>
       </div>
       ${staleBackup ? `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('alert')} Your recipes and cabinet live on this device. Save a backup now and then.</span><a class="btn small" href="#/data">Back up</a></div>` : ''}
+      ${(S.mealPlan[today()] || []).length ? `<section class="card" aria-labelledby="today-h" style="margin-bottom:1rem"><div class="row between"><h2 id="today-h" style="margin:0">${icon('calendar')} Today's meals</h2><a class="btn small ghost" href="#/week">Whole week</a></div>
+        <ul class="list">${S.mealPlan[today()].map(e => `<li class="row between ${e.eaten ? 'done' : ''}"><span><span class="small muted">${esc(e.slot)}</span><br><b>${esc(e.name)}</b></span>${e.eaten ? `<span class="chip ok">${icon('check')} Eaten</span>` : `<button class="btn small" data-planeat="${esc(e.id)}">${icon('bowl')}<span>Ate it</span></button>`}</li>`).join('')}</ul></section>` : ''}
       <div class="grid-2">
         <section class="card" aria-labelledby="soon-h"><h2 id="soon-h">${icon('fridge')} Eat these first</h2>
           ${soon.length ? `<ul class="list">${soon.map(c => { const d = daysUntil(c.useBy); return `<li class="row between"><span><b>${esc(c.name || getRecipe(c.recipeId)?.title || 'Leftovers')}</b><br><span class="small ${d <= 0 ? '' : 'muted'}">${c.portions ? c.portions + ' portion' + (c.portions > 1 ? 's' : '') + ' · ' : ''}${d < 0 ? `<span class="chip danger">past use-by</span>` : `use ${relDays(c.useBy)}`}</span></span><span class="row" style="gap:.25rem;justify-content:flex-end">${c.portions ? `<button class="btn small" data-eat="${esc(c.id)}">${icon('bowl')}<span>Ate one</span></button>` : ''}${d <= 1 && d >= 0 ? `<button class="btn small" data-freeze="${esc(c.id)}">${icon('snow')}<span>Freeze it</span></button>` : ''}${d < 0 ? `<button class="btn small" data-toss="${esc(c.id)}">${icon('trash')}<span>Tossed it</span></button>` : ''}</span>${d <= 1 && c.recipeId && (getRecipe(c.recipeId)?.remixes || []).length ? `<span class="small" style="flex-basis:100%">${icon('refresh')} Remix idea: <b>${esc(getRecipe(c.recipeId).remixes[0].name)}</b> — ${esc(getRecipe(c.recipeId).remixes[0].howTo)}</span>` : ''}</li>`; }).join('')}</ul>` : '<p class="muted">Nothing waiting in the fridge.</p>'}
@@ -60,11 +63,13 @@ export async function render(main) {
       toast(left <= 0 ? `That was the last ${c.name}` : `Enjoy! ${left} left`);
       return;
     }
+    const pe = e.target.closest('[data-planeat]');
+    if (pe) { const { markEaten } = await import('./week.js'); await markEaten(today(), pe.dataset.planeat); return; }
     const fz = e.target.closest('[data-freeze]');
     if (fz) { const c = S.cabinet.find(x => x.id === fz.dataset.freeze); const r = c.recipeId && getRecipe(c.recipeId); const months = r?.storage?.freezerMonths || S.safety.freezerQualityMonths[r?.category || 'other'] || 3; await saveCabinetItem({ ...c, zone: 'freezer', addedOn: today(), useBy: addDays(today(), months * 30) }); toast(`Moved ${c.name} to the freezer`); return; }
     const ts = e.target.closest('[data-toss]');
     if (ts) { const c = S.cabinet.find(x => x.id === ts.dataset.toss); await tossItem(c, { reason: 'past use-by' }); toast('Logged as tossed. It happens!'); return; }
     if (e.target.closest('[data-needs]')) { e.preventDefault(); const f = JSON.parse(localStorage.getItem('cb-filters') || '{}'); f.needsCheck = true; localStorage.setItem('cb-filters', JSON.stringify(f)); location.hash = '#/recipes'; }
   });
-  return on(w => { if (['cabinet', 'recipes', 'logs', 'settings'].includes(w)) draw(); });
+  return on(w => { if (['cabinet', 'recipes', 'logs', 'settings', 'mealPlan'].includes(w)) draw(); });
 }
