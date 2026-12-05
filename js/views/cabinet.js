@@ -25,7 +25,7 @@ export async function render(main, [zone]) {
     const counts = Object.fromEntries(ZONES.map(([z]) => [z, S.cabinet.filter(c => c.zone === z && c.level !== 'out').length]));
     main.innerHTML = `
       <h1>Cabinet</h1>
-      <p class="muted">What you've got on hand — so Cooking Buddy can tell you what you can make and what to eat first.</p>
+      <p class="muted">What you've got on hand — so Mess Kit can tell you what you can make and what to eat first.</p>
       <nav class="zone-tabs" aria-label="Cabinet zones">
         <a class="chip ${zone === 'all' ? 'accent' : ''}" href="#/cabinet" ${zone === 'all' ? 'aria-current="page"' : ''}>Everything</a>
         ${ZONES.map(([z, l, ic]) => `<a class="chip ${zone === z ? 'accent' : ''}" href="#/cabinet/${z}" ${zone === z ? 'aria-current="page"' : ''}>${icon(ic)} ${l}${counts[z] ? ` <span class="muted">(${counts[z]})</span>` : ''}</a>`).join('')}
@@ -155,7 +155,7 @@ async function editItem(c) {
       <div class="grid-2"><label class="field"><span>Added / made on</span><input type="date" name="addedOn" value="${esc(c.addedOn || today())}"></label>
       <label class="field"><span>${c.zone === 'freezer' ? 'Best by' : 'Use by'} <span class="hint">optional</span></span><input type="date" name="useBy" value="${esc(c.useBy || '')}"></label></div>
       <label class="field"><span>Note</span><input type="text" name="note" value="${esc(c.note || '')}"></label>
-      ${meal ? `<p class="tiny muted">Leave "use by" empty and Cooking Buddy fills it in: ${S.safety.fridgeLeftoverDays} days in the fridge, a few months in the freezer.</p>` : ''}
+      ${meal ? `<p class="tiny muted">Leave "use by" empty and Mess Kit fills it in: ${S.safety.fridgeLeftoverDays} days in the fridge, a few months in the freezer.</p>` : ''}
     </div>`,
     foot: `${!isNew ? `<button class="btn danger" value="delete" formnovalidate>Remove</button><button class="btn" value="toss" formnovalidate>${icon('trash')}<span>Tossed it</span></button>` : ''}<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save</button>`
   });

@@ -155,7 +155,7 @@ export function stopAlarm() { clearInterval(alarmLoop); alarmLoop = null; }
 
 // ---------- iPhone Shortcut hand-off (optional, off by default) ----------
 export function shortcutURL(t) {
-  const name = S.settings.shortcutName || 'Cooking Buddy Timer';
+  const name = S.settings.shortcutName || 'Mess Kit Timer';
   const mins = Math.max(1, Math.round(remaining(t) / 60000));
   return `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(String(mins))}`;
 }
@@ -170,7 +170,7 @@ export async function openMini() {
   const d = pip.document;
   const css = getComputedStyle(document.documentElement);
   const v = n => css.getPropertyValue(n);
-  d.head.innerHTML = `<title>Cooking Buddy timers</title><style>
+  d.head.innerHTML = `<title>Mess Kit timers</title><style>
     body{margin:0;font-family:system-ui,sans-serif;background:${v('--bg')};color:${v('--text')};padding:10px}
     h1{font-size:14px;margin:0 0 8px} .t{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;border:2px solid ${v('--border')};margin-bottom:6px}
     .t b{font-size:24px;font-variant-numeric:tabular-nums;min-width:4.2em} .t span{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -180,7 +180,7 @@ export async function openMini() {
   const draw = () => {
     if (!pip || pip.closed) return;
     const ts = sortedTimers();
-    d.body.innerHTML = `<h1>⏰ Cooking Buddy</h1>${ts.map(t => { const st = stageOf(t); return `<div class="t ${st}" role="timer" aria-label="${t.label}"><b>${st === 'done' ? 'Done' : mmss(remaining(t))}</b><span>${t.label.replace(/</g, '&lt;')}</span>${st === 'done' ? `<button data-ok="${t.id}">OK</button>` : `<button data-plus="${t.id}">+1</button>`}</div>`; }).join('') || '<p class="empty">No timers running.</p>'}`;
+    d.body.innerHTML = `<h1>⏰ Mess Kit</h1>${ts.map(t => { const st = stageOf(t); return `<div class="t ${st}" role="timer" aria-label="${t.label}"><b>${st === 'done' ? 'Done' : mmss(remaining(t))}</b><span>${t.label.replace(/</g, '&lt;')}</span>${st === 'done' ? `<button data-ok="${t.id}">OK</button>` : `<button data-plus="${t.id}">+1</button>`}</div>`; }).join('') || '<p class="empty">No timers running.</p>'}`;
   };
   d.body.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.ok) timerAction(b.dataset.ok, 'dismiss'); if (b.dataset.plus) timerAction(b.dataset.plus, 'plus', 1); draw(); });
   const off = onCook(w => { if (w === 'tick' || w === 'session') draw(); });

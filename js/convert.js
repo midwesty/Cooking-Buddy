@@ -1,4 +1,4 @@
-// Turns recipes exported from an AI chat (the prompt's "v1" shape) into Cooking Buddy's recipe format.
+// Turns recipes exported from an AI chat (the prompt's "v1" shape) into Mess Kit's recipe format.
 // Pure functions: used in the app's import screen and by the build-time migration.
 import { normUnit, parseRange } from './units.js';
 

@@ -55,12 +55,12 @@ export async function render(main) {
       <div><div class="field"><span>Units</span></div>${seg('units', s.units, [['us', 'US (cups, lb)'], ['metric', 'Metric (ml, g)']])}</div>
     </section>
     <section class="card stack-sm" aria-labelledby="away-h"><h2 id="away-h">${icon('timer')} When you leave the app</h2>
-      <p class="small">While you're in Cooking Buddy, a cooking bar follows you to every page. Phones pause web apps in the background, so timers can't ring while you're in another app — when you come back, Cooking Buddy tells you what finished and when.</p>
+      <p class="small">While you're in Mess Kit, a cooking bar follows you to every page. Phones pause web apps in the background, so timers can't ring while you're in another app — when you come back, Mess Kit tells you what finished and when.</p>
       <label class="check"><input type="checkbox" data-bool="iosShortcut" ${s.iosShortcut ? 'checked' : ''}><span>Show an "iPhone" button on timers (Apple Shortcuts)</span></label>
       ${s.iosShortcut ? `<div class="callout small stack-sm"><b>One-time setup on iPhone</b>
-        <ol style="margin:0;padding-left:1.2rem"><li>Open the <b>Shortcuts</b> app and tap <b>+</b>.</li><li>Add the action <b>Start Timer</b>. Tap its time and choose <b>Shortcut Input</b>, set to minutes.</li><li>Name the shortcut exactly: <b>${esc(s.shortcutName || 'Cooking Buddy Timer')}</b>.</li></ol>
-        <p style="margin:0">Then the iPhone button starts a real Clock timer that rings in any app. <b>Heads up:</b> it's a copy — pausing or cancelling in Cooking Buddy won't change the Clock timer.</p>
-        <label class="field"><span>Shortcut name</span><input type="text" data-text="shortcutName" value="${esc(s.shortcutName || 'Cooking Buddy Timer')}"></label></div>` : ''}
+        <ol style="margin:0;padding-left:1.2rem"><li>Open the <b>Shortcuts</b> app and tap <b>+</b>.</li><li>Add the action <b>Start Timer</b>. Tap its time and choose <b>Shortcut Input</b>, set to minutes.</li><li>Name the shortcut exactly: <b>${esc(s.shortcutName || 'Mess Kit Timer')}</b>.</li></ol>
+        <p style="margin:0">Then the iPhone button starts a real Clock timer that rings in any app. <b>Heads up:</b> it's a copy — pausing or cancelling in Mess Kit won't change the Clock timer.</p>
+        <label class="field"><span>Shortcut name</span><input type="text" data-text="shortcutName" value="${esc(s.shortcutName || 'Mess Kit Timer')}"></label></div>` : ''}
       <p class="tiny muted">On desktop Chrome and Edge, cook mode has a "Pop out" button for a floating mini timer window.</p>
     </section>
     <section class="card stack" aria-labelledby="det-h"><h2 id="det-h">How much detail?</h2>
@@ -81,7 +81,7 @@ export async function render(main) {
     </section>
     ${aiSection()}
     <section class="card stack-sm" aria-labelledby="bc-h"><h2 id="bc-h">${icon('scan')} Barcode lookups</h2>
-      <p class="small">Scanned products are looked up in the USDA's free product database, then remembered on this device. The shared free lookup allows a few dozen lookups an hour. If you scan a lot, get your own free key from <a href="https://api.data.gov/signup/" target="_blank" rel="noopener">api.data.gov</a> and paste it here.</p>
+      <p class="small">Scanned products are looked up in the USDA's free product database, then remembered on this device. Without a key, the app uses the USDA's shared demo key: about 30 lookups an hour and 50 a day, counted per internet connection. Products you've scanned before don't count. For more, get your own free key (it takes a minute, just an email address) from <a href="https://api.data.gov/signup/" target="_blank" rel="noopener">api.data.gov</a> and paste it here.</p>
       <label class="field"><span>Your free USDA key <span class="hint">optional</span></span><input type="text" id="usda-key" spellcheck="false" autocomplete="off" value="${esc((() => { try { const k = localStorage.getItem('cb-usda-key'); return k || ''; } catch { return ''; } })())}" placeholder="Leave blank to use the shared key"></label>
     </section>
     <section class="card stack-sm"><h2>For recipe authors</h2>

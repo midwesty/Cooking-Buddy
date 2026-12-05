@@ -58,7 +58,7 @@ async function route() {
     cleanup = await mod.render(view, match.slice(1), query) || null;
     if (token !== renderToken) return;
     const h1 = main.querySelector('h1');
-    document.title = (h1 ? h1.textContent.trim() + ' · ' : '') + 'Cooking Buddy';
+    document.title = (h1 ? h1.textContent.trim() + ' · ' : '') + 'Mess Kit';
     if (!route.first) main.focus({ preventScroll: true });
     route.first = false;
     if (!query.has('keep')) window.scrollTo(0, 0);
@@ -90,7 +90,7 @@ async function boot() {
     navigator.serviceWorker.register('sw.js').then(reg => {
       reg.addEventListener('updatefound', () => {
         const nw = reg.installing;
-        nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) toast('A fresh version of Cooking Buddy is ready.', { action: 'Reload', onAction: () => location.reload() }); });
+        nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) toast('A fresh version of Mess Kit is ready.', { action: 'Reload', onAction: () => location.reload() }); });
       });
     }).catch(() => { });
   }

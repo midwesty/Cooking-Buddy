@@ -6,7 +6,7 @@ import { parseRecipeText } from '../parse.js';
 import { setTopActions } from './common.js';
 import { go } from '../app.js';
 
-export const AI_PROMPT = `I'm moving my recipes into an app called Cooking Buddy. Please export EVERY recipe we've made or refined in this chat as JSON.
+export const AI_PROMPT = `I'm moving my recipes into an app called Mess Kit. Please export EVERY recipe we've made or refined in this chat as JSON.
 
 RULES
 - Output ONE JSON object: {"recipes": [...]}.
@@ -25,7 +25,7 @@ export async function render(main) {
   const hidden = S.userRecipes.filter(r => r.deleted);
   const mine = allRecipes().filter(r => r.source === 'user' || r.edited);
   main.innerHTML = `<h1>Your data</h1>
-    <p class="muted">Cooking Buddy keeps everything on this device — no account needed. Back up now and then, and share files with anyone.</p>
+    <p class="muted">Mess Kit keeps everything on this device — no account needed. Back up now and then, and share files with anyone.</p>
     <section class="card stack-sm"><h2>${icon('download')} Back up</h2>
       <p class="small">${S.settings.lastBackup ? `Last backup: ${new Date(S.settings.lastBackup).toLocaleString()}` : 'No backup yet.'}</p>
       <label class="check"><input type="checkbox" id="withPhotos"><span>Include photos (bigger file)</span></label>
@@ -37,7 +37,7 @@ export async function render(main) {
       ${S.settings.authorMode ? `<button class="btn" data-act="export-featured">${icon('sparkle')}<span>Export featured collection (author)</span></button><p class="tiny muted">Makes a recipes.json with your edits folded in, ready to replace data/recipes.json in the app.</p>` : ''}
     </section>
     <section class="card stack-sm"><h2>${icon('upload')} Import</h2>
-      <p class="small">Open a Cooking Buddy file (backup, recipes, or cabinet), or paste its text.</p>
+      <p class="small">Open a Mess Kit file (backup, recipes, or cabinet), or paste its text.</p>
       <div class="row"><label class="btn" for="imp-file">${icon('upload')}<span>Open a file</span></label><input id="imp-file" type="file" accept=".json,application/json,text/plain" class="sr-only"></div>
       <label class="field"><span>…or paste here</span><textarea id="imp-text" rows="5" placeholder='{"recipes": [...]}'></textarea></label>
       <button class="btn" data-act="import-text">${icon('check')}<span>Import pasted text</span></button>
@@ -48,7 +48,7 @@ export async function render(main) {
       <details><summary class="small">Show the prompt</summary><pre style="white-space:pre-wrap;font-size:.8rem;background:var(--surface-2);padding:.75rem;border-radius:var(--radius-sm)">${esc(AI_PROMPT)}</pre></details>
     </section>
     <section class="card stack-sm"><h2>${icon('note')} Paste any recipe</h2>
-      <p class="small">From a note, a message or a website you have rights to use. Cooking Buddy pulls out the title, ingredients and steps, then opens the editor so you can tidy up.</p>
+      <p class="small">From a note, a message or a website you have rights to use. Mess Kit pulls out the title, ingredients and steps, then opens the editor so you can tidy up.</p>
       <label class="field"><span class="sr-only">Recipe text</span><textarea id="plain" rows="6" placeholder="Title&#10;Ingredients&#10;2 cups lentils…&#10;Steps&#10;1. Simmer…"></textarea></label>
       <button class="btn" data-act="plain">${icon('edit')}<span>Turn it into a recipe</span></button> <a class="btn ghost" href="#/import">${icon('camera')}<span>From a photo, PDF or website</span></a>
     </section>
@@ -57,7 +57,7 @@ export async function render(main) {
 
   const handleText = async text => {
     let data;
-    try { data = JSON.parse(extractJSON(text)); } catch (e) { toast('That doesn\'t look like a Cooking Buddy file or recipe JSON'); return; }
+    try { data = JSON.parse(extractJSON(text)); } catch (e) { toast('That doesn\'t look like a Mess Kit file or recipe JSON'); return; }
     if (data.type === 'backup' || (data.app === 'cooking-buddy' && data.settings)) {
       const r = await openDialog({ title: 'Restore a backup', body: `<p>This backup has ${data.recipes?.length || 0} recipes, ${data.logs?.length || 0} cook logs and ${data.cabinet?.length || 0} cabinet items.</p><label class="check"><input type="radio" name="m" value="merge" checked><span>Merge with what's here</span></label><label class="check"><input type="radio" name="m" value="replace"><span>Replace everything (including settings)</span></label>`, foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Restore</button>` });
       if (r.value !== 'ok') return;
@@ -85,7 +85,7 @@ export async function render(main) {
     if (b.dataset.unhide) { await resetRecipe(b.dataset.unhide); toast('Recipe is back'); (await import('../app.js')).route(); return; }
     if (act === 'backup') {
       const data = await exportAll({ photos: $('#withPhotos', main).checked });
-      const how = await shareFile(`cooking-buddy-backup-${today()}.json`, JSON.stringify(data));
+      const how = await shareFile(`mess-kit-backup-${today()}.json`, JSON.stringify(data));
       if (how !== 'cancelled') { await saveSettings({ lastBackup: new Date().toISOString() }); toast('Backup saved'); (await import('../app.js')).route(); }
     }
     if (act === 'share-recipes') {
@@ -93,9 +93,9 @@ export async function render(main) {
       if (r.value !== 'ok') return;
       const ids = new FormData(r.form).getAll('id');
       const recipes = allRecipes().filter(x => ids.includes(x.id)).map(x => ({ ...x, photos: [] }));
-      await shareFile(`cooking-buddy-recipes-${today()}.json`, JSON.stringify({ app: 'cooking-buddy', schema: 2, type: 'recipes', exported: new Date().toISOString(), recipes }, null, 1));
+      await shareFile(`mess-kit-recipes-${today()}.json`, JSON.stringify({ app: 'cooking-buddy', schema: 2, type: 'recipes', exported: new Date().toISOString(), recipes }, null, 1));
     }
-    if (act === 'share-cabinet') await shareFile(`cooking-buddy-cabinet-${today()}.json`, JSON.stringify({ app: 'cooking-buddy', schema: 2, type: 'cabinet', exported: new Date().toISOString(), cabinet: S.cabinet.filter(c => !c.recipeId).map(({ id, ...c }) => c) }, null, 1));
+    if (act === 'share-cabinet') await shareFile(`mess-kit-cabinet-${today()}.json`, JSON.stringify({ app: 'cooking-buddy', schema: 2, type: 'cabinet', exported: new Date().toISOString(), cabinet: S.cabinet.filter(c => !c.recipeId).map(({ id, ...c }) => c) }, null, 1));
     if (act === 'export-featured') {
       const recipes = S.featured.map(f => { const u = S.userRecipes.find(x => x.id === f.id && !x.deleted); const r = u ? { ...u } : f; const out = { ...r, source: 'featured' }; delete out.edited; out.history = [...(f.history || [])]; out.photos = (out.photos || []).filter(p => p.startsWith('photos/')); return out; });
       await shareFile('recipes.json', JSON.stringify({ schema: 2, collection: { ...S.collection, updated: today() }, recipes }, null, 1));

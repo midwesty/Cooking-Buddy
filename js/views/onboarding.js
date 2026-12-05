@@ -5,7 +5,7 @@ import { esc, icon, openDialog, toast } from '../ui.js';
 export async function run(force = false) {
   if (S.settings.onboarded && !force) return;
   const r1 = await openDialog({
-    title: 'Welcome to Cooking Buddy',
+    title: 'Welcome to Mess Kit',
     body: `<div class="stack-sm"><p>Big pots, cheap bowls, a well-stocked freezer. This app helps you <b>find</b> a recipe, <b>cook</b> it with timers and notes, <b>freeze</b> the portions, and know what you can <b>make with what you have</b>.</p>
       <label class="field"><span>What should we call you? <span class="hint">optional</span></span><input type="text" name="name" value="${esc(S.settings.householdName || '')}" autocomplete="given-name"></label>
       <fieldset><legend>Pick a look <span class="hint">(change any time in Settings)</span></legend>
@@ -35,7 +35,7 @@ export async function run(force = false) {
 
   const r3 = await openDialog({
     title: 'Your kitchen',
-    body: `<p>Cooking Buddy can check whether a batch fits your pots and count containers for the freezer. Add your gear now or later from <b>More → My kitchen</b>.</p>
+    body: `<p>Mess Kit can check whether a batch fits your pots and count containers for the freezer. Add your gear now or later from <b>More → My kitchen</b>.</p>
       <p class="small muted">Testing with Mat? Load his kitchen setup: pots, people, a 400-calorie target, 15 fl oz bowls, and his avoid list.</p>`,
     foot: `<button class="btn" value="later">Later</button><button class="btn" value="mat">Load Mat's kitchen</button><button class="btn primary" value="add">Add my gear</button>`
   });

@@ -24,12 +24,13 @@ export async function lookup(code) {
   const n = norm(code); if (n.length < 6) return null;
   const m = await memory();
   if (m[n]) return { ...m[n], code: n, remembered: true };
-  const variants = [...new Set([n, n.padStart(12, '0'), n.padStart(13, '0'), n.padStart(14, '0')])];
+  // two tries at most: the shared free key only allows about 50 lookups a day
+  const variants = [...new Set([n.padStart(12, '0'), n])];
   for (const q of variants) {
     let res;
     try { res = await fetch(`${FDC}?api_key=${encodeURIComponent(usdaKey())}&dataType=Branded&pageSize=5&query=${q}`); }
     catch { throw new Error('Couldn\'t reach the USDA product database. Are you online?'); }
-    if (res.status === 429) throw new Error('The free USDA lookup limit was reached for now. Add your own free key in Settings, or try again in an hour.');
+    if (res.status === 429) throw new Error(usdaKey() === 'DEMO_KEY' ? 'The shared free USDA lookup limit is used up for now. Get your own free key in Settings → Barcode lookups, or try again later. You can still pick the item below.' : 'Your USDA key hit its hourly limit. Try again in a bit, or pick the item below.');
     if (!res.ok) continue;
     const j = await res.json().catch(() => ({}));
     const hit = (j.foods || []).find(f => norm(f.gtinUpc) === n);

@@ -1,6 +1,6 @@
 {
-  "name": "Cooking Buddy: Stews, Goos & One-Pot Dishes",
-  "short_name": "Cooking Buddy",
+  "name": "Mess Kit: Shop, Cook & Store Easier",
+  "short_name": "Mess Kit",
   "description": "Big-batch one-pot recipes with a pantry, freezer and cook-mode dashboard.",
   "start_url": "./",
   "scope": "./",

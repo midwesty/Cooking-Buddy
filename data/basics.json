@@ -2,8 +2,8 @@
  "schema": 2,
  "collection": {
   "id": "basics",
-  "name": "Cooking Buddy basics",
-  "author": "Cooking Buddy"
+  "name": "Mess Kit basics",
+  "author": "Mess Kit"
  },
  "recipes": [
   {
@@ -12,7 +12,7 @@
    "title": "Scrap-Bag Stock",
    "tagline": "Free broth from the bag of peels, ends and bones in your freezer.",
    "description": "Save onion ends, carrot peels, celery tops, herb stems and chicken bones in a freezer bag. When it's full, this turns it into stock for your next soup.",
-   "author": "Cooking Buddy",
+   "author": "Mess Kit",
    "source": "featured",
    "category": "stock",
    "method": "stovetop",
@@ -195,7 +195,7 @@
     {
      "label": "v1",
      "date": "2026-12-05",
-     "change": "Starter recipe from Cooking Buddy.",
+     "change": "Starter recipe from Mess Kit.",
      "why": ""
     }
    ],
@@ -203,7 +203,7 @@
     "note": "Almost no calories per cup."
    },
    "history": [],
-   "notes": "A Cooking Buddy basic, not one of Mat's tried-and-true recipes. Make it yours: edit it after your first batch.",
+   "notes": "A Mess Kit basic, not one of Mat's tried-and-true recipes. Make it yours: edit it after your first batch.",
    "unknowns": [],
    "photos": [],
    "created": "2026-12-05",

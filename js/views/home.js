@@ -47,7 +47,7 @@ export async function render(main) {
         </section>
       </div>
       ${makeNow.length ? `<div class="section-title"><h2>Make it now</h2><a href="#/recipes?make=1">See all</a></div><div class="grid" id="mk">${makeNow.map(x => recipeCard(x.r, { mk: x.mk })).join('')}</div>` : ''}
-      ${!hasCabinet() ? `<div class="card callout" style="margin-top:1rem">${icon('cabinet')} <b>Tip:</b> add what's in your pantry and Cooking Buddy will show what you can make right now. <a href="#/cabinet">Stock the cabinet</a></div>` : ''}
+      ${!hasCabinet() ? `<div class="card callout" style="margin-top:1rem">${icon('cabinet')} <b>Tip:</b> add what's in your pantry and Mess Kit will show what you can make right now. <a href="#/cabinet">Stock the cabinet</a></div>` : ''}
       ${favs.length ? `<div class="section-title"><h2>Favorites</h2><a href="#/recipes">All recipes</a></div><div class="grid" id="fv">${favs.map(r => recipeCard(r)).join('')}</div>` : ''}
       <div class="grid-2" style="margin-top:1rem">
         ${checkCount ? `<a class="card row" href="#/recipes" data-needs style="text-decoration:none;color:inherit">${icon('ruler')}<span><b>${checkCount} recipe${checkCount > 1 ? 's have' : ' has'} amounts to check</b><br><span class="small muted">Cook mode will ask as you go.</span></span></a>` : ''}

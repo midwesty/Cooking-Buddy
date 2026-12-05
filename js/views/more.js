@@ -10,7 +10,7 @@ export async function render(main) {
       ${link('#/labels', 'tag', 'Freezer & jar labels', 'Name, date, best-by and calories, ready to cut out.')}
       ${link('#/kitchen', 'pot', 'My kitchen', 'Your pots, slow cookers, microwave, freezer and containers — used for sizing, scaling and Batch Day.')}
       ${link('#/prices', 'receipt', 'Prices', 'What you actually pay, per item. Makes cost per serving real.')}
-      ${link('#/receipt', 'camera', 'Add a receipt', 'Paste or photograph a receipt; Cooking Buddy learns your store\'s abbreviations.')}
+      ${link('#/receipt', 'camera', 'Add a receipt', 'Paste or photograph a receipt; Mess Kit learns your store\'s abbreviations.')}
       ${link('#/shop', 'cart', 'Shopping list', 'Everything you need, grouped by aisle.')}
       ${link('#/people', 'people', 'People & ratings', 'Your household and the guests you feed.')}
       ${link('#/data', 'share', 'Your data', 'Back up, share recipes or your cabinet, and import recipes from an AI chat or a file.')}

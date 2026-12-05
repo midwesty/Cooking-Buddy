@@ -1,4 +1,6 @@
-# Cooking Buddy: Stews, Goos & One-Pot Dishes
+![Mess Kit: shop, cook, store](icons/logo-lockup.png)
+
+# Mess Kit: Shop, Cook & Store Easier
 
 A browser-native cookbook, pantry and freezer tracker for big-batch, budget-friendly one-pot cooking. It's vanilla HTML/CSS/JS with no build step, it works offline, and it can be installed to your phone's home screen.
 
@@ -20,7 +22,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 
 ## Data
 - `data/recipes.json`: the featured collection (schema 2)
-- `data/basics.json`: Cooking Buddy basics (starter recipes like Scrap-Bag Stock)
+- `data/basics.json`: Mess Kit basics (starter recipes like Scrap-Bag Stock)
 - `data/ingredients/`: the ingredient catalog, one file per aisle (517 items). Each item has nutrition per 100 g, densities, starter prices, aliases, swaps, allergens, how long it keeps, and its form family (e.g. garlic cloves, jarred garlic and garlic powder, with conversions)
 - `data/equipment.json`: the equipment catalog
 - `data/food-safety.json`: conservative defaults based on USDA guidance
@@ -32,7 +34,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Video picture-in-picture timer (experiment):** a floating timer on iPhone, drawn into a video.
 - **Landscape cook mode:** for phones and tablets propped on the counter.
 - **Builder:** an editor for the ingredient, equipment and recipe JSON files.
-- **Name review:** another app called FridgeBuddy exists. Check names before a public launch.
+- **Name:** renamed from Cooking Buddy to Mess Kit. Get a trademark attorney's clearance search before a public launch.
 - **Android recipe links:** a small Cloudflare Worker so links can be shared from Android (iPhone and computers already work).
 - **Open Food Facts fallback for barcodes:** for products USDA doesn't have (share-alike license to decide on first).
 - **Brand nutrition from barcodes:** use a scanned product's own nutrition in recipe totals.

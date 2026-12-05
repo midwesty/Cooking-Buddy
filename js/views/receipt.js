@@ -57,7 +57,7 @@ export async function render(main) {
 function draw(main) {
   if (state.step === 'source') {
     main.innerHTML = `<h1>Add a receipt</h1>
-      <p class="muted">Cooking Buddy reads the lines, matches them to ingredients, and remembers your store's abbreviations so next time is faster. Everything stays on your device.</p>
+      <p class="muted">Mess Kit reads the lines, matches them to ingredients, and remembers your store's abbreviations so next time is faster. Everything stays on your device.</p>
       <div class="card stack-sm">
         <label class="field"><span>Store</span><input type="text" id="store" list="stores" value="${esc(state.store)}" placeholder="e.g. Costco"><datalist id="stores">${(S.settings.stores || []).map(s => `<option value="${esc(s)}">`).join('')}</datalist></label>
         <div class="grid-2">
@@ -78,7 +78,7 @@ function draw(main) {
   // review
   const lines = state.lines;
   main.innerHTML = `<h1>Check the matches</h1>
-    <p class="muted">${lines.length} line${lines.length === 1 ? '' : 's'} found${state.store ? ' from ' + esc(state.store) : ''}. Fix any match once — Cooking Buddy remembers it.</p>
+    <p class="muted">${lines.length} line${lines.length === 1 ? '' : 's'} found${state.store ? ' from ' + esc(state.store) : ''}. Fix any match once — Mess Kit remembers it.</p>
     <datalist id="rc-cat">${S.catalog.items.filter(i => i.id !== 'water').map(i => `<option value="${esc(i.name)}">`).join('')}</datalist>
     <section class="card">${lines.map((l, n) => `<div class="receipt-line" data-n="${n}">
       <code>${esc(l.text)}</code>
