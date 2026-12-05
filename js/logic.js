@@ -286,3 +286,20 @@ function toGramsSafe(ing, item) {
   const q = ing.qtyMax ?? ing.qty; if (q == null) return null;
   return toGrams(q, ing.unit, item);
 }
+
+// ---------- leftover remix ideas: the recipe's own first, then a generic one by kind ----------
+const GENERIC_REMIX = {
+  soup: { name: 'Thick & saucy', howTo: 'Simmer a bowl down until thick and spoon it over rice, a baked potato or toast.' },
+  stew: { name: 'Pot pie', howTo: 'Put it in a baking dish, top with biscuits or crushed crackers, bake until bubbling.' },
+  chili: { name: 'Chili mac or nachos', howTo: 'Stir into cooked pasta with a little cheese, or spoon over chips and broil.' },
+  curry: { name: 'Curry rice bowl', howTo: 'Thicken a little and serve over rice with a fried egg or crunchy topping.' },
+  sauce: { name: 'Baked pasta', howTo: 'Toss with cooked pasta, top with cheese or breadcrumbs, bake until golden.' },
+  main: { name: 'Wraps or quesadillas', howTo: 'Chop it up, roll it in tortillas with cheese, and crisp in a pan.' },
+  base: { name: 'Burrito bowls', howTo: 'Pile it over rice with beans, salsa and anything crunchy.' },
+  side: { name: 'Fried rice or hash', howTo: 'Fry it hard in a little oil until crisp, add an egg.' }
+};
+export function remixFor(r) {
+  if (!r) return null;
+  if ((r.remixes || []).length) return r.remixes[0];
+  return GENERIC_REMIX[r.category] || null;
+}

@@ -20,6 +20,33 @@ function loadSession() { session = getSession(); return session; }
 const dish = () => session.recipes[session.active] || session.recipes[0];
 const recipeOf = d => getRecipe(d.id);
 const stamp = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+async function fixItDialog(d, r) {
+  const { PROBLEMS, fixesFor, pastFixes } = await import('../fixit.js');
+  const past = pastFixes(r.id);
+  const res = await openDialog({
+    title: 'What\'s wrong?', wide: true,
+    body: `<div class="stack-sm">
+      ${past.length ? `<div class="callout small"><b>Last time you:</b> ${esc(past.join('; '))}</div>` : ''}
+      <div class="row" role="group" aria-label="Pick the problem">${PROBLEMS.map(p => `<button type="button" class="chip" data-prob="${p.key}" aria-pressed="false">${esc(p.label)}</button>`).join('')}</div>
+      <div id="fix-out" aria-live="polite"></div></div>`,
+    foot: `<button class="btn" value="cancel" formnovalidate>Close</button><button class="btn primary" value="ok" id="fix-log" disabled>Log what I did</button>`,
+    onOpen: dlg => {
+      dlg._data = {};
+      dlg.addEventListener('click', e => {
+        const b = e.target.closest('[data-prob]'); if (!b) return;
+        dlg.querySelectorAll('[data-prob]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        const fixes = fixesFor(b.dataset.prob, r); dlg._data.prob = PROBLEMS.find(p => p.key === b.dataset.prob).label;
+        dlg.querySelector('#fix-out').innerHTML = `<h3 style="margin:.5rem 0">${esc(dlg._data.prob)}</h3><p class="small muted">Tick what you tried so it's saved with this cook.</p>` + fixes.map((f, i) => `<label class="check"><input type="checkbox" name="fix" value="${i}"><span>${esc(f.text)}${f.have.length ? `<br><span class="chip ok small">${icon('check')} You have: ${esc(f.have.join(', '))}</span>` : ''}</span></label>`).join('');
+        dlg._data.fixes = fixes; dlg.querySelector('#fix-log').disabled = false;
+      });
+    }
+  });
+  if (res.value !== 'ok' || !res.data?.fixes) return;
+  const picked = new FormData(res.form).getAll('fix').map(i => res.data.fixes[+i].text.split(/[.—]/)[0].trim());
+  logChange(d, `Fix: ${res.data.prob.toLowerCase()} — ${picked.length ? picked.join('; ') : 'tried a fix'}`, 'note');
+  toast('Saved with this cook');
+}
+
 function logChange(d, text, kind = 'note', data = {}) { d.changes.push({ t: Date.now(), at: stamp(), text, kind, ...data }); persist(); }
 
 export function ingredientsInStep(r, stepText) {
@@ -128,6 +155,7 @@ function paint(main) {
             <button class="chip" data-quick="Added more water">+ water</button><button class="chip" data-quick="Added more salt">+ salt</button>
             <button class="chip" data-quick="Tasted: needs more seasoning">needs seasoning</button><button class="chip" data-quick="Getting too thick">too thick</button><button class="chip" data-quick="Tastes great">tastes great</button>
           </div>
+          <button class="btn small" data-fixit style="margin-top:.5rem">${icon('wrench')}<span>Something's off? Fix it</span></button>
           <div class="pill-input" style="margin-top:.5rem"><label class="sr-only" for="note-in">Add a note</label><input id="note-in" type="text" placeholder="e.g. Simmered 10 extra minutes"><button class="btn small" data-act="note">Add</button></div>
           <ul class="changes" style="margin-top:.5rem">${d.changes.slice().reverse().map(c => `<li><time>${esc(c.at)}</time>${esc(c.text)}</li>`).join('') || '<li class="muted">Nothing yet. Changes you make here can update the recipe when you finish.</li>'}</ul>
         </section>
@@ -169,6 +197,7 @@ function wire(main) {
     if (ds.goto != null) { d.step = +ds.goto; persist(); paint(main); speakIfAuto(); return; }
     if (ds.adjust) { await adjustDialog(d, r.ingredients.find(i => i.id === ds.adjust)); paint(main); return; }
     if (ds.unadd != null) { const a = d.added.splice(+ds.unadd, 1)[0]; logChange(d, `Removed added ${a.name}`); paint(main); return; }
+    if (ds.fixit != null) { await fixItDialog(d, r); paint(main); return; }
     if (ds.quick) { logChange(d, ds.quick, 'note'); paint(main); announce('Noted'); return; }
     if (ds.timer) { timerAction(ds.timer, ds.op, ds.arg ? +ds.arg : undefined); drawTimers(); return; }
     if (ds.rename) { const t = session.timers.find(x => x.id === ds.rename); if (t) { await customTimer(t); drawTimers(); } return; }
