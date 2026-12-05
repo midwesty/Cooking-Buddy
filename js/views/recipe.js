@@ -197,7 +197,7 @@ function paint(main, r) {
 
     ${(r.versions || []).length ? `<details class="card"><summary>Version history</summary><ol class="small">${r.versions.map(v => `<li><b>${esc(v.label)}${v.date ? ' · ' + fmtDate(v.date) : ''}</b> — ${esc(v.change)}${v.why ? ` <span class="muted">(${esc(v.why)})</span>` : ''}</li>`).join('')}</ol></details>` : ''}
 
-    <p class="tiny muted">${featured ? `From ${esc(S.collection?.name || 'the featured collection')}${r.edited ? ' · edited on this device' : ''}. ` : ''}${r.author ? 'By ' + esc(r.author) + '. ' : ''}${r.updated ? 'Updated ' + fmtDate(r.updated) + '.' : ''}</p>
+    <p class="tiny muted">${featured ? `From ${esc(r.author === 'Cooking Buddy' ? 'Cooking Buddy basics' : S.collection?.name || 'the featured collection')}${r.edited ? ' · edited on this device' : ''}. ` : ''}${r.author ? 'By ' + esc(r.author) + '. ' : ''}${r.updated ? 'Updated ' + fmtDate(r.updated) + '.' : ''}</p>
   </article>`;
 
   hydratePhotos(main);

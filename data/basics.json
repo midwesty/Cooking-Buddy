@@ -1,0 +1,214 @@
+{
+ "schema": 2,
+ "collection": {
+  "id": "basics",
+  "name": "Cooking Buddy basics",
+  "author": "Cooking Buddy"
+ },
+ "recipes": [
+  {
+   "schema": 2,
+   "id": "scrap-bag-stock",
+   "title": "Scrap-Bag Stock",
+   "tagline": "Free broth from the bag of peels, ends and bones in your freezer.",
+   "description": "Save onion ends, carrot peels, celery tops, herb stems and chicken bones in a freezer bag. When it's full, this turns it into stock for your next soup.",
+   "author": "Cooking Buddy",
+   "source": "featured",
+   "category": "stock",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "large stockpot",
+     "sizeQt": 8
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 1,
+    "unit": "cup"
+   },
+   "yield": {
+    "qty": 3,
+    "qtyMax": 4,
+    "unit": "qt",
+    "confidence": "approx",
+    "method": "estimate"
+   },
+   "times": {
+    "prepMin": 5,
+    "cookMin": 120,
+    "totalMin": 130
+   },
+   "gooMeter": 0,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "savory",
+    "thrifty"
+   ],
+   "dietTags": [],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": null,
+     "name": "frozen vegetable scraps (onion, carrot, celery, herb stems, mushroom ends)",
+     "qty": 8,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "About one gallon bag, packed. Skip cabbage, broccoli and potato peels \u2014 they get bitter or cloudy.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": null,
+     "name": "chicken or turkey bones (cooked or raw)",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Leave out for vegetable stock.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "water",
+     "name": "cold water",
+     "qty": 4,
+     "qtyMax": null,
+     "unit": "qt",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Enough to cover everything by an inch.",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "bay-leaf",
+     "name": "bay leaf",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "black-pepper",
+     "name": "black pepper",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "white-vinegar",
+     "name": "splash of vinegar",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Helps pull more out of the bones.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Dump the frozen scraps and bones into the pot. No need to thaw. Add the water, bay leaves, pepper and vinegar.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Bring to a boil, then turn down to a gentle simmer with small bubbles. Don't salt it yet.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Simmer uncovered. About 1 hour for vegetable-only, 2 to 3 hours with bones. Top up with water if it drops below the scraps.",
+     "timerMin": 120
+    },
+    {
+     "id": "s4",
+     "text": "Strain through a colander set over a big bowl, then through a finer strainer if you like it clear. Press the scraps to get the last of it out, then toss them.",
+     "timerMin": null
+    },
+    {
+     "id": "s5",
+     "text": "Cool it fast: set the bowl in a sink of ice water, or split it into shallow containers. Fridge within 2 hours.",
+     "timerMin": null
+    },
+    {
+     "id": "s6",
+     "text": "Skim any fat off the top once cold. Freeze in 2- or 4-cup containers or in muffin tins for small pucks. Salt it when you use it.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": 4,
+    "portionTip": "Freeze in 2- or 4-cup portions so it's ready for a recipe.",
+    "container": "Freezer containers, bags laid flat, or muffin-tin pucks",
+    "thaw": "Fridge overnight, or straight into the pot frozen.",
+    "reheat": "Bring to a full boil before using.",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [
+    {
+     "name": "Roasted",
+     "change": "Roast the bones and onion ends at 425\u00b0F for 30 minutes first for a darker, richer stock."
+    }
+   ],
+   "versions": [
+    {
+     "label": "v1",
+     "date": "2026-12-05",
+     "change": "Starter recipe from Cooking Buddy.",
+     "why": ""
+    }
+   ],
+   "estimates": {
+    "note": "Almost no calories per cup."
+   },
+   "history": [],
+   "notes": "A Cooking Buddy basic, not one of Mat's tried-and-true recipes. Make it yours: edit it after your first batch.",
+   "unknowns": [],
+   "photos": [],
+   "created": "2026-12-05",
+   "updated": "2026-12-05",
+   "needsScrapBag": true
+  }
+ ]
+}

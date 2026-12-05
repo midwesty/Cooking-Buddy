@@ -35,6 +35,7 @@ export async function render(main) {
         <a class="btn" href="#/new">${icon('plus')}<span>New recipe</span></a>
       </div>
       ${staleBackup ? `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('alert')} Your recipes and cabinet live on this device. Save a backup now and then.</span><a class="btn small" href="#/data">Back up</a></div>` : ''}
+      ${S.cabinet.filter(c => c.zone === 'preserved' && c.sealChecked === false && c.addedOn < today()).map(c => `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('jar')} <b>Check the seals</b> on ${esc(c.name)}${c.portions ? ` (${c.portions} jar${c.portions > 1 ? 's' : ''})` : ''}. Press the middle of each lid: it shouldn't pop or flex.</span><span class="row" style="gap:.25rem"><button class="btn small" data-sealok="${esc(c.id)}">All sealed</button><button class="btn small ghost" data-sealbad="${esc(c.id)}">Some didn't</button></span></div>`).join('')}
       ${(S.mealPlan[today()] || []).length ? `<section class="card" aria-labelledby="today-h" style="margin-bottom:1rem"><div class="row between"><h2 id="today-h" style="margin:0">${icon('calendar')} Today's meals</h2><a class="btn small ghost" href="#/week">Whole week</a></div>
         <ul class="list">${S.mealPlan[today()].map(e => `<li class="row between ${e.eaten ? 'done' : ''}"><span><span class="small muted">${esc(e.slot)}</span><br><b>${esc(e.name)}</b></span>${e.eaten ? `<span class="chip ok">${icon('check')} Eaten</span>` : `<button class="btn small" data-planeat="${esc(e.id)}">${icon('bowl')}<span>Ate it</span></button>`}</li>`).join('')}</ul></section>` : ''}
       <div class="grid-2">
@@ -63,6 +64,19 @@ export async function render(main) {
       const left = await eatPortion(c);
       toast(left <= 0 ? `That was the last ${c.name}` : `Enjoy! ${left} left`);
       return;
+    }
+    const so = e.target.closest('[data-sealok]');
+    if (so) { const c = S.cabinet.find(x => x.id === so.dataset.sealok); await saveCabinetItem({ ...c, sealChecked: true }); toast('Great — stored as sealed'); return; }
+    const sb = e.target.closest('[data-sealbad]');
+    if (sb) {
+      const c = S.cabinet.find(x => x.id === sb.dataset.sealbad);
+      const { promptDialog } = await import('../ui.js');
+      const v = await promptDialog('How many didn\'t seal?', 'Jars that didn\'t seal go in the fridge — use them within a few days, or reprocess within 24 hours with a new lid.', '1', { type: 'number' });
+      const n = Math.min(c.portions || 1, parseInt(v) || 0); if (!n) return;
+      const left = (c.portions || 1) - n;
+      if (left > 0) await saveCabinetItem({ ...c, portions: left, sealChecked: true }); else await deleteCabinetItem(c.id);
+      await saveCabinetItem({ name: `${c.name} (unsealed jar${n > 1 ? 's' : ''})`, ref: c.ref || null, zone: 'fridge', level: 'have', qty: n, unit: 'jar', addedOn: today(), useBy: addDays(today(), 4), note: 'Did not seal — keep cold, use soon.' });
+      toast(`${n} moved to the fridge`); return;
     }
     const pe = e.target.closest('[data-planeat]');
     if (pe) { const { markEaten } = await import('./week.js'); await markEaten(today(), pe.dataset.planeat); return; }

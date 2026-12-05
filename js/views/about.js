@@ -9,6 +9,14 @@ export async function render(main) {
   <div class="stack">
     <section class="card"><h2>What it is</h2><p>A cookbook, pantry and freezer tracker for big-batch, budget-friendly one-pot cooking: soups, stews, chilis and goo. Cook a big pot, freeze it in portions, eat it down, repeat.</p>
       <p>The featured collection, <b>${esc(S.collection?.name || '')}</b>, comes from real cooks in a real kitchen. Recipes start from ideas worked out with an AI assistant and get tweaked at the stove. Amounts that were never measured are marked, so they get more exact every time someone cooks them.</p></section>
+    <section class="card"><h2>Why Cooking Buddy</h2>
+      <ul>
+        <li><b>Your data stays yours.</b> Recipes, cabinet, logs and photos live on this device. No account, no ads, no tracking.</li>
+        <li><b>Works offline.</b> Once it's loaded, it works in the kitchen with no signal.</li>
+        <li><b>No subscription.</b> Nothing is locked behind a paywall.</li>
+        <li><b>It can't disappear on you.</b> Big recipe apps have shut down and taken people's saved recipes with them. Here you can back up everything to one file and open it again any time, or share it.</li>
+        <li><b>Built for batch cooks.</b> Freezer-first planning, cost per bowl, and recipes that get more exact every time you cook them.</li>
+      </ul></section>
     <section class="card"><h2>Where the numbers come from</h2>
       <ul><li><b>Nutrition</b> is calculated from the ingredients, using rounded values based on typical USDA FoodData Central entries and common US labels. Per-serving numbers need a measured batch size. These are estimates, not medical or dietary advice.</li>
       <li><b>Costs</b> start from rough estimates. Your own prices, typed in or read from receipts, always win.</li>

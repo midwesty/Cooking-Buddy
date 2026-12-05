@@ -1,5 +1,5 @@
 // Live cooking dashboard: several dishes at once, many timers, step-by-step, on-the-fly changes, wrap-up.
-import { S, getRecipe, saveRecipe, saveLog, saveCabinetItem, deleteCabinetItem, myPots, saveEquipment, newId, savePhoto, stockOf, ctx } from '../state.js';
+import { S, getRecipe, saveRecipe, saveLog, saveCabinetItem, deleteCabinetItem, myPots, saveEquipment, catalogEquipment, newId, savePhoto, stockOf, ctx } from '../state.js';
 import { db } from '../store.js';
 import { esc, icon, $, $$, openDialog, confirmDialog, toast, announce, starsInput, wireStars, today, addDays, resizeImage, promptDialog } from '../ui.js';
 import { fmtIngAmount } from './recipe.js';
@@ -45,6 +45,15 @@ async function fixItDialog(d, r) {
   const picked = new FormData(res.form).getAll('fix').map(i => res.data.fixes[+i].text.split(/[.—]/)[0].trim());
   logChange(d, `Fix: ${res.data.prob.toLowerCase()} — ${picked.length ? picked.join('; ') : 'tried a fix'}`, 'note');
   toast('Saved with this cook');
+}
+
+// Microwave time scales roughly with power: minutes × (recipe watts ÷ your watts), rounded to ½ min.
+function mwAdjust(r, step) {
+  if (!step?.timerMin || !r.microwaveWatts) return null;
+  if (!/microwav/i.test(step.text || '') || /\b(rest|stand|sit)\b/i.test(step.text || '') && !/\bmicrowave \d/i.test(step.text || '')) return null;
+  const mine = S.kitchen.map(e => ({ ...catalogEquipment(e.ref), ...e })).find(e => (e.type === 'microwave') && e.watts);
+  if (!mine || Math.abs(mine.watts - r.microwaveWatts) < 50) return null;
+  return { from: r.microwaveWatts, to: mine.watts, min: Math.max(0.5, Math.round(step.timerMin * r.microwaveWatts / mine.watts * 2) / 2) };
 }
 
 function logChange(d, text, kind = 'note', data = {}) { d.changes.push({ t: Date.now(), at: stamp(), text, kind, ...data }); persist(); }
@@ -131,7 +140,7 @@ function paint(main) {
           ${unknownHere.length && S.settings.detail !== 'easy' ? `<div class="callout warn small stack-sm"><b>${icon('ruler')} Measure while you're here?</b>${unknownHere.map(i => `<div class="row"><span style="flex:1">${esc(i.maybe ? `Did you use ${i.name}?` : `How much ${i.name}?`)} <span class="muted">${esc(fmtIngAmount(i, d.scale) || 'not recorded')}</span></span><button class="btn small" data-adjust="${esc(i.id)}">Record</button></div>`).join('')}</div>` : ''}
           <div class="row">
             <button class="btn" data-act="prev" ${d.step === 0 ? 'disabled' : ''}>${icon('left')}<span>Back</span></button>
-            ${cur.timerMin ? `<button class="btn soft" data-act="step-timer">${icon('timer')}<span>Start ${fmtNum(cur.timerMin)}-min timer</span></button>` : ''}
+            ${cur.timerMin ? (mw => `${mw ? `<p class="small callout">${icon('info')} This was written for a ${mw.from} W microwave. Yours is ${mw.to} W, so about <b>${fmtNum(mw.min)} min</b>. Check that it's steaming hot.</p>` : ''}<button class="btn soft" data-act="step-timer">${icon('timer')}<span>Start ${fmtNum(mw ? mw.min : cur.timerMin)}-min timer</span></button>`)(mwAdjust(r, cur)) : ''}
             <button class="btn primary" data-act="next" style="flex:1">${d.step >= steps.length - 1 ? `${icon('check')}<span>Last step done — wrap up</span>` : `<span>Done, next step</span>${icon('right')}`}</button>
           </div>` : `<p>No steps in this recipe — use the checklist and timers.</p>`}
         </section>
@@ -207,7 +216,7 @@ function wire(main) {
       case 'next': return nextStep(main);
       case 'prev': return prevStep(main);
       case 'read': return speak((r.steps[d.step] || {}).text);
-      case 'step-timer': { const s = r.steps[d.step]; addTimer(`${r.title.split(/[ ,]+/).slice(0, 2).join(' ')} · step ${d.step + 1}`, s.timerMin, d.id, d.step); drawTimers(); return; }
+      case 'step-timer': { const s = r.steps[d.step]; const mw = mwAdjust(r, s); addTimer(`${r.title.split(/[ ,]+/).slice(0, 2).join(' ')} · step ${d.step + 1}`, mw ? mw.min : s.timerMin, d.id, d.step); drawTimers(); return; }
       case 'note': { const inp = $('#note-in', main); if (inp.value.trim()) { logChange(d, inp.value.trim()); inp.value = ''; paint(main); $('#note-in', main).focus(); } return; }
       case 'add-ing': return addIngredientDialog(d, main);
       case 'add-dish': return addDishDialog(main);

@@ -9,11 +9,16 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Numbers**: nutrition calculated from the ingredients, cost per serving from your own price book, and yield measured with a ruler against your pot.
 - **Batch Day**: plan several recipes together. It assigns pots, finds shared ingredients, counts containers and freezer space, and builds one shopping list.
 - **Receipts**: paste a receipt or take a photo of it (read on your device). It learns each store's abbreviations.
+- **This week**: a meal calendar that fills itself from fridge leftovers and the freezer, tracks what you ate, and totals calories and protein per day.
+- **Helpers**: diet badges, a nutrition facts label, "make it lighter" copies, a fix-it guide while cooking, leftover remix ideas, a freezer scrap bag for stock, seal checks for canned jars, weigh-the-pot yield, and microwave wattage adjustments.
+- **How it's going**: meals eaten, money saved compared with takeout, and food tossed.
+- **Print**: a cookbook of your recipes, or freezer and jar labels.
 - **Sharing**: back up, share recipes or your cabinet, and import JSON from an AI chat.
 - **Accessibility**: screen reader and keyboard support, high contrast, text size, Atkinson Hyperlegible and OpenDyslexic fonts, reduced motion, larger tap targets, steps read aloud and hands-free voice commands.
 
 ## Data
 - `data/recipes.json`: the featured collection (schema 2)
+- `data/basics.json`: Cooking Buddy basics (starter recipes like Scrap-Bag Stock)
 - `data/ingredients/`: the ingredient catalog, one file per aisle (517 items). Each item has nutrition per 100 g, densities, starter prices, aliases, swaps, allergens, how long it keeps, and its form family (e.g. garlic cloves, jarred garlic and garlic powder, with conversions)
 - `data/equipment.json`: the equipment catalog
 - `data/food-safety.json`: conservative defaults based on USDA guidance
@@ -25,6 +30,13 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Video picture-in-picture timer (experiment):** a floating timer on iPhone, drawn into a video.
 - **Landscape cook mode:** for phones and tablets propped on the counter.
 - **Builder:** an editor for the ingredient, equipment and recipe JSON files.
+- **Name review:** another app called FridgeBuddy exists. Check names before a public launch.
+- **Recipe import (to scope):** photos and screenshots of printed recipes (on-device text reading), PDFs (PDF text library), handwritten cards (needs optional AI reading), and website links (needs a small helper server; copy and paste works today).
+- **Barcode scanning (to scope):** scan groceries into the cabinet. Open Food Facts data is free but has a share-alike license to decide on.
+- **AI receipt reading:** optional, with your own API key.
+- **Shared household sync:** keep two phones in step without an account, or with an optional one.
+- **Canning times (to scope):** only from cited, tested USDA/NCHFP tables.
+- **Farm Buddy link:** send harvests and preserved jars from Farm Buddy into the cabinet.
 
 Nutrition and prices are estimates. This app isn't medical or dietary advice. Fonts are licensed under the SIL Open Font License 1.1.
 

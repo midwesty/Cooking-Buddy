@@ -70,6 +70,7 @@ export function makeability(r) {
     const minor = MINOR_GROUPS.has(ing.group) || isSpice(item);
     (minor ? minorMissing : missing).push(ing);
   }
+  if (r.needsScrapBag && !((S.settings.scrapBag?.veg || 0) >= 4)) missing.push({ id: 'scrapbag', name: 'a fuller scrap bag (about 8 cups)', ref: null });
   const n = missing.length;
   const tier = n === 0 ? (subs.length ? 'swap' : 'now') : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
   return { tier, missing, minorMissing, subs, forms, low };

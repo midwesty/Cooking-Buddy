@@ -1,4 +1,4 @@
-import { S, on, feature, getRecipe, saveCabinetItem, deleteCabinetItem, saveShop, stockOf, eatPortion, tossItem } from '../state.js';
+import { S, on, feature, getRecipe, saveCabinetItem, deleteCabinetItem, saveShop, stockOf, eatPortion, tossItem, saveSettings } from '../state.js';
 import { esc, icon, $, openDialog, confirmDialog, toast, today, addDays, daysUntil, relDays, fmtDate, announce } from '../ui.js';
 import { searchRecipes, DEFAULT_FILTERS, TIER_LABEL, hasCabinet } from '../logic.js';
 import { resolveRef } from '../convert.js';
@@ -42,6 +42,7 @@ export async function render(main, [zone]) {
         ${zone === 'freezer' || zone === 'leftovers' || zone === 'all' ? `<button class="btn small" data-addmeal>${icon('bowl')}<span>Add a meal / leftovers</span></button>` : ''}
         ${zone === 'preserved' || zone === 'all' ? `<button class="btn small" data-addjar>${icon('jar')}<span>Add something I preserved</span></button>` : ''}
       </div>
+      ${zone === 'freezer' ? scrapCard() : ''}
       ${tiers.length ? `<details class="card" ${S.cabinet.length ? 'open' : ''}><summary>What can I make?</summary>
         ${['now', 'swap', 'one', 'two'].map(t => { const list = tiers.filter(x => x.mk && x.mk.tier === t); return list.length ? `<div class="tier"><h3 class="group-h">${TIER_LABEL[t]} (${list.length})</h3><ul class="list">${list.map(x => `<li><a href="#/recipe/${encodeURIComponent(x.r.id)}"><b>${esc(x.r.title)}</b></a>${x.mk.missing.length ? `<br><span class="small muted">Need: ${esc(x.mk.missing.map(i => i.name).join(', '))}</span>` : ''}${x.mk.forms.length ? `<br><span class="small muted">Using what you have: ${esc(x.mk.forms.map(f => `${f.item.name}${f.amount ? ' (' + f.amount + ')' : ''} for ${f.ing.name}`).join('; '))}</span>` : ''}${x.mk.subs.length ? `<br><span class="small muted">Swap: ${esc(x.mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}${x.mk.minorMissing.length ? `<br><span class="small muted">Check seasonings: ${esc(x.mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}</li>`).join('')}</ul></div>` : ''; }).join('') || '<p class="muted">Nothing is close yet — add a few more staples.</p>'}
       </details>` : ''}
@@ -62,7 +63,7 @@ export async function render(main, [zone]) {
   const itemRow = (c, precise) => {
     const d = daysUntil(c.useBy);
     const lvl = c.level || 'have';
-    return `<div class="citem"><div class="name"><b>${esc(c.name)}</b><small>${zone === 'all' ? esc(zoneName(c.zone)) : ''}${c.qty != null ? `${zone === 'all' ? ' · ' : ''}${fmtNum(c.qty)} ${esc(c.unit && c.unit !== 'whole' ? c.unit : '')}` : ''}${c.useBy ? ` · use ${relDays(c.useBy)}` : ''}${c.note ? ' · ' + esc(c.note) : ''}</small>${d != null && d < 0 ? ' <span class="chip danger">expired</span>' : ''}</div>
+    return `<div class="citem"><div class="name"><b>${esc(c.name)}</b><small>${zone === 'all' ? esc(zoneName(c.zone)) : ''}${c.qty != null ? `${zone === 'all' ? ' · ' : ''}${fmtNum(c.qty)} ${esc(c.unit && c.unit !== 'whole' ? c.unit : '')}` : ''}${c.useBy ? ` · use ${relDays(c.useBy)}` : ''}${c.note ? ' · ' + esc(c.note) : ''}</small>${d != null && d < 0 ? ' <span class="chip danger">expired</span>' : ''}${c.sealChecked === false ? ' <span class="chip warn">check seals</span>' : ''}${c.jarSize ? ` <span class="small muted">${esc(c.jarSize)}</span>` : ''}</div>
       ${`<div class="level" role="group" aria-label="How much ${esc(c.name)}">${['have', 'low', 'out'].map(l => `<button class="${l}" aria-pressed="${lvl === l}" data-level="${l}" data-id="${esc(c.id)}">${l === 'have' ? 'Have' : l === 'low' ? 'Low' : 'Out'}</button>`).join('')}</div>`}
       <button class="btn small ghost icon" data-edit="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button></div>`;
   };
@@ -102,6 +103,16 @@ export async function render(main, [zone]) {
       toast(`${n} item${n === 1 ? '' : 's'} added to your shopping list`, { action: 'View', onAction: () => go('/shop') }); return;
     }
     if (ds.addmeal != null) return editItem({ zone: zone === 'leftovers' ? 'fridge' : zone === 'all' ? 'freezer' : zone, portions: 1, recipeId: null, kind: 'meal' });
+    if (ds.scrap) {
+      const bag = { veg: 0, bones: 0, since: today(), ...(S.settings.scrapBag || {}) };
+      if (!bag.veg && !bag.bones) bag.since = today();
+      if (ds.scrap === 'veg') bag.veg = Math.round((bag.veg + 0.5) * 10) / 10;
+      if (ds.scrap === 'bones') bag.bones += 1;
+      if (ds.scrap === 'empty') { if (!(await confirmDialog('Empty the scrap bag?', 'Do this after you make stock (or toss it).', { ok: 'Empty it' }))) return; bag.veg = 0; bag.bones = 0; }
+      await saveSettings({ scrapBag: bag });
+      announce(ds.scrap === 'empty' ? 'Scrap bag emptied' : `Scrap bag: about ${bag.veg} cups of scraps, ${bag.bones} bones`);
+      return;
+    }
     if (ds.addjar != null) return editItem({ zone: 'preserved', kind: 'jar', level: 'have', method: 'canned' });
     if (ds.add != null) return editItem({ zone: zone === 'all' ? 'pantry' : zone, level: 'have' });
   });
@@ -109,6 +120,16 @@ export async function render(main, [zone]) {
   const mic = () => wireMic($('#cab-mic', main), $('#qa', main));
   mic();
   return on(w => { if (['cabinet', 'recipes', 'settings'].includes(w)) { const v = $('#qa', main)?.value; draw(); mic(); if (v) $('#qa', main).value = v; } });
+}
+
+function scrapCard() {
+  const bag = S.settings.scrapBag || { veg: 0, bones: 0 };
+  const full = bag.veg >= 8;
+  return `<section class="card" aria-labelledby="scrap-h" style="margin-bottom:1rem"><div class="row between"><h2 id="scrap-h" style="margin:0">${icon('leaf')} Scrap bag</h2>${bag.veg || bag.bones ? `<span class="small muted">since ${esc(fmtDate(bag.since))}</span>` : ''}</div>
+    <p class="small">${bag.veg || bag.bones ? `About <b>${bag.veg} cup${bag.veg === 1 ? '' : 's'}</b> of veg scraps${bag.bones ? ` and <b>${bag.bones}</b> bone${bag.bones > 1 ? 's' : ''} or carcass${bag.bones > 1 ? 'es' : ''}` : ''}.${full ? ' That\'s enough for a pot of stock!' : ' About 8 cups makes a pot of stock.'}` : 'Keep a bag in the freezer for onion ends, carrot peels, celery tops and bones. Tap below each time you add some.'}</p>
+    ${bag.veg ? `<div class="meter" role="meter" aria-label="Scrap bag fullness" aria-valuemin="0" aria-valuemax="8" aria-valuenow="${Math.min(8, bag.veg)}"><i style="width:${Math.min(100, bag.veg / 8 * 100)}%"></i></div>` : ''}
+    <div class="row" style="margin-top:.5rem"><button class="btn small" data-scrap="veg">${icon('plus')}<span>Handful of scraps</span></button><button class="btn small" data-scrap="bones">${icon('plus')}<span>Bones</span></button>
+    ${bag.veg || bag.bones ? `<a class="btn small ${full ? 'primary' : ''}" href="#/recipe/scrap-bag-stock">${icon('pot')}<span>Make stock</span></a><button class="btn small ghost" data-scrap="empty">Empty</button>` : ''}</div></section>`;
 }
 
 async function editItem(c) {
@@ -124,7 +145,9 @@ async function editItem(c) {
       <label class="field"><span>${meal ? 'Name (optional if picked above)' : 'Name'}</span><input type="text" name="name" value="${esc(c.name || '')}" list="cab-cat2" ${meal ? '' : 'required'}><datalist id="cab-cat2">${S.catalog.items.map(i => `<option value="${esc(i.name)}">`).join('')}</datalist></label>
       <label class="field"><span>Where</span><select name="zone">${ZONES.map(([z, l]) => `<option value="${z}" ${c.zone === z ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       ${meal ? `<div class="grid-2"><label class="field"><span>Portions</span><input type="number" inputmode="numeric" name="portions" min="0" value="${c.portions ?? 1}"></label><label class="field"><span>Portion size <span class="hint">optional</span></span><input type="text" name="portionSize" value="${esc(c.portionSize || '')}" placeholder="15 fl oz"></label></div>` : ''}
-      ${jar ? `<label class="field"><span>How it was preserved</span><select name="method">${['canned', 'frozen', 'dried', 'fermented', 'pickled', 'freeze-dried', 'other'].map(m => `<option ${c.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label><label class="field"><span>How many jars / bags</span><input type="number" name="portions" min="0" value="${c.portions ?? 1}"></label>` : ''}
+      ${jar ? `<label class="field"><span>How it was preserved</span><select name="method">${['canned', 'frozen', 'dried', 'fermented', 'pickled', 'freeze-dried', 'other'].map(m => `<option ${c.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label><div class="grid-2"><label class="field"><span>How many jars / bags</span><input type="number" name="portions" min="0" value="${c.portions ?? 1}"></label><label class="field"><span>Jar size</span><select name="jarSize">${['', 'half-pint', 'pint', 'pint and a half', 'quart', 'half-gallon', 'bag', 'other'].map(z => `<option value="${z}" ${c.jarSize === z ? 'selected' : ''}>${z || '—'}</option>`).join('')}</select></label></div>
+        <label class="field"><span>Recipe or source used <span class="hint">e.g. a link to a tested recipe</span></span><input type="text" name="sourceUrl" value="${esc(c.sourceUrl || '')}" placeholder="https://nchfp.uga.edu/…"></label>
+        ${isNew ? '<p class="tiny muted">Canned food gets a reminder to check the seals the next day, and a best-by of one year. For canning, use a tested recipe such as the National Center for Home Food Preservation (nchfp.uga.edu) or the USDA guide.</p>' : (c.method === 'canned' ? `<label class="check"><input type="checkbox" name="sealed" ${c.sealChecked ? 'checked' : ''}><span>Seals checked</span></label>` : '')}` : ''}
       ${!meal && !jar ? `<label class="field"><span>How much is there?</span><select name="level">${[['have', 'Have it'], ['low', 'Running low'], ['out', 'Out']].map(([l, t]) => `<option value="${l}" ${(c.level || 'have') === l ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
         ${showQty ? `<div class="grid-2"><label class="field"><span>Amount <span class="hint">optional</span></span><input type="number" inputmode="decimal" name="qty" value="${c.qty ?? ''}"></label><label class="field"><span>Unit</span><input type="text" name="unit" value="${esc(c.unit || '')}" placeholder="lb, cans, cups…"></label></div>` : ''}` : ''}
       <div class="grid-2"><label class="field"><span>Added / made on</span><input type="date" name="addedOn" value="${esc(c.addedOn || today())}"></label>
@@ -150,6 +173,10 @@ async function editItem(c) {
     if (!out.useBy) { const months = (r && r.storage?.freezerMonths) || S.safety.freezerQualityMonths[r?.category || 'other'] || 3; out.useBy = out.zone === 'freezer' ? addDays(out.addedOn, months * 30) : addDays(out.addedOn, (r && r.storage?.fridgeDays) || S.safety.fridgeLeftoverDays); }
   } else if (jar) {
     out.name = fd.get('name'); out.method = fd.get('method'); out.portions = parseInt(fd.get('portions')) || 0; out.level = out.portions ? 'have' : 'out';
+    out.jarSize = fd.get('jarSize') || ''; out.sourceUrl = (fd.get('sourceUrl') || '').trim();
+    if (!isNew && out.method === 'canned') out.sealChecked = fd.get('sealed') === 'on';
+    if (isNew && out.method === 'canned') out.sealChecked = false;
+    if (!out.useBy && ['canned', 'pickled', 'dried', 'freeze-dried'].includes(out.method)) out.useBy = addDays(out.addedOn, out.method === 'freeze-dried' ? 365 * 2 : 365);
     out.ref = resolveRef(out.name, S.catalog);
   } else {
     out.name = fd.get('name'); out.level = fd.get('level') || 'have';

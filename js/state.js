@@ -33,14 +33,14 @@ export function emit(what) { for (const fn of listeners) try { fn(what); } catch
 async function getJSON(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
 
 export async function load() {
-  const [idx, rec, eq, safety] = await Promise.all([getJSON('data/ingredients/index.json'), getJSON('data/recipes.json'), getJSON('data/equipment.json'), getJSON('data/food-safety.json')]);
+  const [idx, rec, eq, safety, basics] = await Promise.all([getJSON('data/ingredients/index.json'), getJSON('data/recipes.json'), getJSON('data/equipment.json'), getJSON('data/food-safety.json'), getJSON('data/basics.json').catch(() => ({ recipes: [] }))]);
   const aisles = await Promise.all(idx.files.map(f => getJSON('data/ingredients/' + f.file)));
   S.aisles = idx.aisles;
   S.catalog = buildCatalogIndex(aisles.flatMap(a => a.items));
   S.equipmentCatalog = eq.items;
   S.safety = safety;
   S.collection = rec.collection;
-  S.featured = rec.recipes;
+  S.featured = [...rec.recipes, ...(basics.recipes || [])];
   const [userRecipes, logs, cabinet, prices, people, kitchen, shopping, dict, settings, eats, waste, mealPlan] = await Promise.all([
     db.all('recipes'), db.all('logs'), db.all('cabinet'), db.all('prices'), db.all('people'), db.all('equipment'), db.all('shopping'), db.all('receiptDict'), db.getKV('settings'), db.all('eats'), db.all('waste'), db.getKV('mealPlan')
   ]);
