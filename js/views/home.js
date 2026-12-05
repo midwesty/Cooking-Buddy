@@ -1,6 +1,6 @@
-import { S, on, getRecipe, saveCabinetItem, deleteCabinetItem, ctx, saveSettings } from '../state.js';
+import { S, on, getRecipe, saveCabinetItem, deleteCabinetItem, ctx, saveSettings, eatPortion, tossItem } from '../state.js';
 import { getSession } from '../cooking.js';
-import { esc, icon, toast, relDays, daysUntil, fmtDate } from '../ui.js';
+import { esc, icon, toast, relDays, daysUntil, fmtDate, today, addDays } from '../ui.js';
 import { searchRecipes, DEFAULT_FILTERS, hasCabinet, eatSoon, mealsIn, isFav } from '../logic.js';
 import { needsChecking } from '../calc.js';
 import { recipeCard, hydratePhotos } from './common.js';
@@ -35,7 +35,7 @@ export async function render(main) {
       ${staleBackup ? `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('alert')} Your recipes and cabinet live on this device. Save a backup now and then.</span><a class="btn small" href="#/data">Back up</a></div>` : ''}
       <div class="grid-2">
         <section class="card" aria-labelledby="soon-h"><h2 id="soon-h">${icon('fridge')} Eat these first</h2>
-          ${soon.length ? `<ul class="list">${soon.map(c => { const d = daysUntil(c.useBy); return `<li class="row between"><span><b>${esc(c.name || getRecipe(c.recipeId)?.title || 'Leftovers')}</b><br><span class="small ${d <= 0 ? '' : 'muted'}">${c.portions ? c.portions + ' portion' + (c.portions > 1 ? 's' : '') + ' · ' : ''}${d < 0 ? `<span class="chip danger">past use-by</span>` : `use ${relDays(c.useBy)}`}</span></span>${c.portions ? `<button class="btn small" data-eat="${esc(c.id)}">${icon('bowl')}<span>Ate one</span></button>` : ''}</li>`; }).join('')}</ul>` : '<p class="muted">Nothing waiting in the fridge.</p>'}
+          ${soon.length ? `<ul class="list">${soon.map(c => { const d = daysUntil(c.useBy); return `<li class="row between"><span><b>${esc(c.name || getRecipe(c.recipeId)?.title || 'Leftovers')}</b><br><span class="small ${d <= 0 ? '' : 'muted'}">${c.portions ? c.portions + ' portion' + (c.portions > 1 ? 's' : '') + ' · ' : ''}${d < 0 ? `<span class="chip danger">past use-by</span>` : `use ${relDays(c.useBy)}`}</span></span><span class="row" style="gap:.25rem;justify-content:flex-end">${c.portions ? `<button class="btn small" data-eat="${esc(c.id)}">${icon('bowl')}<span>Ate one</span></button>` : ''}${d <= 1 && d >= 0 ? `<button class="btn small" data-freeze="${esc(c.id)}">${icon('snow')}<span>Freeze it</span></button>` : ''}${d < 0 ? `<button class="btn small" data-toss="${esc(c.id)}">${icon('trash')}<span>Tossed it</span></button>` : ''}</span>${d <= 1 && c.recipeId && (getRecipe(c.recipeId)?.remixes || []).length ? `<span class="small" style="flex-basis:100%">${icon('refresh')} Remix idea: <b>${esc(getRecipe(c.recipeId).remixes[0].name)}</b> — ${esc(getRecipe(c.recipeId).remixes[0].howTo)}</span>` : ''}</li>`; }).join('')}</ul>` : '<p class="muted">Nothing waiting in the fridge.</p>'}
         </section>
         <section class="card" aria-labelledby="frz-h"><h2 id="frz-h">${icon('snow')} In the freezer</h2>
           ${frozen.length ? `<p class="small muted">${frozenTotal} portion${frozenTotal > 1 ? 's' : ''} of ${frozen.length} dish${frozen.length > 1 ? 'es' : ''} — oldest first.</p><ul class="list">${frozen.slice(0, 6).map(c => `<li class="row between"><span><b>${esc(c.name || getRecipe(c.recipeId)?.title)}</b><br><span class="small muted">${c.portions ?? '?'} left · frozen ${fmtDate(c.addedOn)}</span></span><button class="btn small" data-eat="${esc(c.id)}">${icon('bowl')}<span>Ate one</span></button></li>`).join('')}</ul><a class="btn small" href="#/cabinet/freezer">Open freezer</a>` : `<p class="muted">Empty. Finish a cook and send portions here — or add what's already in there.</p><a class="btn small" href="#/cabinet/freezer">${icon('plus')}<span>Add freezer meals</span></a>`}
@@ -56,11 +56,14 @@ export async function render(main) {
     const b = e.target.closest('[data-eat]');
     if (b) {
       const c = S.cabinet.find(x => x.id === b.dataset.eat); if (!c) return;
-      const left = (c.portions || 1) - 1;
-      if (left <= 0) { await deleteCabinetItem(c.id); toast(`That was the last ${c.name}`); }
-      else { await saveCabinetItem({ ...c, portions: left }); toast(`${left} left`); }
+      const left = await eatPortion(c);
+      toast(left <= 0 ? `That was the last ${c.name}` : `Enjoy! ${left} left`);
       return;
     }
+    const fz = e.target.closest('[data-freeze]');
+    if (fz) { const c = S.cabinet.find(x => x.id === fz.dataset.freeze); const r = c.recipeId && getRecipe(c.recipeId); const months = r?.storage?.freezerMonths || S.safety.freezerQualityMonths[r?.category || 'other'] || 3; await saveCabinetItem({ ...c, zone: 'freezer', addedOn: today(), useBy: addDays(today(), months * 30) }); toast(`Moved ${c.name} to the freezer`); return; }
+    const ts = e.target.closest('[data-toss]');
+    if (ts) { const c = S.cabinet.find(x => x.id === ts.dataset.toss); await tossItem(c, { reason: 'past use-by' }); toast('Logged as tossed. It happens!'); return; }
     if (e.target.closest('[data-needs]')) { e.preventDefault(); const f = JSON.parse(localStorage.getItem('cb-filters') || '{}'); f.needsCheck = true; localStorage.setItem('cb-filters', JSON.stringify(f)); location.hash = '#/recipes'; }
   });
   return on(w => { if (['cabinet', 'recipes', 'logs', 'settings'].includes(w)) draw(); });

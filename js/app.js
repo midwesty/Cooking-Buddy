@@ -21,7 +21,10 @@ const routes = [
   [/^\/people$/, 'more', () => import('./views/people.js')],
   [/^\/settings$/, 'more', () => import('./views/settings.js')],
   [/^\/data$/, 'more', () => import('./views/data.js')],
-  [/^\/about$/, 'more', () => import('./views/about.js')]
+  [/^\/about$/, 'more', () => import('./views/about.js')],
+  [/^\/stats$/, 'more', () => import('./views/stats.js')],
+  [/^\/print$/, 'more', () => import('./views/print.js')],
+  [/^\/labels$/, 'more', () => import('./views/print.js').then(m => ({ render: m.renderLabels }))]
 ];
 
 let cleanup = null, renderToken = 0;

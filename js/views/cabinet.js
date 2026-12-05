@@ -1,7 +1,8 @@
-import { S, on, feature, getRecipe, saveCabinetItem, deleteCabinetItem, saveShop, stockOf } from '../state.js';
+import { S, on, feature, getRecipe, saveCabinetItem, deleteCabinetItem, saveShop, stockOf, eatPortion, tossItem } from '../state.js';
 import { esc, icon, $, openDialog, confirmDialog, toast, today, addDays, daysUntil, relDays, fmtDate, announce } from '../ui.js';
 import { searchRecipes, DEFAULT_FILTERS, TIER_LABEL, hasCabinet } from '../logic.js';
 import { resolveRef } from '../convert.js';
+import { parseMany, micButton, wireMic } from '../quickadd.js';
 import { fmtNum } from '../units.js';
 import { ZONES, emptyState, setTopActions } from './common.js';
 import { go } from '../app.js';
@@ -30,10 +31,10 @@ export async function render(main, [zone]) {
         ${ZONES.map(([z, l, ic]) => `<a class="chip ${zone === z ? 'accent' : ''}" href="#/cabinet/${z}" ${zone === z ? 'aria-current="page"' : ''}>${icon(ic)} ${l}${counts[z] ? ` <span class="muted">(${counts[z]})</span>` : ''}</a>`).join('')}
       </nav>
       <form class="pill-input" id="quick" style="margin:1rem 0" autocomplete="off">
-        <label class="sr-only" for="qa">Quickly add an item</label>
-        <input id="qa" type="text" list="cab-cat" placeholder="Quick add: e.g. brown lentils" enterkeyhint="done">
+        <label class="sr-only" for="qa">Quickly add items — separate several with commas</label>
+        <input id="qa" type="text" list="cab-cat" placeholder="e.g. 2 cans black beans, onions, garlic" enterkeyhint="done">
         <datalist id="cab-cat">${S.catalog.items.filter(i => i.id !== 'water').map(i => `<option value="${esc(i.name)}">`).join('')}</datalist>
-        <button class="btn primary">${icon('plus')}<span>Add</span></button>
+        ${micButton('cab-mic')}<button class="btn primary">${icon('plus')}<span>Add</span></button>
       </form>
       <div class="row" style="margin-bottom:1rem">
         <button class="btn small" data-stock>${icon('list')}<span>Stock up from a checklist</span></button>
@@ -55,7 +56,7 @@ export async function render(main, [zone]) {
     return `<div class="citem"><div class="name"><b>${r ? `<a href="#/recipe/${encodeURIComponent(r.id)}">${esc(c.name || r.title)}</a>` : esc(c.name)}</b>
       <small>${esc(zoneName(c.zone))}${c.portionSize ? ' · ' + esc(c.portionSize) + ' each' : ''} · added ${fmtDate(c.addedOn)}${c.useBy ? ` · ${c.zone === 'freezer' ? 'best' : 'use'} ${relDays(c.useBy)}` : ''}</small>
       ${d != null && d < 0 && c.zone !== 'freezer' ? `<span class="chip danger">past use-by — when in doubt, throw it out</span>` : d != null && d <= 1 && c.zone !== 'freezer' ? `<span class="chip warn">eat soon</span>` : ''}</div>
-      <div class="qtybtns" role="group" aria-label="Portions of ${esc(c.name)}"><button class="btn small icon" data-dec="${esc(c.id)}" aria-label="One fewer">${icon('minus')}</button><output aria-live="polite">${c.portions ?? '—'}</output><button class="btn small icon" data-inc="${esc(c.id)}" aria-label="One more">${icon('plus')}</button></div>
+      <div class="qtybtns" role="group" aria-label="Portions of ${esc(c.name)}"><button class="btn small icon" data-dec="${esc(c.id)}" aria-label="Ate one ${esc(c.name)}" title="Ate one">${icon('minus')}</button><output aria-live="polite">${c.portions ?? '—'}</output><button class="btn small icon" data-inc="${esc(c.id)}" aria-label="One more">${icon('plus')}</button></div>
       <button class="btn small ghost icon" data-edit="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button></div>`;
   };
   const itemRow = (c, precise) => {
@@ -68,14 +69,21 @@ export async function render(main, [zone]) {
   draw();
   const onQuick = async e => {
     e.preventDefault();
-    const inp = $('#qa', main); const name = inp.value.trim(); if (!name) return;
-    const ref = resolveRef(name, S.catalog); const it = ref && S.catalog.byId.get(ref);
-    const z = zone !== 'all' && zone !== 'leftovers' ? zone : (it?.storage || 'pantry');
-    const existing = S.cabinet.find(c => c.ref && c.ref === ref && c.zone === z && !c.recipeId);
-    if (existing) await saveCabinetItem({ ...existing, level: 'have' });
-    else await saveCabinetItem({ name: it ? it.name : name, ref, zone: z, level: 'have' });
-    announce(`${it ? it.name : name} added to ${zoneName(z)}`);
-    toast(`Added to ${zoneName(z)}`);
+    const inp = $('#qa', main); const text = inp.value.trim(); if (!text) return;
+    const parsed = parseMany(text); if (!parsed.length) return;
+    const where = new Set();
+    for (const p of parsed) {
+      const it = p.ref && S.catalog.byId.get(p.ref);
+      const z = zone !== 'all' && zone !== 'leftovers' ? zone : (it?.storage || 'pantry');
+      where.add(zoneName(z));
+      const existing = S.cabinet.find(c => c.ref && c.ref === p.ref && c.zone === z && !c.recipeId);
+      const amt = p.count != null ? { qty: (existing?.qty || 0) + p.count, unit: p.container || existing?.unit || '' } : {};
+      if (existing) await saveCabinetItem({ ...existing, level: 'have', ...amt });
+      else await saveCabinetItem({ name: p.name, ref: p.ref, zone: z, level: 'have', ...amt });
+    }
+    const names = parsed.map(p => p.name).join(', ');
+    announce(`${names} added to ${[...where].join(' and ')}`);
+    toast(parsed.length === 1 ? `Added ${names} to ${[...where][0]}` : `Added ${parsed.length}: ${names}`);
     inp.value = ''; $('#qa', main).focus();
   };
   main.addEventListener('submit', e => { if (e.target.id === 'quick') onQuick(e); });
@@ -84,7 +92,8 @@ export async function render(main, [zone]) {
     if (!b) return;
     const ds = b.dataset;
     if (ds.level) { const c = S.cabinet.find(x => x.id === ds.id); await saveCabinetItem({ ...c, level: ds.level }); announce(`${c.name}: ${ds.level}`); return; }
-    if (ds.inc || ds.dec) { const c = S.cabinet.find(x => x.id === (ds.inc || ds.dec)); const n = (c.portions || 0) + (ds.inc ? 1 : -1); if (n <= 0 && await confirmDialog('All gone?', `Remove ${c.name} from your ${zoneName(c.zone).toLowerCase()}?`, { ok: 'Remove' })) await deleteCabinetItem(c.id); else if (n > 0) await saveCabinetItem({ ...c, portions: n }); return; }
+    if (ds.inc) { const c = S.cabinet.find(x => x.id === ds.inc); await saveCabinetItem({ ...c, portions: (c.portions || 0) + 1 }); return; }
+    if (ds.dec) { const c = S.cabinet.find(x => x.id === ds.dec); const left = await eatPortion(c); toast(left <= 0 ? `That was the last ${c.name}` : `Enjoy! ${left} left`); return; }
     if (ds.edit) return editItem(S.cabinet.find(x => x.id === ds.edit));
     if (ds.stock != null) return stockUp(zone);
     if (ds.lowshop != null) {
@@ -97,7 +106,9 @@ export async function render(main, [zone]) {
     if (ds.add != null) return editItem({ zone: zone === 'all' ? 'pantry' : zone, level: 'have' });
   });
   document.getElementById('topbar-actions').onclick = e => { if (e.target.closest('[data-add]')) editItem({ zone: zone === 'all' || zone === 'leftovers' ? 'pantry' : zone, level: 'have' }); };
-  return on(w => { if (['cabinet', 'recipes', 'settings'].includes(w)) draw(); });
+  const mic = () => wireMic($('#cab-mic', main), $('#qa', main));
+  mic();
+  return on(w => { if (['cabinet', 'recipes', 'settings'].includes(w)) { const v = $('#qa', main)?.value; draw(); mic(); if (v) $('#qa', main).value = v; } });
 }
 
 async function editItem(c) {
@@ -121,9 +132,10 @@ async function editItem(c) {
       <label class="field"><span>Note</span><input type="text" name="note" value="${esc(c.note || '')}"></label>
       ${meal ? `<p class="tiny muted">Leave "use by" empty and Cooking Buddy fills it in: ${S.safety.fridgeLeftoverDays} days in the fridge, a few months in the freezer.</p>` : ''}
     </div>`,
-    foot: `${!isNew ? `<button class="btn danger" value="delete" formnovalidate>Remove</button>` : ''}<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save</button>`
+    foot: `${!isNew ? `<button class="btn danger" value="delete" formnovalidate>Remove</button><button class="btn" value="toss" formnovalidate>${icon('trash')}<span>Tossed it</span></button>` : ''}<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save</button>`
   });
   if (res.value === 'delete') { await deleteCabinetItem(c.id); toast('Removed'); return; }
+  if (res.value === 'toss') { await tossItem(c, { reason: 'went bad' }); toast('Logged as tossed — it counts toward your waste tracker'); return; }
   if (res.value !== 'ok') return;
   const fd = new FormData(res.form);
   const out = { ...c, zone: fd.get('zone'), addedOn: fd.get('addedOn') || today(), useBy: fd.get('useBy') || null, note: fd.get('note') || '' };

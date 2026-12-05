@@ -2,7 +2,7 @@
 import { S, ctx, stockOf, avgRating, logsFor, feature } from './state.js';
 import { calcRecipe, mid, needsChecking } from './calc.js';
 import { norm } from './convert.js';
-import { convert, displayQty, unitLabel, fmtNum } from './units.js';
+import { convert, displayQty, unitLabel, fmtNum, toGrams } from './units.js';
 
 // ---------- calc cache ----------
 const cache = new Map();
@@ -90,13 +90,13 @@ export const DEFAULT_FILTERS = {
   q: '', sort: 'smart', category: [], method: [], status: [], gooMin: 1, gooMax: 5, heatMax: 5,
   kcalMax: null, proteinMin: null, fiberMin: null, sugarMax: null, sodiumMax: null, costMax: null,
   makeNow: false, favorites: false, underTarget: false, highProtein: false, highFiber: false,
-  hidAvoid: true, allergens: [], photosOnly: false, mine: false, needsCheck: false
+  hidAvoid: true, allergens: [], diets: [], photosOnly: false, mine: false, needsCheck: false
 };
 export function loadFilters() { try { return { ...DEFAULT_FILTERS, ...JSON.parse(localStorage.getItem('cb-filters') || '{}'), q: '' }; } catch (e) { return { ...DEFAULT_FILTERS }; } }
 export function saveFilters(f) { try { localStorage.setItem('cb-filters', JSON.stringify({ ...f, q: '' })); } catch (e) { } }
 export function activeFilterCount(f) {
   let n = 0;
-  for (const k of ['category', 'method', 'status', 'allergens']) n += f[k].length ? 1 : 0;
+  for (const k of ['category', 'method', 'status', 'allergens', 'diets']) n += (f[k] || []).length ? 1 : 0;
   if (f.gooMin > 1 || f.gooMax < 5) n++;
   if (f.heatMax < 5) n++;
   for (const k of ['kcalMax', 'proteinMin', 'fiberMin', 'sugarMax', 'sodiumMax', 'costMax']) if (f[k] != null && f[k] !== '') n++;
@@ -162,6 +162,7 @@ export function searchRecipes(f) {
     if (f.highProtein && !(k('protein') >= 20)) continue;
     if (f.highFiber && !(k('fiber') >= 8)) continue;
     if (f.favorites && !(isFav(r) || (avgRating(r.id)?.avg >= 4))) continue;
+    if ((f.diets || []).length && !f.diets.every(d => dietBadges(r).includes(d))) continue;
     if (f.photosOnly && !(r.photos || []).length) continue;
     if (f.mine && r.source !== 'user' && !r.edited) continue;
     if (f.needsCheck && !needsChecking(r, ctx()).length) continue;
@@ -201,3 +202,87 @@ export function eatSoon() {
   return items.sort((a, b) => a.useBy.localeCompare(b.useBy));
 }
 export { feature };
+
+// ---------- diet badges (worked out from the ingredients) ----------
+const NON_VEG = new Set(['chicken-broth', 'beef-broth', 'bone-broth', 'chicken-base', 'beef-base', 'chicken-cubes', 'cream-of-chicken', 'chicken-noodle-soup', 'canned-chicken', 'canned-tuna', 'canned-salmon', 'gelatin', 'worcestershire', 'fish-sauce', 'oyster-sauce', 'bacon-grease', 'gravy-mix', 'canned-chili', 'baked-beans']);
+const NOT_VEGAN = new Set(['honey', 'egg-whites', 'whipped-cream', 'mayo', 'ranch', 'pesto', 'naan', 'processed-cheese', 'queso-dip', 'cream-of-mushroom']);
+export const DIETS = [['vegetarian', 'Vegetarian'], ['vegan', 'Vegan'], ['gluten-free', 'Gluten-free'], ['dairy-free', 'Dairy-free'], ['egg-free', 'Egg-free'], ['nut-free', 'Nut-free']];
+const dietCache = new Map();
+function dietsOf(items) {
+  const out = new Set();
+  const has = a => items.some(it => (it.allergens || []).includes(a));
+  const meat = items.some(it => it.category === 'meat & seafood' || NON_VEG.has(it.id));
+  if (!meat) out.add('vegetarian');
+  if (!meat && !has('milk') && !has('egg') && !items.some(it => NOT_VEGAN.has(it.id))) out.add('vegan');
+  if (!has('wheat') && !items.some(it => it.id === 'barley' || it.id === 'beer')) out.add('gluten-free');
+  if (!has('milk')) out.add('dairy-free');
+  if (!has('egg')) out.add('egg-free');
+  if (!has('peanut') && !has('treenut')) out.add('nut-free');
+  return out;
+}
+// Returns [{ key, skip: [names] }] — skip lists optional extras that would break the diet.
+export function dietInfo(r) {
+  const key = r.id + '|' + r.updated;
+  if (dietCache.has(key)) return dietCache.get(key);
+  const all = (r.ingredients || []).filter(i => !i.maybe && i.ref !== 'water');
+  const core = all.filter(i => !i.optional);
+  let out = [];
+  if (core.length && core.every(i => i.ref && S.catalog.byId.get(i.ref))) {
+    const base = dietsOf(core.map(i => S.catalog.byId.get(i.ref)));
+    const extras = all.filter(i => i.optional && i.ref && S.catalog.byId.get(i.ref));
+    out = [...base].map(d => ({ key: d, skip: [...new Set(extras.filter(i => !dietsOf([S.catalog.byId.get(i.ref)]).has(d)).map(i => i.name))] }));
+  }
+  dietCache.set(key, out);
+  return out;
+}
+export const dietBadges = r => dietInfo(r).map(x => x.key);
+export const dietLabel = d => (DIETS.find(x => x[0] === d) || [d, d])[1];
+
+// ---------- how "dialed in" a recipe is ----------
+export function measuredPct(r) {
+  const ings = (r.ingredients || []).filter(i => !i.optional && !i.maybe && i.ref !== 'water');
+  if (!ings.length) return 0;
+  let pts = 0;
+  for (const i of ings) pts += i.confidence === 'confirmed' && (i.qty != null) ? 1 : i.confidence === 'approx' ? 0.5 : 0;
+  const yieldOK = !!(r.yield && r.yield.confidence === 'confirmed') || S.logs.some(l => l.recipeId === r.id && l.measured);
+  return Math.round(((pts / ings.length) * 0.85 + (yieldOK ? 0.15 : 0)) * 100);
+}
+export function levelOf(r) {
+  const p = measuredPct(r);
+  if (r.status === 'idea') return { key: 'idea', label: 'Idea', pct: p };
+  if (r.status === 'staple') return { key: 'staple', label: p >= 80 ? 'Tried & true · dialed in' : 'Tried & true', pct: p };
+  return { key: p >= 80 ? 'dialed' : 'testing', label: p >= 80 ? 'Dialed in' : 'Still tweaking', pct: p };
+}
+
+// ---------- make it lighter ----------
+export function lighterIdeas(r, c) {
+  if (!c.perServing || !c.servings) return [];
+  const serv = (c.servings.min + c.servings.max) / 2;
+  const total = (c.perServing.lo.kcal + c.perServing.hi.kcal) / 2;
+  const rows = [];
+  for (const ing of r.ingredients || []) {
+    if (ing.optional || ing.maybe || ing.group === 'topping' || !ing.ref) continue;
+    const item = S.catalog.byId.get(ing.ref); if (!item) continue;
+    const g = toGramsSafe(ing, item); if (!g) continue;
+    const kcal = item.nutrition100g.kcal * g / 100 / serv;
+    if (kcal < 15) continue;
+    rows.push({ ing, item, g, kcal });
+  }
+  rows.sort((a, b) => b.kcal - a.kcal);
+  const ideas = [];
+  for (const row of rows.slice(0, 4)) {
+    const lighter = (row.item.subs || []).map(id => S.catalog.byId.get(id)).filter(s => s && s.nutrition100g.kcal < row.item.nutrition100g.kcal * 0.85 && !(s.allergens || []).some(a => !(row.item.allergens || []).includes(a)))
+      .sort((a, b) => a.nutrition100g.kcal - b.nutrition100g.kcal)[0];
+    if (lighter) {
+      const save = row.kcal * (1 - lighter.nutrition100g.kcal / row.item.nutrition100g.kcal);
+      ideas.push({ kind: 'swap', ing: row.ing, to: lighter, save, text: `Swap ${row.ing.name} for ${lighter.name}` });
+    } else if (!['legume'].some(t => (row.item.tags || []).includes(t)) && row.item.category !== 'frozen' && row.item.category !== 'produce') {
+      ideas.push({ kind: 'less', ing: row.ing, factor: 0.75, save: row.kcal * 0.25, text: `Use a quarter less ${row.ing.name}` });
+    }
+  }
+  return ideas.filter(i => i.save >= 8).map(i => ({ ...i, newTotal: total - i.save }));
+}
+function toGramsSafe(ing, item) {
+  const q = ing.qtyMax ?? ing.qty; if (q == null) return null;
+  return toGrams(q, ing.unit, item);
+}

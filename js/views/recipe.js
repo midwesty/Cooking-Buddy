@@ -1,9 +1,9 @@
 import { S, on, feature, getRecipe, isFeatured, originalOf, logsFor, avgRating, ratingsFor, ctx, stockOf, myPots, copyRecipe, deleteRecipe, resetRecipe, saveLog, deleteLog, saveSettings, savePhoto, saveShop, newId } from '../state.js';
 import { esc, icon, $, $$, dots, GOO_LABELS, openDialog, confirmDialog, toast, starsDisplay, starsInput, wireStars, fmtDate, today, shareFile, resizeImage, announce } from '../ui.js';
-import { calcFor, makeability, hasCabinet, TIER_LABEL, isFav, haveFor, needToBuy } from '../logic.js';
+import { calcFor, makeability, hasCabinet, TIER_LABEL, isFav, haveFor, needToBuy, dietBadges, dietInfo, dietLabel, lighterIdeas, levelOf } from '../logic.js';
 import { needsChecking, fmtNR, counts } from '../calc.js';
 import { fmtRange, unitLabel, displayQty, fmtMoney, normUnit, convert, VOLUME_ML } from '../units.js';
-import { statusChip, hydratePhotos, nutritionTable, CATEGORIES, METHODS, label, heatLabel, setTopActions } from './common.js';
+import { statusChip, hydratePhotos, nutritionTable, nutritionLabel, CATEGORIES, METHODS, label, heatLabel, setTopActions } from './common.js';
 import { go } from '../app.js';
 
 const GROUP_LABEL = { protein: 'Protein', base: 'Base', veg: 'Vegetables', liquid: 'Liquid', spice: 'Seasoning', finish: 'To finish', topping: 'Toppings' };
@@ -116,6 +116,8 @@ function paint(main, r) {
         ${r.tagline ? `<p class="label" style="font-size:1.05rem">${esc(r.tagline)}</p>` : ''}
         ${r.description ? `<p>${esc(r.description)}</p>` : ''}
         <div class="row small">${dots(r.gooMeter || 3)}<span><b>Goo-Meter:</b> ${GOO_LABELS[r.gooMeter || 3]}</span><span aria-hidden="true">·</span>${dots(r.heat || 0, 5, 'heat')}<span><b>Heat:</b> ${heatLabel(r.heat)}</span></div>
+        ${(lv => `<div class="stack-sm" style="max-width:340px"><div class="row between small"><span><b>${esc(lv.label)}</b></span><span class="muted">${lv.pct}% measured</span></div><div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.pct}" aria-label="How much of this recipe is measured"><i style="width:${lv.pct}%"></i></div></div>`)(levelOf(r))}
+        ${dietInfo(r).length ? `<div class="row" aria-label="Diet (worked out from the ingredients — check labels)">${dietInfo(r).map(d => `<span class="chip info">${icon('leaf')} ${esc(dietLabel(d.key))}${d.skip.length ? ` <span class="small">if you skip the ${esc(d.skip.join(' & '))}</span>` : ''}</span>`).join('')}</div>` : ''}
         ${rating ? `<div class="row small">${starsDisplay(rating.avg)}<span>${rating.avg.toFixed(1)} from ${rating.n} rating${rating.n > 1 ? 's' : ''}${hhRating && hhRating.n !== rating.n ? ` · household ${hhRating.avg.toFixed(1)}` : ''}</span></div>` : ''}
         <div class="statgrid">${stats}</div>
         ${mk ? `<p class="small"><span class="chip ${mk.tier === 'now' || mk.tier === 'swap' ? 'ok' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span> ${mk.missing.length ? 'Need: ' + esc(mk.missing.map(i => i.name).join(', ')) : ''}${mk.minorMissing.length ? `<br><span class="muted">Seasonings to check: ${esc(mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}${mk.forms.length ? `<br><span class="muted">Using what you have: ${esc(mk.forms.map(f => `${f.item.name}${f.amount ? ' (' + f.amount + ')' : ''} for ${f.ing.name}`).join('; '))}</span>` : ''}${mk.subs.length ? `<br><span class="muted">Using swaps: ${esc(mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}</p>` : ''}
@@ -151,7 +153,8 @@ function paint(main, r) {
     ${nutr ? `<section class="card" aria-labelledby="nut-h">
       <div class="row between"><h2 id="nut-h">Nutrition</h2>
       ${c.perServing ? `<div class="seg" role="group" aria-label="Show nutrition"><button type="button" data-per="1" aria-pressed="${view.perServing}">Per serving</button><button type="button" data-per="0" aria-pressed="${!view.perServing}">Whole batch</button></div>` : ''}</div>
-      ${nutritionTable(c, { perServing: view.perServing, level: nutr })}
+      ${nutritionLabel(c, { perServing: view.perServing, level: nutr, servingText: ss })}
+      ${(() => { const ideas = c.perServing && (c.perServing.lo.kcal + c.perServing.hi.kcal) / 2 > target ? lighterIdeas(r, c1) : []; return ideas.length ? `<details class="no-print" style="margin-top:.75rem"><summary><b>${icon('leaf')} Make it lighter</b> <span class="small muted">— over your ${target}-calorie target</span></summary><form id="lighter" class="stack-sm" style="margin-top:.5rem">${ideas.map((x, i) => `<label class="check"><input type="checkbox" name="idea" value="${i}"><span>${esc(x.text)} <span class="chip ok">−${Math.round(x.save)} cal</span></span></label>`).join('')}<p class="small muted">Estimates per serving. Saves as your own copy so the original stays put.</p><button type="button" class="btn small" data-act="lighter">${icon('copy')}<span>Save a lighter copy</span></button></form></details>` : ''; })()}
       <p class="tiny muted" style="margin-top:.5rem">${c.completeness < 1 ? `${Math.round(c.completeness * 100)}% of ingredients have amounts, so this is a partial estimate. ` : ''}${!c.perServing ? 'Count your bowls next cook to see per-serving numbers. ' : ''}${r.estimates?.kcalPerServing ? `Earlier chat estimate: ${r.estimates.kcalPerServing.min}${r.estimates.kcalPerServing.max !== r.estimates.kcalPerServing.min ? '–' + r.estimates.kcalPerServing.max : ''} cal per serving. ` : ''}Estimates from typical ingredient data — not medical or dietary advice.</p>
     </section>` : ''}
 
@@ -222,9 +225,12 @@ function wire(main) {
     }
     if (t.dataset.scale) {
       if (t.dataset.scale === 'custom') {
-        const { promptDialog } = await import('../ui.js');
-        const v = await promptDialog('Custom batch size', 'Multiply the recipe by', String(view.scale), { type: 'number', hint: 'e.g. 1.25 or 0.75' });
-        const n = parseFloat(v); if (!n || n <= 0) return; view.scale = n;
+        const base = calcFor(r).servings;
+        const baseN = base ? Math.round((base.min + base.max) / 2) : null;
+        const res = await openDialog({ title: 'Batch size', body: `<div class="stack-sm">${baseN ? `<label class="field"><span>How many servings do you want? <span class="hint">The recipe makes about ${baseN}</span></span><input type="number" inputmode="numeric" name="serv" min="1" value="${Math.round(baseN * view.scale)}" autofocus></label><p class="small muted" style="text-align:center">— or —</p>` : ''}<label class="field"><span>Multiply the recipe by</span><input type="number" inputmode="decimal" step="any" name="mult" placeholder="e.g. 1.25" ${baseN ? '' : 'autofocus'}></label></div>`, foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Scale it</button>` });
+        if (res.value !== 'ok') return;
+        const m = parseFloat(res.form.elements.mult.value), sv = baseN ? parseFloat(res.form.elements.serv.value) : NaN;
+        if (m > 0) view.scale = m; else if (sv > 0 && baseN) view.scale = Math.round(sv / baseN * 100) / 100; else return;
       } else view.scale = +t.dataset.scale;
       paint(main, r); announce(`Batch size ×${view.scale}`); return;
     }
@@ -233,6 +239,17 @@ function wire(main) {
     if (t.dataset.dellog) { if (await confirmDialog('Delete this log?', 'This removes the cook log and its ratings.', { ok: 'Delete', danger: true })) await deleteLog(t.dataset.dellog); return; }
     if (t.dataset.editlog) { logDialog(r, S.logs.find(l => l.id === t.dataset.editlog)); return; }
     const act = t.dataset.act;
+    if (act === 'lighter') {
+      const picks = [...main.querySelectorAll('#lighter input[name="idea"]:checked')].map(x => +x.value);
+      const ideas = lighterIdeas(r, calcFor(r));
+      if (!picks.length) { toast('Tick at least one idea first'); return; }
+      const copy = structuredClone(r);
+      for (const i of picks) { const idea = ideas[i]; const ing = copy.ingredients.find(x => x.id === idea.ing.id); if (!ing) continue; if (idea.kind === 'swap') { ing.substitutes = [...new Set([...(ing.substitutes || []), ing.name])]; ing.ref = idea.to.id; ing.name = idea.to.name; ing.note = 'Lighter swap.'; } else { if (ing.qty != null) ing.qty = Math.round(ing.qty * idea.factor * 100) / 100; if (ing.qtyMax != null) ing.qtyMax = Math.round(ing.qtyMax * idea.factor * 100) / 100; ing.note = 'A quarter less, to lighten it up.'; } }
+      const { saveRecipe, uniqueId } = await import('../state.js');
+      copy.title = r.title + ' (lighter)'; copy.id = uniqueId(copy.title); copy.parentId = r.id; copy.source = 'user'; delete copy.favorite; delete copy.edited; copy.history = []; copy.status = 'testing';
+      copy.versions = [...(copy.versions || []), { label: 'lighter', date: today(), change: picks.map(i => ideas[i].text).join('; '), why: 'Make it lighter' }];
+      const saved = await saveRecipe(copy); toast('Lighter copy saved'); go('/recipe/' + encodeURIComponent(saved.id)); return;
+    }
     if (act === 'fav') {
       const favs = new Set(S.settings.favorites || []);
       if (r.favorite && !favs.has(r.id)) { toast('This is a house favorite in the featured collection.'); return; }

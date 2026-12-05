@@ -1,7 +1,7 @@
 // Tiny IndexedDB wrapper. Everything the user creates lives here, on their device.
 const DB_NAME = 'cooking-buddy';
-const DB_VERSION = 1;
-export const STORES = ['kv', 'recipes', 'photos', 'logs', 'cabinet', 'prices', 'people', 'equipment', 'shopping', 'receiptDict'];
+const DB_VERSION = 2;
+export const STORES = ['kv', 'recipes', 'photos', 'logs', 'cabinet', 'prices', 'people', 'equipment', 'shopping', 'receiptDict', 'eats', 'waste'];
 
 let dbp = null;
 function open() {

@@ -1,5 +1,5 @@
 // Live cooking dashboard: several dishes at once, many timers, step-by-step, on-the-fly changes, wrap-up.
-import { S, getRecipe, saveRecipe, saveLog, saveCabinetItem, deleteCabinetItem, myPots, newId, savePhoto, stockOf, ctx } from '../state.js';
+import { S, getRecipe, saveRecipe, saveLog, saveCabinetItem, deleteCabinetItem, myPots, saveEquipment, newId, savePhoto, stockOf, ctx } from '../state.js';
 import { db } from '../store.js';
 import { esc, icon, $, $$, openDialog, confirmDialog, toast, announce, starsInput, wireStars, today, addDays, resizeImage, promptDialog } from '../ui.js';
 import { fmtIngAmount } from './recipe.js';
@@ -370,7 +370,12 @@ async function wrapUp(main) {
           <label class="field"><span>Pot</span><select name="pot"><option value="">Pick a pot…</option>${pots.map(p => `<option value="${p.diameterIn || ''}">${esc(p.name)}${p.diameterIn ? ` (${p.diameterIn}" wide)` : ''}</option>`).join('')}<option value="custom">Other — I'll type the width</option></select></label>
           <label class="field"><span>Inside width (inches)</span><input type="number" inputmode="decimal" name="dia" step="0.25"></label>
           <label class="field"><span>Depth of the food (inches)</span><input type="number" inputmode="decimal" name="depth" step="0.25"></label>
-          <p class="small" id="ruler-out" aria-live="polite"></p></div></details>` : ''}
+          <p class="small" id="ruler-out" aria-live="polite"></p></div></details>
+        <details><summary class="small"><b>${icon('scale')} Or weigh the pot on a bathroom or kitchen scale</b></summary><div class="grid-2" style="margin-top:.5rem">
+          <label class="field"><span>Pot</span><select name="wpot"><option value="">Pick a pot…</option>${pots.map(p => `<option value="${esc(p.id)}" data-empty="${p.emptyLb || ''}">${esc(p.name)}${p.emptyLb ? ` (${p.emptyLb} lb empty)` : ''}</option>`).join('')}</select></label>
+          <label class="field"><span>Empty pot (lb) <span class="hint">weigh once, we'll remember it</span></span><input type="number" inputmode="decimal" name="emptyLb" step="0.1"></label>
+          <label class="field"><span>Pot with food (lb)</span><input type="number" inputmode="decimal" name="fullLb" step="0.1"></label>
+          <p class="small" id="weigh-out" aria-live="polite"></p></div><p class="tiny muted">Tip: weigh yourself, then weigh yourself holding the pot — the difference is the pot.</p></details>` : ''}
       </fieldset>
       <fieldset class="stack-sm"><legend>Put it away</legend>
         <div class="grid-2"><label class="field"><span>Portions into the freezer</span><input type="number" inputmode="numeric" name="freezer" min="0" value=""></label>
@@ -403,6 +408,17 @@ async function wrapUp(main) {
         const qt = potQuarts(dia, dep);
         if (qt && f.querySelector('#ruler-out')) { const sv = Math.floor(qt * 32 / servingFlOz); f.querySelector('#ruler-out').textContent = `≈ ${fmtNum(Math.round(qt * 10) / 10)} quarts ≈ ${sv} servings of ${servingFlOz} fl oz`; if (!f.servings.value) f.servings.placeholder = sv; dlg._data.ruler = { qt, sv }; }
       };
+      const weigh = () => {
+        const food = parseFloat(f.fullLb?.value) - parseFloat(f.emptyLb?.value);
+        const out = f.querySelector('#weigh-out'); if (!out) return;
+        if (!(food > 0)) { out.textContent = ''; dlg._data.weigh = null; return; }
+        const qt = food / 2.09, sv = Math.floor(qt * 32 / servingFlOz);
+        out.textContent = `≈ ${fmtNum(Math.round(food * 10) / 10)} lb of food ≈ ${fmtNum(Math.round(qt * 10) / 10)} quarts ≈ ${sv} servings of ${servingFlOz} fl oz`;
+        if (!f.servings.value) f.servings.placeholder = sv;
+        dlg._data.weigh = { qt, sv, potId: f.wpot.value || null, emptyLb: parseFloat(f.emptyLb.value) };
+      };
+      f.wpot && f.wpot.addEventListener('change', () => { const o = f.wpot.selectedOptions[0]; if (o && o.dataset.empty) f.emptyLb.value = o.dataset.empty; weigh(); });
+      f.emptyLb && f.emptyLb.addEventListener('input', weigh); f.fullLb && f.fullLb.addEventListener('input', weigh);
       f.pot && f.pot.addEventListener('change', () => { if (f.pot.value && f.pot.value !== 'custom') f.dia.value = f.pot.value; calc(); });
       f.dia && f.dia.addEventListener('input', calc); f.depth && f.depth.addEventListener('input', calc);
       f.servings.addEventListener('input', () => { const s = +f.servings.value; if (s > 0 && !f.freezer.value) f.freezer.placeholder = Math.max(0, s - 2); });
@@ -414,8 +430,10 @@ async function wrapUp(main) {
   let servings = parseFloat(fd.get('servings'));
   let measured = servings > 0;
   let yieldQt = null;
-  if (!measured && extra.ruler) { servings = extra.ruler.sv; yieldQt = extra.ruler.qt; measured = true; }
-  else if (extra.ruler) yieldQt = extra.ruler.qt;
+  const est = extra.weigh || extra.ruler;
+  if (!measured && est) { servings = est.sv; yieldQt = est.qt; measured = true; }
+  else if (est) yieldQt = est.qt;
+  if (extra.weigh?.potId && extra.weigh.emptyLb > 0) { const k = S.kitchen.find(x => x.id === extra.weigh.potId); if (k && k.emptyLb !== extra.weigh.emptyLb) await saveEquipment({ ...k, emptyLb: extra.weigh.emptyLb }); }
   if (measured && !yieldQt && servingFlOz) yieldQt = servings * servingFlOz / 32;
   // ratings
   const ratings = [];
@@ -434,7 +452,7 @@ async function wrapUp(main) {
   if (changes.length && apply !== 'log' || (measured && d.scale === 1)) {
     const upd = structuredClone(r);
     if (changes.length && apply !== 'log') applyChanges(upd, d);
-    if (measured && d.scale === 1) { upd.servings = Math.round(servings); upd.yield = { qty: Math.round(yieldQt * 10) / 10, qtyMax: null, unit: 'qt', confidence: 'confirmed', method: extra.ruler ? 'ruler' : 'counted' }; }
+    if (measured && d.scale === 1) { upd.servings = Math.round(servings); upd.yield = { qty: Math.round(yieldQt * 10) / 10, qtyMax: null, unit: 'qt', confidence: 'confirmed', method: extra.weigh ? 'weighed' : extra.ruler ? 'ruler' : 'counted' }; }
     if (changes.length && apply !== 'log') upd.versions = [...(upd.versions || []), { label: 'v' + ((upd.versions || []).length + 1), date: today(), change: changes.map(x => x.text).join('; '), why: 'Logged while cooking' }];
     if (upd.inProgress) upd.inProgress = false;
     if (apply === 'new') { const { copyRecipe } = await import('../state.js'); const copy = await copyRecipe(r.id, `${r.title} (new version)`); Object.assign(upd, { id: copy.id, title: copy.title, source: 'user', parentId: r.id }); }

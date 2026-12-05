@@ -1,6 +1,6 @@
 import { S, on, feature } from '../state.js';
 import { esc, icon, openDialog, $ } from '../ui.js';
-import { searchRecipes, loadFilters, saveFilters, activeFilterCount, DEFAULT_FILTERS, hasCabinet } from '../logic.js';
+import { searchRecipes, loadFilters, saveFilters, activeFilterCount, DEFAULT_FILTERS, hasCabinet, DIETS } from '../logic.js';
 import { recipeCard, hydratePhotos, CATEGORIES, METHODS, STATUSES, emptyState, setTopActions } from './common.js';
 
 const ALLERGENS = [['milk', 'Dairy'], ['egg', 'Egg'], ['wheat', 'Wheat / gluten'], ['soy', 'Soy'], ['fish', 'Fish'], ['shellfish', 'Shellfish'], ['peanut', 'Peanut'], ['treenut', 'Tree nut'], ['sesame', 'Sesame']];
@@ -77,6 +77,7 @@ async function filterDialog(f) {
         ${num('kcalMax', 'Calories', f.kcalMax, 'at most')}${num('proteinMin', 'Protein (g)', f.proteinMin, 'at least')}
         ${num('fiberMin', 'Fiber (g)', f.fiberMin, 'at least')}${num('sugarMax', 'Sugar (g)', f.sugarMax, 'at most')}
         ${num('sodiumMax', 'Sodium (mg)', f.sodiumMax, 'at most')}${feature('cost') ? num('costMax', 'Cost ($)', f.costMax, 'at most') : ''}</div></fieldset>` : ''}
+      <fieldset><legend>Diet</legend>${chk('diets', DIETS, f.diets || [])}<p class="tiny muted">Worked out from the ingredients. Always check labels.</p></fieldset>
       <fieldset><legend>Leave out allergens</legend>${chk('allergens', ALLERGENS, f.allergens)}<p class="tiny muted">Based on common ingredients. Always check labels.</p></fieldset>
       <fieldset><legend>More</legend>
         <label class="check"><input type="checkbox" name="hidAvoid" ${f.hidAvoid ? 'checked' : ''}><span>Hide recipes with my "avoid" ingredients</span></label>
@@ -89,7 +90,7 @@ async function filterDialog(f) {
   if (r.value === 'reset') { Object.assign(f, { ...DEFAULT_FILTERS, sort: f.sort, q: f.q }); return; }
   if (r.value !== 'ok') return;
   const fd = new FormData(r.form);
-  for (const k of ['category', 'method', 'status', 'allergens']) f[k] = fd.getAll(k);
+  for (const k of ['category', 'method', 'status', 'allergens', 'diets']) f[k] = fd.getAll(k);
   for (const k of ['gooMin', 'gooMax', 'heatMax']) f[k] = +fd.get(k);
   if (f.gooMin > f.gooMax) [f.gooMin, f.gooMax] = [f.gooMax, f.gooMin];
   for (const k of ['kcalMax', 'proteinMin', 'fiberMin', 'sugarMax', 'sodiumMax', 'costMax']) { const v = fd.get(k); f[k] = v == null || v === '' ? null : +v; }

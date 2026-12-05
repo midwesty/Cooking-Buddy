@@ -1,5 +1,5 @@
 // Batch Day planner: pick a few recipes, see shared ingredients, pots, containers, freezer space and one shopping list.
-import { S, on, getRecipe, myPots, stockOf, saveShop, catalogEquipment } from '../state.js';
+import { S, on, getRecipe, myPots, stockOf, saveShop, deleteShop, catalogEquipment } from '../state.js';
 import { getSession, setSession } from '../cooking.js';
 import { esc, icon, $, openDialog, toast, today, confirmDialog } from '../ui.js';
 import { calcFor, hasCabinet, makeability, needToBuy, haveFor } from '../logic.js';
@@ -101,7 +101,20 @@ export async function render(main) {
   main.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     let plan = loadPlan();
-    if (b.dataset.remove) { savePlan(plan.filter(p => p.id !== b.dataset.remove)); draw(); return; }
+    if (b.dataset.remove) {
+      const id = b.dataset.remove, r = getRecipe(id);
+      savePlan(plan.filter(p => p.id !== id));
+      // take this dish's items back off the shopping list (only ones not yet bought)
+      let gone = 0;
+      for (const it of S.shopping.filter(x => !x.checked && (x.by || []).some(y => y.recipeId === id))) {
+        const by = it.by.filter(y => y.recipeId !== id);
+        if (!by.length && !it.manual) { await deleteShop(it.id); gone++; }
+        else { const mine = by.map(y => y.amt); const keep = it.manual ? (it.amounts || []).filter(x => !it.by.some(y => y.recipeId === id && y.amt === x)) : mine; await saveShop({ ...it, by, from: [...new Set(by.map(y => y.title))], amounts: (it.manual ? keep : mine).filter(Boolean) }); }
+      }
+      draw();
+      toast(`Removed ${r?.title || 'that dish'}${gone ? ` and ${gone} item${gone > 1 ? 's' : ''} from your list` : ''}`);
+      return;
+    }
     if (b.dataset.add != null) {
       const list = [...S.recipes.values()].filter(r => !plan.some(p => p.id === r.id)).sort((a, b) => a.title.localeCompare(b.title));
       const res = await openDialog({ title: 'Add to Batch Day', body: `<div class="stack-sm">${list.map(r => `<label class="check"><input type="checkbox" name="id" value="${esc(r.id)}"><span>${esc(r.title)} <span class="muted small">${esc(r.method)}</span></span></label>`).join('')}</div>`, foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Add</button>` });
@@ -118,8 +131,14 @@ export async function render(main) {
           if (!needToBuy(ing)) continue;
           const amt = fmtIngAmount(ing, scale);
           const ex = S.shopping.find(s => s.ref && s.ref === ing.ref && !s.checked);
-          if (ex) { ex.from = [...new Set([...(ex.from || []), r.title])]; ex.amounts = [...(ex.amounts || []), amt].filter(Boolean); await saveShop(ex); }
-          else { await saveShop({ name: S.catalog.byId.get(ing.ref)?.name || ing.name, ref: ing.ref, from: [r.title], amounts: amt ? [amt] : [], checked: false, added: today() }); n++; }
+          if (ex) {
+            const by = ex.by || [];
+            if (!ex.by) ex.manual = true; // was on the list before the plan touched it
+            if (by.some(x => x.recipeId === r.id && x.ingId === ing.id)) continue; // already on the list for this dish
+            ex.by = [...by, { recipeId: r.id, ingId: ing.id, title: r.title, amt }];
+            ex.from = [...new Set([...(ex.from || []), r.title])]; ex.amounts = [...(ex.amounts || []), amt].filter(Boolean); await saveShop(ex);
+          }
+          else { await saveShop({ name: S.catalog.byId.get(ing.ref)?.name || ing.name, ref: ing.ref, from: [r.title], amounts: amt ? [amt] : [], by: [{ recipeId: r.id, ingId: ing.id, title: r.title, amt }], checked: false, added: today() }); n++; }
         }
       }
       toast(`Shopping list updated (${n} new item${n === 1 ? '' : 's'})`, { action: 'View', onAction: () => go('/shop') });

@@ -8,7 +8,7 @@ export const DEFAULT_SETTINGS = {
   detail: 'home', units: 'us', calorieTarget: 400, servingFlOz: 15, avoid: [], avoidAllergens: [],
   features: { nutrition: null, cost: null, quantities: null, yieldPrompt: null },
   readAloud: false, handsFree: false, keepAwake: true, timerSound: true, vibrate: true, timerWarn: 60, iosShortcut: false, shortcutName: 'Cooking Buddy Timer',
-  onboarded: false, authorMode: false, householdName: '', stores: [], lastBackup: null, favorites: []
+  onboarded: false, authorMode: false, householdName: '', stores: [], lastBackup: null, favorites: [], takeoutPrice: 12, aisleOrder: {}, shopStore: ''
 };
 
 // What each detail level turns on (null in settings.features means "follow the level")
@@ -22,7 +22,7 @@ const listeners = new Set();
 export const S = {
   aisles: [], catalog: null, equipmentCatalog: [], safety: null, collection: null,
   featured: [], userRecipes: [], recipes: new Map(),
-  logs: [], cabinet: [], prices: [], people: [], kitchen: [], shopping: [], receiptDict: [],
+  logs: [], cabinet: [], prices: [], people: [], kitchen: [], shopping: [], receiptDict: [], eats: [], waste: [],
   settings: { ...DEFAULT_SETTINGS },
   photoURLs: new Map()
 };
@@ -41,10 +41,10 @@ export async function load() {
   S.safety = safety;
   S.collection = rec.collection;
   S.featured = rec.recipes;
-  const [userRecipes, logs, cabinet, prices, people, kitchen, shopping, dict, settings] = await Promise.all([
-    db.all('recipes'), db.all('logs'), db.all('cabinet'), db.all('prices'), db.all('people'), db.all('equipment'), db.all('shopping'), db.all('receiptDict'), db.getKV('settings')
+  const [userRecipes, logs, cabinet, prices, people, kitchen, shopping, dict, settings, eats, waste] = await Promise.all([
+    db.all('recipes'), db.all('logs'), db.all('cabinet'), db.all('prices'), db.all('people'), db.all('equipment'), db.all('shopping'), db.all('receiptDict'), db.getKV('settings'), db.all('eats'), db.all('waste')
   ]);
-  Object.assign(S, { userRecipes, logs, cabinet, prices, people, kitchen, shopping, receiptDict: dict });
+  Object.assign(S, { userRecipes, logs, cabinet, prices, people, kitchen, shopping, receiptDict: dict, eats, waste });
   S.settings = { ...DEFAULT_SETTINGS, ...(settings || {}), features: { ...DEFAULT_SETTINGS.features, ...((settings || {}).features || {}) } };
   rebuildRecipes();
   applySettings();
@@ -255,7 +255,7 @@ export async function loadStarterKitchen() {
 
 // ---------- backup ----------
 export async function exportAll({ photos = false } = {}) {
-  const out = { app: 'cooking-buddy', schema: 2, type: 'backup', exported: new Date().toISOString(), settings: S.settings, recipes: S.userRecipes, logs: S.logs, cabinet: S.cabinet, prices: S.prices, people: S.people, equipment: S.kitchen, shopping: S.shopping, receiptDict: S.receiptDict };
+  const out = { app: 'cooking-buddy', schema: 2, type: 'backup', exported: new Date().toISOString(), settings: S.settings, recipes: S.userRecipes, logs: S.logs, cabinet: S.cabinet, prices: S.prices, people: S.people, equipment: S.kitchen, shopping: S.shopping, receiptDict: S.receiptDict, eats: S.eats, waste: S.waste };
   if (photos) {
     const all = await db.all('photos');
     out.photos = await Promise.all(all.map(async p => ({ id: p.id, data: await blobToDataURL(p.blob) })));
@@ -263,7 +263,7 @@ export async function exportAll({ photos = false } = {}) {
   return out;
 }
 export async function importBackup(data, { merge = true } = {}) {
-  const map = { recipes: 'recipes', logs: 'logs', cabinet: 'cabinet', prices: 'prices', people: 'people', equipment: 'equipment', shopping: 'shopping', receiptDict: 'receiptDict' };
+  const map = { recipes: 'recipes', logs: 'logs', cabinet: 'cabinet', prices: 'prices', people: 'people', equipment: 'equipment', shopping: 'shopping', receiptDict: 'receiptDict', eats: 'eats', waste: 'waste' };
   for (const [k, store] of Object.entries(map)) {
     if (!Array.isArray(data[k])) continue;
     if (!merge) await db.clear(store);
@@ -275,4 +275,25 @@ export async function importBackup(data, { merge = true } = {}) {
   emit('all');
 }
 export function blobToDataURL(blob) { return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(blob); }); }
+// ---------- eating & waste logs (power savings, waste and daily nutrition) ----------
+export async function logEat({ recipeId = null, name = '', portions = 1, date = today(), source = 'cabinet', costPerServing = null }) {
+  const e = { id: newId('e'), recipeId, name, portions, date, source, costPerServing, at: Date.now() };
+  await db.put('eats', e); S.eats.push(e); emit('eats'); return e;
+}
+export async function deleteEat(id) { await db.del('eats', id); S.eats = S.eats.filter(e => e.id !== id); emit('eats'); }
+// Eat one (or more) portions from a cabinet meal
+export async function eatPortion(item, n = 1) {
+  const left = (item.portions || 1) - n;
+  if (left <= 0) await deleteCabinetItem(item.id); else await saveCabinetItem({ ...item, portions: left });
+  await logEat({ recipeId: item.recipeId || null, name: item.name, portions: n, source: item.zone });
+  return left;
+}
+export async function tossItem(item, { portions = null, reason = '', cost = null } = {}) {
+  const w = { id: newId('w'), date: today(), name: item.name, ref: item.ref || null, recipeId: item.recipeId || null, zone: item.zone, portions: portions ?? item.portions ?? null, reason, cost, at: Date.now() };
+  await db.put('waste', w); S.waste.push(w);
+  if (item.recipeId && portions && item.portions > portions) await saveCabinetItem({ ...item, portions: item.portions - portions });
+  else await deleteCabinetItem(item.id);
+  emit('waste'); return w;
+}
+export async function deleteWaste(id) { await db.del('waste', id); S.waste = S.waste.filter(w => w.id !== id); emit('waste'); }
 export { newId };

@@ -408,3 +408,49 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 dialog { max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-x: hidden; }
 dialog .dlg-body { overflow-wrap: anywhere; }
 .checklist li.just-added { background: var(--ok-soft); border-radius: var(--radius-sm); transition: background 1.5s; }
+
+/* ---------- Nutrition facts label ---------- */
+.nflabel { border: 2px solid var(--text); padding: .4rem .6rem; max-width: 360px; font-family: var(--font-body); background: var(--surface); }
+.nflabel .nf-title { font-weight: 900; font-size: 1.6rem; line-height: 1.1; border-bottom: 1px solid var(--text); padding-bottom: .15rem; }
+.nflabel .nf-serv { font-size: .9rem; padding: .2rem 0; border-bottom: 8px solid var(--text); }
+.nflabel .nf-cal { display: flex; justify-content: space-between; align-items: baseline; font-weight: 900; font-size: 1.3rem; border-bottom: 4px solid var(--text); padding: .15rem 0; }
+.nflabel .nf-cal b { font-size: 1.9rem; }
+.nflabel table { width: 100%; border-collapse: collapse; }
+.nflabel thead th { font-size: .75rem; text-align: right; font-weight: 700; padding: .15rem 0; border-bottom: 1px solid var(--text); }
+.nflabel tbody th { text-align: left; font-weight: 800; padding: .25rem 0; border-bottom: 1px solid var(--border-strong); }
+.nflabel tbody th .nv { font-weight: 400; }
+.nflabel tbody tr.indent th { padding-left: 1rem; font-weight: 400; }
+.nflabel tbody td { text-align: right; font-weight: 800; border-bottom: 1px solid var(--border-strong); }
+.nflabel .nf-foot { font-size: .72rem; padding-top: .25rem; border-top: 4px solid var(--text); margin-top: .15rem; }
+
+/* ---------- stats bars ---------- */
+table.bars { width: 100%; border-collapse: collapse; }
+table.bars th { text-align: left; font-weight: 500; white-space: nowrap; padding: .2rem .6rem .2rem 0; width: 1%; font-size: .9rem; }
+table.bars td { padding: .2rem 0; display: flex; align-items: center; gap: .4rem; }
+table.bars .bar { display: inline-block; height: 14px; min-width: 2px; background: var(--accent); border-radius: 4px; }
+table.bars .bv { font-variant-numeric: tabular-nums; font-size: .9rem; }
+.listening { outline: 3px solid var(--accent); animation: pulse-slow 1s infinite; }
+@media (prefers-reduced-motion: reduce) { .listening { animation: none; } }
+
+/* ---------- printed cookbook + labels ---------- */
+.pr-book, .pr-labels { display: none; }
+.pr-recipe h2 { font-size: 1.5rem; margin: 0 0 .2rem; }
+.pr-tag { font-style: italic; margin: 0 0 .25rem; }
+.pr-meta { font-size: .85rem; margin: 0 0 .6rem; }
+.pr-cols { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.25rem; }
+.pr-cols h3 { font-size: 1rem; margin: 0 0 .25rem; text-transform: uppercase; letter-spacing: .04em; }
+.pr-cols ul, .pr-cols ol { margin: 0; padding-left: 1.1rem; }
+.pr-cols li { margin-bottom: .25rem; }
+.pr-labels { grid-template-columns: repeat(2, 1fr); gap: 0; }
+.pr-label { border: 1px dashed #000; padding: .5rem .6rem; display: flex; flex-direction: column; gap: .1rem; break-inside: avoid; font-size: 11pt; min-height: 1.6in; }
+.pr-label b { font-size: 14pt; }
+.pr-label .pr-small { font-size: 9pt; }
+@media print {
+  .pr-book, .pr-labels { display: block; }
+  .pr-labels { display: grid; }
+  .pr-cover { page-break-after: always; text-align: center; padding-top: 2in; }
+  .pr-cover h1 { font-size: 28pt; }
+  .pr-toc { text-align: left; display: inline-block; columns: 2; font-size: 10pt; }
+  .pr-recipe { page-break-before: always; font-size: 11pt; }
+  .cookbar { display: none !important; }
+}

@@ -64,6 +64,25 @@ export function nutritionTable(c, { perServing = true, level = 'full' } = {}) {
   return `<table class="nutri"><caption class="sr-only">Nutrition ${perServing && c.perServing ? 'per serving' : 'for the whole batch'}</caption><tbody>${rows}</tbody></table>`;
 }
 
+// Food-package style label. Daily values: FDA reference amounts for adults.
+const DV = { fat: 78, satFat: 20, carbs: 275, fiber: 28, sodium: 2300, protein: 50 };
+export function nutritionLabel(c, { perServing = true, level = 'full', servingText = '' } = {}) {
+  const per = perServing && c.perServing;
+  const src = per ? c.perServing : c.batch;
+  const keys = level === 'basic' ? ['protein'] : level === 'key' ? ['fat', 'carbs', 'fiber', 'sugar', 'sodium', 'protein'] : ['fat', 'satFat', 'sodium', 'carbs', 'fiber', 'sugar', 'protein'];
+  const order = ['fat', 'satFat', 'sodium', 'carbs', 'fiber', 'sugar', 'protein'];
+  const N = Object.fromEntries(NUTRIENTS.map(n => [n.key, n]));
+  const pct = k => { if (!per || !DV[k]) return ''; const v = (src.lo[k] + src.hi[k]) / 2; return Math.round(v / DV[k] * 100) + '%'; };
+  let rows = '';
+  for (const k of order) if (keys.includes(k)) rows += `<tr class="${N[k].indent ? 'indent' : ''}"><th scope="row">${N[k].label} <span class="nv">${fmtNR(src.lo[k], src.hi[k], k)}${N[k].unit}</span></th><td>${pct(k)}</td></tr>`;
+  return `<div class="nflabel" role="group" aria-label="Nutrition facts">
+    <div class="nf-title">Nutrition Facts</div>
+    <div class="nf-serv">${per ? `Per serving${servingText ? ' (' + esc(servingText) + ')' : ''}` : 'Whole batch'}</div>
+    <div class="nf-cal"><span>Calories</span><b>${fmtNR(src.lo.kcal, src.hi.kcal, 'kcal')}</b></div>
+    <table><caption class="sr-only">Nutrients ${per ? 'per serving' : 'for the whole batch'}</caption><thead><tr><th scope="col"><span class="sr-only">Nutrient</span></th><th scope="col">${per ? '% Daily Value*' : ''}</th></tr></thead><tbody>${rows}</tbody></table>
+    ${per ? '<div class="nf-foot">*Based on a 2,000-calorie daily diet.</div>' : ''}</div>`;
+}
+
 export function emptyState(ic, title, text, action = '') {
   return `<div class="empty">${icon(ic)}<h2>${esc(title)}</h2><p>${esc(text)}</p>${action}</div>`;
 }
