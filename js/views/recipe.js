@@ -6,7 +6,7 @@ import { fmtRange, unitLabel, displayQty, fmtMoney, normUnit, convert, VOLUME_ML
 import { statusChip, hydratePhotos, nutritionTable, CATEGORIES, METHODS, label, heatLabel, setTopActions } from './common.js';
 import { go } from '../app.js';
 
-const GROUP_LABEL = { protein: 'Protein', base: 'Base', veg: 'Vegetables', liquid: 'Liquid', spice: 'Seasoning', finish: 'To finish', topping: 'Toppings (per bowl)' };
+const GROUP_LABEL = { protein: 'Protein', base: 'Base', veg: 'Vegetables', liquid: 'Liquid', spice: 'Seasoning', finish: 'To finish', topping: 'Toppings' };
 const GROUP_ORDER = ['protein', 'base', 'veg', 'liquid', 'spice', 'finish', 'topping'];
 const view = { scale: 1, perServing: true };
 
@@ -32,6 +32,7 @@ export async function render(main, [id]) {
   };
   if (view.id !== id) { view.id = id; view.scale = 1; view.perServing = true; }
   draw();
+  wire(main);
   return on(w => { if (['recipes', 'logs', 'cabinet', 'prices', 'settings', 'kitchen', 'people'].includes(w)) { const y = scrollY; draw(); scrollTo(0, y); } });
 }
 
@@ -197,10 +198,7 @@ function paint(main, r) {
   </article>`;
 
   hydratePhotos(main);
-  wire(main, r, c);
-}
-
-function wire(main, r, c) {
+  view.r = r;
   main.querySelector('#add-photo').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
     const blob = await resizeImage(f);
@@ -209,9 +207,14 @@ function wire(main, r, c) {
     await saveRecipe({ ...r, photos: [...(r.photos || []), pid] });
     toast('Photo added');
   });
+}
+
+// Attached ONCE per visit (paint() re-renders the content many times).
+function wire(main) {
   main.addEventListener('click', async e => {
     const t = e.target.closest('button, [data-thumb]');
     if (!t) return;
+    const r = view.r; if (!r) return;
     if (t.dataset.thumb) {
       $$('.thumbs button', main).forEach(b => b.setAttribute('aria-pressed', String(b === t)));
       const img = $('#hero-photo img', main); img.dataset.photo = t.dataset.thumb; hydratePhotos($('#hero-photo', main));

@@ -62,7 +62,7 @@ export async function render(main, [zone]) {
     const d = daysUntil(c.useBy);
     const lvl = c.level || 'have';
     return `<div class="citem"><div class="name"><b>${esc(c.name)}</b><small>${zone === 'all' ? esc(zoneName(c.zone)) : ''}${c.qty != null ? `${zone === 'all' ? ' · ' : ''}${fmtNum(c.qty)} ${esc(c.unit && c.unit !== 'whole' ? c.unit : '')}` : ''}${c.useBy ? ` · use ${relDays(c.useBy)}` : ''}${c.note ? ' · ' + esc(c.note) : ''}</small>${d != null && d < 0 ? ' <span class="chip danger">expired</span>' : ''}</div>
-      ${precise && c.qty != null ? '' : `<div class="level" role="group" aria-label="How much ${esc(c.name)}">${['have', 'low', 'out'].map(l => `<button class="${l}" aria-pressed="${lvl === l}" data-level="${l}" data-id="${esc(c.id)}">${l === 'have' ? 'Have' : l === 'low' ? 'Low' : 'Out'}</button>`).join('')}</div>`}
+      ${`<div class="level" role="group" aria-label="How much ${esc(c.name)}">${['have', 'low', 'out'].map(l => `<button class="${l}" aria-pressed="${lvl === l}" data-level="${l}" data-id="${esc(c.id)}">${l === 'have' ? 'Have' : l === 'low' ? 'Low' : 'Out'}</button>`).join('')}</div>`}
       <button class="btn small ghost icon" data-edit="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button></div>`;
   };
   draw();

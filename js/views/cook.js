@@ -8,7 +8,7 @@ import { needsChecking } from '../calc.js';
 import { parseRange, normUnit, potQuarts, fmtNum, VOLUME_ML } from '../units.js';
 import { setTopActions } from './common.js';
 import { go } from '../app.js';
-import { getSession, setSession, persist, onCook, addTimer, timerAction, sortedTimers, stageOf, remaining, mmss, agoText, shortcutURL, miniSupported, openMini } from '../cooking.js';
+import { stopAlarm, getSession, setSession, persist, onCook, addTimer, timerAction, sortedTimers, stageOf, remaining, mmss, agoText, shortcutURL, miniSupported, openMini } from '../cooking.js';
 
 const UNITS = ['whole', 'tsp', 'tbsp', 'cup', 'fl oz', 'oz', 'lb', 'g', 'ml', 'l', 'qt', 'can', 'clove', 'stalk', 'bag', 'jar', 'packet', 'bunch', 'pinch'];
 const STOP = new Set(['powder', 'pepper', 'sauce', 'juice', 'oil', 'blend', 'mix', 'base', 'fresh', 'frozen', 'canned', 'dried', 'ground', 'yellow', 'green', 'white', 'black', 'red', 'chicken', 'cubes', 'flakes', 'paste', 'seasoned', 'instant', 'large', 'small']);
@@ -187,8 +187,11 @@ function wire(main) {
       case 'voice': return recog ? (stopVoice(), paint(main)) : startVoice(main);
       case 'finish': return wrapUp(main);
       case 'abandon': {
-        if (await confirmDialog('Stop cooking without saving?', `This clears ${session.recipes.length > 1 ? 'this dish' : 'the session'} without logging anything.`, { ok: 'Stop', danger: true })) {
+        const nT = session.timers.filter(t => t.recipeId === d.id).length;
+        if (await confirmDialog('Stop cooking without saving?', `This clears ${session.recipes.length > 1 ? 'this dish' : 'the session'}${nT ? ` and its ${nT === 1 ? 'timer' : nT + ' timers'}` : ''} without logging anything.`, { ok: 'Stop', danger: true })) {
           session.recipes.splice(session.active, 1); session.active = 0;
+          session.timers = session.timers.filter(t => t.recipeId !== d.id);
+          stopAlarm();
           if (!session.recipes.length) { if (!session.timers.length) setSession(null); else persist(); session = getSession(); go('/recipe/' + encodeURIComponent(r.id)); return; }
           persist(); paint(main);
         }
@@ -448,7 +451,8 @@ async function wrapUp(main) {
   for (const [k, v] of fd.entries()) if (k.startsWith('cab-') && v !== 'keep') { const it = S.cabinet.find(x => x.id === k.slice(4)); if (it) { if (v === 'out' && it.qty == null && it.level) await saveCabinetItem({ ...it, level: 'out' }); else if (v === 'out') await deleteCabinetItem(it.id); else await saveCabinetItem({ ...it, level: 'low' }); } }
   // done with this dish
   session.recipes.splice(session.active, 1);
-  session.timers = session.timers.filter(t => t.recipeId !== d.id || t.state === 'running');
+  session.timers = session.timers.filter(t => t.recipeId !== d.id);
+  stopAlarm();
   session.active = 0;
   if (!session.recipes.length && !session.timers.length) { setSession(null); session = null; }
   else persist();

@@ -82,11 +82,11 @@ export async function render(main) {
   main.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     const act = b.dataset.act;
-    if (b.dataset.unhide) { await resetRecipe(b.dataset.unhide); toast('Recipe is back'); render(main); return; }
+    if (b.dataset.unhide) { await resetRecipe(b.dataset.unhide); toast('Recipe is back'); (await import('../app.js')).route(); return; }
     if (act === 'backup') {
       const data = await exportAll({ photos: $('#withPhotos', main).checked });
       const how = await shareFile(`cooking-buddy-backup-${today()}.json`, JSON.stringify(data));
-      if (how !== 'cancelled') { await saveSettings({ lastBackup: new Date().toISOString() }); toast('Backup saved'); render(main); }
+      if (how !== 'cancelled') { await saveSettings({ lastBackup: new Date().toISOString() }); toast('Backup saved'); (await import('../app.js')).route(); }
     }
     if (act === 'share-recipes') {
       const r = await openDialog({ title: 'Share recipes', body: mine.map(x => `<label class="check"><input type="checkbox" name="id" value="${esc(x.id)}" checked><span>${esc(x.title)}</span></label>`).join(''), foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Share</button>` });

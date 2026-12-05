@@ -5261,6 +5261,1526 @@
    "created": "2026-11-20",
    "updated": "2026-12-03",
    "favorite": true
+  },
+  {
+   "schema": 2,
+   "id": "flexible-meat-and-bean-chili",
+   "title": "Flexible Meat-and-Bean Chili",
+   "tagline": "The everyday chili formula: same structure, whatever meat you have.",
+   "description": "A pound of any ground meat, at least a can of black beans and about a can of diced tomatoes per pound, plus onion and chili spices. Turkey or chicken is the household default; beef, pork or a mix all work. Swap the tomatoes for chunky picante sauce for a quick shortcut.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "chili",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "stovetop pot",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 4,
+   "heat": 2,
+   "tableHeat": [
+    "jalapeño",
+    "hot sauce"
+   ],
+   "flavorTags": [
+    "chili",
+    "flexible",
+    "tomato",
+    "beans"
+   ],
+   "dietTags": [],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "ground-turkey",
+     "name": "ground turkey (or any ground meat)",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "Ground meat of choice; default 1 lb; scale beans and tomato to meat",
+     "substitutes": [
+      "ground turkey",
+      "ground chicken",
+      "ground beef",
+      "ground pork",
+      "ground beef and pork blend"
+     ]
+    },
+    {
+     "id": "i2",
+     "ref": "black-beans",
+     "name": "black beans",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "at least one can; can size not recorded",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "diced-tomatoes",
+     "name": "diced tomatoes",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "Usually ~1 can diced tomatoes per 1 lb meat; omit if substituting picante sauce",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "medium, used in December 2025 variation",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "salsa",
+     "name": "chunky picante sauce",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "substituted for tomatoes in December 2025 variation; actual amount unknown",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "chili-powder",
+     "name": "chili powder",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "to taste; historical 2023 assistant draft used ¼ cup for 2 lb ground beef",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "to taste; 2023 draft suggested 1 tbsp for 2 lb meat",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "tomato-paste",
+     "name": "tomato paste",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "oz",
+     "prep": "",
+     "group": "base",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "optional thickener",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "kidney-beans",
+     "name": "kidney beans",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "base",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "optional with or instead of black beans; drained",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "pinto-beans",
+     "name": "pinto beans",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "base",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "optional with or instead of black beans; drained",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "jalapeno",
+     "name": "jalapeno pepper",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "optional",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Brown the ground meat in a pot, breaking it up.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Add the onion and cook until soft, then the beans and tomatoes (or picante sauce). Season with chili powder and cumin to taste.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Simmer until thick and the flavors come together. Taste, adjust, and portion.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "",
+    "container": "",
+    "thaw": "Thaw in the fridge overnight.",
+    "reheat": "Reheat until steaming hot all the way through (165°F).",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [
+    {
+     "name": "Ground turkey chili",
+     "change": "Use 1 lb ground turkey per basic batch; retain same bean and tomato ratios. User currently usually cooks with chicken/turkey.",
+     "tested": false
+    },
+    {
+     "name": "Ground beef chili",
+     "change": "Substitute ground beef 1:1 by weight; drain fat as needed. Historical assistant proposal: 2 lb beef, 2 cans kidney beans, 1 can black, 1 can pinto, 2 cans tomatoes, ¼ cup chili powder, 1 tbsp cumin, 2–3 jalapeños, but was not confirmed cooked.",
+     "tested": false
+    },
+    {
+     "name": "Beef and pork mix (historical plan)",
+     "change": "October 2026 user contemplated 2.33 lb total, ~60% beef/40% pork, 2 cans beans, 2 cans diced tomatoes and chili sauce (amount unknown); not verified cooked.",
+     "tested": false
+    },
+    {
+     "name": "Picante sauce variation",
+     "change": "Replace canned diced tomatoes with chunky picante sauce; medium yellow onion. Documented December 2025 variation.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "personal standard",
+     "change": "One pound ground meat, at least one can black beans, about one can diced tomatoes per pound, onions and seasoning flexible",
+     "why": "User-described regular practice; meat is interchangeable."
+    },
+    {
+     "label": "2023 assistant draft archived into variations",
+     "change": "A separate beef chili proposal is merged as an optional variant, not a user-tested standalone recipe",
+     "why": "Avoid duplicating recipes by meat type."
+    },
+    {
+     "label": "October 2026 planned beef/pork version",
+     "change": "Historical 2.33-lb mixed-meat concept preserved in variations; not confirmed cooked",
+     "why": "Keep historical information without pretending a separate finalized dish exists."
+    }
+   ],
+   "estimates": {
+    "costNote": "",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-flexible-meat-and-bean-chili-0",
+     "date": "2025-12-10",
+     "note": "Made with a medium yellow onion and chunky picante sauce instead of tomatoes.",
+     "ratings": []
+    }
+   ],
+   "notes": "",
+   "unknowns": [],
+   "photos": [],
+   "created": "2025-12-10",
+   "updated": "2026-12-05"
+  },
+  {
+   "schema": 2,
+   "id": "turkey-marinara-pasta",
+   "title": "Garlicky Turkey Marinara Pasta",
+   "tagline": "Spaghetti or rigatoni with a generous-garlic turkey sauce.",
+   "description": "The regular pasta night: 1–2 lb ground turkey simmered in about two jars of marinara with plenty of garlic, tossed with a pound of spaghetti — or rigatoni, which was a big hit in 2024.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "main",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "stovetop pot",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 3,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "Italian-inspired",
+    "garlic",
+    "tomato"
+   ],
+   "dietTags": [
+    "turkey"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "ground-turkey",
+     "name": "ground turkey (or any ground meat)",
+     "qty": 1,
+     "qtyMax": 2,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Usually 1–2 lb.",
+     "substitutes": [
+      "ground turkey",
+      "ground chicken",
+      "ground beef"
+     ]
+    },
+    {
+     "id": "i2",
+     "ref": "spaghetti",
+     "name": "spaghetti (or rigatoni)",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "1 lb spaghetti typical, or rigatoni for 2024 variation",
+     "substitutes": [
+      "rigatoni pasta",
+      "penne pasta"
+     ]
+    },
+    {
+     "id": "i3",
+     "ref": "marinara",
+     "name": "pasta sauce",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "jar",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "About two 24-oz jars.",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "minced-garlic-jar",
+     "name": "garlic",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "More than 1 tbsp — be generous.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Cook the pasta until just tender and drain.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Brown the turkey with plenty of garlic and your usual seasonings.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Stir in the marinara and simmer until it's as thick as you like.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Toss the sauce with the pasta (or serve it on top) and portion.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "",
+    "container": "",
+    "thaw": "Thaw in the fridge overnight.",
+    "reheat": "Reheat until steaming hot all the way through (165°F).",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [
+    {
+     "name": "2024 seasoned turkey rigatoni with marinara",
+     "change": "Use rigatoni instead of spaghetti, seasoned ground turkey and marinara; cook pasta and turkey, combine in one pot. Confirmed made December 18, 2024; user called it great and had substantial leftovers. Exact quantities and seasonings unknown.",
+     "tested": false
+    },
+    {
+     "name": "Use any ground meat",
+     "change": "Ground turkey is user standard, but other meat can replace it without creating a new recipe.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "2024 rigatoni",
+     "change": "Seasoned ground turkey + rigatoni + marinara; mixed together and enjoyed",
+     "why": "Confirmed cooked older meal now merged as pasta-format variation."
+    },
+    {
+     "label": "2026 regular spaghetti formula",
+     "change": "1–2 lb ground turkey, 1 lb spaghetti, approximately two sauce jars, generous garlic",
+     "why": "User described habitual formula December 1, 2026."
+    }
+   ],
+   "estimates": {
+    "costNote": "",
+    "note": ""
+   },
+   "history": [
+    {
+     "id": "seed-turkey-marinara-pasta-0",
+     "date": "2024-12-18",
+     "note": "Rigatoni version with seasoned turkey and marinara.",
+     "ratings": [
+      {
+       "who": "Mat",
+       "stars": null,
+       "comment": "Great — lots of leftovers."
+      }
+     ]
+    }
+   ],
+   "notes": "",
+   "unknowns": [],
+   "photos": [],
+   "created": "2024-12-18",
+   "updated": "2026-12-05"
+  },
+  {
+   "schema": 2,
+   "id": "chicken-cheese-bean-empanadas",
+   "title": "Chicken, Cheese & Bean Empanadas",
+   "tagline": "Leftover chicken tucked into a flaky crust.",
+   "description": "An idea for using up cooked chicken: mix it with cheese and beans, fold into pie-crust rounds and bake. Not made yet — amounts are suggestions.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "main",
+   "method": "oven",
+   "equipment": [
+    {
+     "name": "stovetop pot",
+     "sizeQt": null
+    }
+   ],
+   "status": "idea",
+   "servings": null,
+   "servingSize": {
+    "qty": null,
+    "unit": "serving"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 1,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "savory",
+    "hand pie"
+   ],
+   "dietTags": [],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "rotisserie-chicken",
+     "name": "cooked shredded chicken",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "oz",
+     "prep": "shredded",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "pie-crust",
+     "name": "pie crust",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Cut into 4–5 inch rounds.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "cheddar",
+     "name": "shredded cheese",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "oz",
+     "prep": "",
+     "group": "finish",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "black-beans",
+     "name": "beans",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Amount not recorded.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "egg",
+     "name": "egg",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "finish",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "egg wash, optional",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Mix cooked shredded chicken with cheese and beans.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Cut pie crust into circles approximately 4–5 inches wide, fill, fold and crimp.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Brush with beaten egg if desired.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Bake at 375°F about 20–25 minutes, checking for browned crust.",
+     "timerMin": 22
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "",
+    "container": "",
+    "thaw": "Thaw in the fridge overnight.",
+    "reheat": "Reheat until steaming hot all the way through (165°F).",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [],
+   "estimates": {
+    "costNote": "",
+    "note": ""
+   },
+   "history": [],
+   "notes": "",
+   "unknowns": [],
+   "photos": [],
+   "created": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
+   "schema": 2,
+   "id": "chicken-refried-beanballs",
+   "title": "Crispy Chicken & Refried Beanballs",
+   "tagline": "Shredded chicken and refried beans rolled into crisp panko bites.",
+   "description": "An original: refried beans and shredded chicken mixed with seasoning, rolled into balls, coated in panko and air fried. The concept is tried and true; the exact amounts, seasoning and air-fryer settings are a starting point to tweak on the next batch.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "snack",
+   "method": "air fryer",
+   "equipment": [
+    {
+     "name": "air fryer",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": null,
+    "unit": "serving"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 4,
+   "heat": 1,
+   "tableHeat": [],
+   "flavorTags": [
+    "savory",
+    "crispy",
+    "bean-forward",
+    "air fried"
+   ],
+   "dietTags": [
+    "chicken"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "refried-beans",
+     "name": "refried beans",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "16-oz can; amount from user concept, serving scale is proposed",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "rotisserie-chicken",
+     "name": "cooked shredded chicken",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "finely shredded; PROPOSED amount; fully cooked",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "panko",
+     "name": "panko breadcrumbs",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "topping",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED total for coating; use only what sticks",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED seasoning",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED seasoning; omit for non-Mexican flavor",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "smoked-paprika",
+     "name": "smoked paprika",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED seasoning",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "dehydrated-onion",
+     "name": "dried minced onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED seasoning",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "black-pepper",
+     "name": "black pepper",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED seasoning",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "salt",
+     "name": "salt",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "pinch",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "to taste; seasoned beans may already contain salt",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "egg",
+     "name": "egg",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "base",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED optional binder if the mixture will not hold together",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "olive-oil",
+     "name": "olive oil",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "finish",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED light coating for browning; oil spray equivalent",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Mix the shredded chicken (drained if wet) with the refried beans and the seasonings.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "If it's too soft to shape, chill it a bit. Test one small ball; add the egg only if it won't hold together.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Roll into bite-size balls, coat in panko, and lightly mist or brush with oil.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Air fry around 375°F for 10–14 minutes, turning halfway, until crisp and hot in the center. (Starting point — log what works.)",
+     "timerMin": 12
+    },
+    {
+     "id": "s5",
+     "text": "Serve with a dipping sauce. Note what you'd change for next time.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 3,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Divide into shallow portions and chill promptly; freeze what will not be eaten within 3–4 days.",
+    "container": "Shallow sealed food-safe container",
+    "thaw": "Thaw in refrigerator or reheat from frozen when appropriate.",
+    "reheat": "Reheat thoroughly to 165°F (74°C).",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [],
+   "versions": [
+    {
+     "label": "original user recipe (unquantified)",
+     "change": "Refried beans + shredded cooked chicken + seasoning; shape balls, coat with panko and air fry",
+     "why": "User recollection and ownership"
+    },
+    {
+     "label": "app trial v1 (assistant estimate)",
+     "change": "1 16-oz can beans, 1½ cups shredded chicken, up to 1 cup panko, garlic/cumin/paprika/onion/pepper; 375°F for 10–14 minutes to start",
+     "why": "User explicitly asked for seasonings and approximate recipe to tweak later"
+    }
+   ],
+   "estimates": {
+    "costNote": "",
+    "note": ""
+   },
+   "history": [],
+   "notes": "",
+   "unknowns": [],
+   "photos": [],
+   "created": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
+   "schema": 2,
+   "id": "cheesy-tomato-glazed-meatloaf",
+   "title": "Slow-Cooker Cheesy Tomato-Glazed Meatloaf",
+   "tagline": "A juicy two-pound loaf with cheese and a tangy tomato-mustard glaze.",
+   "description": "Two pounds of ground meat (turkey stays juicy in the slow cooker), eggs, breadcrumbs, tomato paste and Worcestershire, finished with melted cheese and a ketchup-mustard glaze. The core is from memory; measured amounts are a starting point.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "main",
+   "method": "slow cooker",
+   "equipment": [
+    {
+     "name": "slow cooker",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": null,
+    "unit": "serving"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 4,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "savory",
+    "tangy tomato",
+    "cheesy",
+    "comfort food"
+   ],
+   "dietTags": [
+    "ground meat flexible"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "ground-turkey",
+     "name": "ground turkey (or any ground meat)",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "ground turkey or another meat of choice; user-specified",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": [
+      "ground turkey",
+      "ground chicken",
+      "ground beef"
+     ]
+    },
+    {
+     "id": "i2",
+     "ref": "egg",
+     "name": "egg",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "user-specified binder",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "confirmed",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "breadcrumbs",
+     "name": "breadcrumbs",
+     "qty": 0.75,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED ¾ cup; user did not recall actual amount",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "tomato-paste",
+     "name": "tomato paste",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "oz",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED portion of paste for loaf; user recalls possibly a can or less TOTAL",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "worcestershire",
+     "name": "Worcestershire sauce",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED loaf portion; user recalls Worcestershire",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "yellow-mustard",
+     "name": "yellow mustard",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED loaf portion; could instead be reserved for glaze",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "dehydrated-onion",
+     "name": "dried minced onion",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED; moisten if needed",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "black-pepper",
+     "name": "black pepper",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "salt",
+     "name": "salt",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED; adjust for seasoned ingredients",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "oregano",
+     "name": "dried oregano",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED optional",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "cheddar",
+     "name": "shredded cheese",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "oz",
+     "prep": "",
+     "group": "topping",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED shredded topping; quantity/type not recalled",
+     "substitutes": []
+    },
+    {
+     "id": "i13",
+     "ref": "ketchup",
+     "name": "ketchup",
+     "qty": 0.25,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "topping",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED for topping, may use tomato paste plus water instead",
+     "substitutes": []
+    },
+    {
+     "id": "i14",
+     "ref": "yellow-mustard",
+     "name": "yellow mustard",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "topping",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED for glaze",
+     "substitutes": []
+    },
+    {
+     "id": "i15",
+     "ref": "worcestershire",
+     "name": "Worcestershire sauce",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "topping",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED for glaze",
+     "substitutes": []
+    },
+    {
+     "id": "i16",
+     "ref": "tomato-paste",
+     "name": "tomato paste",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "topping",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED topping alternative",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Gently mix the meat, eggs, breadcrumbs, the loaf portion of tomato paste and Worcestershire, and the seasonings. Don't overmix.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Shape a loaf and set it on a foil sling in the slow cooker so you can lift it out.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Cook on LOW about 5–7 hours or HIGH about 3–4. Go by temperature, not time: 165°F in the center for turkey or chicken, 160°F for beef or pork.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Near the end, top with cheese and the ketchup-mustard-Worcestershire glaze. Cover until melted.",
+     "timerMin": null
+    },
+    {
+     "id": "s5",
+     "text": "Rest 10 minutes before slicing.",
+     "timerMin": 10
+    }
+   ],
+   "storage": {
+    "fridgeDays": 3,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Divide into shallow portions and chill promptly; freeze what will not be eaten within 3–4 days.",
+    "container": "Shallow sealed food-safe container",
+    "thaw": "Thaw in refrigerator or reheat from frozen when appropriate.",
+    "reheat": "Reheat thoroughly to 165°F (74°C).",
+    "notes": ""
+   },
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "variations": [
+    {
+     "name": "Oven baked",
+     "change": "Bake at about 350°F and start checking the center temperature around 60 minutes.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "user recollection",
+     "change": "2 lb ground meat, 2 eggs, breadcrumbs, tomato paste, Worcestershire, possible mustard, cheese and tangy tomato-mustard topping; slow cooker preferred",
+     "why": "Personal recipe described by user"
+    },
+    {
+     "label": "assistant reconstruction v1",
+     "change": "Suggested ¾ cup breadcrumbs, measured seasonings and glaze, temperature-guided crockpot and oven approaches",
+     "why": "User requested approximate missing details for app editing"
+    }
+   ],
+   "estimates": {
+    "costNote": "",
+    "note": ""
+   },
+   "history": [],
+   "notes": "",
+   "unknowns": [],
+   "photos": [],
+   "created": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
+   "schema": 2,
+   "id": "slow-cooker-shredded-chicken",
+   "title": "Versatile Slow-Cooker Shredded Chicken",
+   "tagline": "One crockpot technique, three flavors: broth, barbecue or Italian dressing.",
+   "description": "A meal-prep staple. Put thawed chicken in the slow cooker with ONE liquid — broth (plus garlic, onion and pepper), barbecue sauce, or Italian dressing — cook until tender, and shred. Use it in soups, beanballs, empanadas, bowls and sandwiches.",
+   "author": "Mat · Cooking Buddy Kitchen",
+   "source": "featured",
+   "category": "base",
+   "method": "slow cooker",
+   "equipment": [
+    {
+     "name": "slow cooker",
+     "sizeQt": null
+    }
+   ],
+   "status": "staple",
+   "servings": null,
+   "servingSize": {
+    "qty": null,
+    "unit": "serving"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 3,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "versatile",
+    "juicy",
+    "shredded",
+    "savory"
+   ],
+   "dietTags": [
+    "chicken"
+   ],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "chicken-breast",
+     "name": "chicken breast",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "raw, thawed boneless chicken; 2 lb PROPOSED scaling example; use actual available quantity",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "chicken-broth",
+     "name": "chicken broth",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED for plain version; add enough to prevent scorching per cooker; replace with BBQ sauce or dressing",
+     "substitutes": [
+      "barbecue sauce",
+      "Italian dressing"
+     ]
+    },
+    {
+     "id": "i3",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED for plain broth version",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "dehydrated-onion",
+     "name": "dried minced onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED for plain broth version",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "black-pepper",
+     "name": "black pepper",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED for plain broth version",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "bbq-sauce",
+     "name": "barbecue sauce",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED alternative liquid for BBQ version; quantity depends on desired sauce",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "italian-dressing",
+     "name": "Italian dressing",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "PROPOSED alternate liquid for Italian dressing version",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Put the thawed chicken in the slow cooker. Choose ONE liquid: broth, barbecue sauce, or Italian dressing.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "For the broth version, add the garlic powder, dried onion and pepper. Sauces and dressings bring their own seasoning.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Cook on LOW about 5–6 hours or HIGH about 4–5, until the thickest piece reaches 165°F.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Shred with two forks right in the pot and stir it into the juices. Portion and chill or freeze.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 3,
+    "freezable": true,
+    "freezerMonths": null,
+    "portionTip": "Divide into shallow portions and chill promptly; freeze what will not be eaten within 3–4 days.",
+    "container": "Shallow sealed food-safe container",
+    "thaw": "Thaw in refrigerator or reheat from frozen when appropriate.",
+    "reheat": "Reheat thoroughly to 165°F (74°C).",
+    "notes": ""
+   },
+   "serveWith": [
+    "sandwich buns",
+    "burritos",
+    "enchiladas",
+    "salad",
+    "rice"
+   ],
+   "toppings": [],
+   "remixes": [
+    {
+     "name": "Beanballs",
+     "howTo": "Use it in Crispy Chicken & Refried Beanballs."
+    },
+    {
+     "name": "Empanadas",
+     "howTo": "Fill Chicken, Cheese & Bean Empanadas."
+    }
+   ],
+   "variations": [
+    {
+     "name": "Pulled BBQ chicken",
+     "change": "Use BBQ sauce in place of plain broth, approximately 1 cup for 2 lb to start, then add more after shredding if needed. Excellent for sandwiches.",
+     "tested": false
+    },
+    {
+     "name": "Neutral shredded chicken",
+     "change": "Use broth or water with bouillon and light aromatics. Shred and drain/reduce liquid; suitable as a protein base for burritos, enchiladas, soups and salads.",
+     "tested": false
+    },
+    {
+     "name": "Italian dressing chicken",
+     "change": "Use Italian dressing as the primary liquid (approximately 1 cup for 2 lb is a proposed starting amount); shred and use in sandwiches, pasta, salads or wraps.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "user standard technique",
+     "change": "Chicken with broth, BBQ sauce or Italian dressing, slow cook LOW 5–6 h/HIGH 4–5 h, shred and adjust moisture",
+     "why": "User habitual method"
+    },
+    {
+     "label": "app measured starting batch",
+     "change": "Suggested 2 lb chicken with ~1 cup chosen liquid plus optional seasoning",
+     "why": "Allows a reproducible starting point while clearly marking estimates"
+    }
+   ],
+   "estimates": {
+    "costNote": "",
+    "note": ""
+   },
+   "history": [],
+   "notes": "",
+   "unknowns": [],
+   "photos": [],
+   "created": "2026-12-05",
+   "updated": "2026-12-05"
   }
  ]
 }

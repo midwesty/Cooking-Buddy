@@ -401,3 +401,10 @@ body.has-cookbar .toasts { bottom: calc(140px + env(safe-area-inset-bottom)); }
 @media (max-width: 480px) { .cook-head h1 { font-size: 1.35rem; } }
 .rcard .ph:not(:has(img)) { aspect-ratio: 16 / 4; }
 .rcard .ph:not(:has(img)) .ic { width: 40px; height: 40px; }
+
+/* ---------- iOS form fixes ---------- */
+input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; display: block; text-align: left; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+dialog { max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-x: hidden; }
+dialog .dlg-body { overflow-wrap: anywhere; }
+.checklist li.just-added { background: var(--ok-soft); border-radius: var(--radius-sm); transition: background 1.5s; }

@@ -39,14 +39,18 @@ async function route() {
   const cur = document.querySelector(`.tabbar a[data-tab="${tab}"]`);
   if (cur) cur.setAttribute('aria-current', 'page');
   if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
+  document.querySelectorAll('dialog[open]').forEach(d => { d.returnValue = 'cancel'; d.close(); });
   document.body.classList.remove('cooking');
   const ta = document.getElementById('topbar-actions'); ta.innerHTML = ''; ta.onclick = null;
   if (!loader) { main.innerHTML = `<div class="empty"><h1>Not found</h1><p><a href="#/">Go home</a></p></div>`; return; }
   try {
     const mod = await loader();
     if (token !== renderToken) return;
-    main.innerHTML = '';
-    cleanup = await mod.render(main, match.slice(1), query) || null;
+    // Fresh container every visit, so a view's listeners can never pile up on a shared element.
+    const view = document.createElement('div');
+    view.className = 'view';
+    main.replaceChildren(view);
+    cleanup = await mod.render(view, match.slice(1), query) || null;
     if (token !== renderToken) return;
     const h1 = main.querySelector('h1');
     document.title = (h1 ? h1.textContent.trim() + ' · ' : '') + 'Cooking Buddy';

@@ -5,8 +5,8 @@ import { calcFor, TIER_LABEL, isFav } from '../logic.js';
 import { NUTRIENTS, fmtNR, needsChecking } from '../calc.js';
 import { fmtMoney } from '../units.js';
 
-export const CATEGORIES = [['soup', 'Soup'], ['stew', 'Stew'], ['chili', 'Chili'], ['curry', 'Curry'], ['goo', 'Goo'], ['sauce', 'Sauce'], ['stock', 'Stock'], ['side', 'Side'], ['snack', 'Snack'], ['other', 'Other']];
-export const METHODS = [['stovetop', 'Stovetop'], ['slow cooker', 'Slow cooker'], ['pressure cooker', 'Pressure cooker'], ['oven', 'Oven'], ['microwave', 'Microwave'], ['other', 'Other']];
+export const CATEGORIES = [['soup', 'Soup'], ['stew', 'Stew'], ['chili', 'Chili'], ['curry', 'Curry'], ['goo', 'Goo'], ['sauce', 'Sauce'], ['stock', 'Stock'], ['side', 'Side'], ['snack', 'Snack'], ['main', 'Main dish'], ['base', 'Meal-prep base'], ['other', 'Other']];
+export const METHODS = [['stovetop', 'Stovetop'], ['slow cooker', 'Slow cooker'], ['pressure cooker', 'Pressure cooker'], ['oven', 'Oven'], ['air fryer', 'Air fryer'], ['microwave', 'Microwave'], ['other', 'Other']];
 export const STATUSES = [['staple', 'Tried & true'], ['testing', 'Still tweaking'], ['idea', 'Idea box']];
 export const label = (list, v) => (list.find(x => x[0] === v) || [v, v])[1];
 export const ZONES = [['pantry', 'Pantry', 'pantry'], ['fridge', 'Fridge', 'fridge'], ['freezer', 'Freezer', 'snow'], ['preserved', 'Preserved', 'jar'], ['leftovers', 'Leftovers', 'bowl']];

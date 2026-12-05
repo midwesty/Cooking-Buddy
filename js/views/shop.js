@@ -34,7 +34,12 @@ export async function render(main) {
     const inp = $('#si', main); const name = inp.value.trim(); if (!name) return;
     const ref = resolveRef(name, S.catalog);
     await saveShop({ name: ref ? S.catalog.byId.get(ref).name : name, ref, amounts: [], from: [], checked: false, added: today() });
-    inp.value = ''; $('#si', main).focus(); announce(`${name} added`);
+    inp.value = ''; $('#si', main).focus();
+    toast(`Added ${ref ? S.catalog.byId.get(ref).name : name} to your list`);
+    announce(`${name} added`);
+    const added = S.shopping[S.shopping.length - 1];
+    const el = added && main.querySelector(`[data-check="${CSS.escape(added.id)}"]`);
+    if (el) { const li = el.closest('li'); li.classList.add('just-added'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   });
   main.addEventListener('click', async e => {
     const t = e.target.closest('[data-check], button'); if (!t) return;

@@ -43,7 +43,7 @@ export function resolveRef(name, idx) {
   return bestScore >= 0.5 ? best : null;
 }
 
-const APPROX = /\b(approx\w*|about|roughly|around|~|generous|scant|just (?:over|under)|to taste|by eye|estimated|planned|initial|heavy|splash|or so)\b/i;
+const APPROX = /\b(proposed|approx\w*|about|roughly|around|~|generous|scant|just (?:over|under)|to taste|by eye|estimated|planned|initial|heavy|splash|or so)\b/i;
 const MAYBE = /\b(not confirmed|unconfirmed|proposed|recommended|if (?:found|available|purchased|used)|held off|discussed|suggested|optional)\b/i;
 const RANGE_IN_TEXT = /(\d+(?:\.\d+)?|\d*\s*[¼½¾⅓⅔⅛⅜⅝⅞])\s*(?:–|—|-|to)\s*(\d+(?:\.\d+)?|\d*\s*[¼½¾⅓⅔⅛⅜⅝⅞])\s*([a-z]+(?: oz)?)?/i;
 
@@ -77,7 +77,7 @@ export function convertIngredient(i, idx, n) {
     }
     out.confidence = out.qty == null ? 'unknown' : 'approx';
   } else if (APPROX.test(prep)) out.confidence = 'approx';
-  if (MAYBE.test(prep)) { out.maybe = /not confirmed|unconfirmed|held off|discussed|proposed|suggested/i.test(prep); if (out.confidence === 'confirmed') out.confidence = 'approx'; }
+  if (MAYBE.test(prep)) { out.maybe = /not confirmed|unconfirmed|held off|not (?:sure|certain) (?:if|whether)/i.test(prep); if (out.confidence === 'confirmed') out.confidence = 'approx'; }
   // keep prep words, move uncertainty talk to note
   if (APPROX.test(prep) || MAYBE.test(prep) || /\d/.test(prep)) out.note = prep; else out.prep = prep;
   return out;
@@ -131,6 +131,7 @@ export function normMethod(m) {
   if (/crock|slow/.test(m)) return 'slow cooker';
   if (/instant|pressure/.test(m)) return 'pressure cooker';
   if (/micro/.test(m)) return 'microwave';
+  if (/air ?fr/.test(m)) return 'air fryer';
   if (/oven|bake/.test(m)) return 'oven';
   if (/stove|pot|skillet/.test(m)) return 'stovetop';
   return m === 'other' ? 'other' : m;
