@@ -8,6 +8,7 @@ import { needsChecking } from '../calc.js';
 import { parseRange, normUnit, potQuarts, fmtNum, VOLUME_ML } from '../units.js';
 import { setTopActions } from './common.js';
 import { go } from '../app.js';
+import { speechAPI, IOS_OTHER } from '../quickadd.js';
 import { stopAlarm, getSession, setSession, persist, onCook, addTimer, timerAction, sortedTimers, stageOf, remaining, mmss, agoText, shortcutURL, miniSupported, openMini } from '../cooking.js';
 
 const UNITS = ['whole', 'tsp', 'tbsp', 'cup', 'fl oz', 'oz', 'lb', 'g', 'ml', 'l', 'qt', 'can', 'clove', 'stalk', 'bag', 'jar', 'packet', 'bunch', 'pinch'];
@@ -371,8 +372,8 @@ async function requestWake() { try { if ('wakeLock' in navigator && !wakeLock) {
 function releaseWake() { try { wakeLock && wakeLock.release(); } catch (e) { } wakeLock = null; }
 
 function startVoice(main) {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { toast('Voice commands aren\'t supported in this browser. Read-aloud still works.'); return; }
+  const SR = speechAPI();
+  if (!SR) { toast(IOS_OTHER ? 'On iPhone, hands-free commands only work in Safari. Read-aloud still works here.' : 'Voice commands aren\'t supported in this browser. Read-aloud still works.'); return; }
   recog = new SR(); recog.continuous = true; recog.interimResults = false; recog.lang = navigator.language || 'en-US';
   recog.onresult = e => {
     const said = e.results[e.results.length - 1][0].transcript.toLowerCase();

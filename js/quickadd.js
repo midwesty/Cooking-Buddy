@@ -43,11 +43,16 @@ export function parseQuick(piece) {
 export const parseMany = text => splitItems(text).map(parseQuick).filter(x => x.name);
 
 // Speech to text — only where the browser supports it.
-const SR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
+// On iPhone/iPad only Safari's speech input works. Chrome, Firefox and Edge there expose it but it never starts.
+export const IOS_OTHER = typeof navigator !== 'undefined' && /iP(hone|ad|od)/.test(navigator.userAgent) && /CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+export const speechAPI = () => (IOS_OTHER ? null : (window.SpeechRecognition || window.webkitSpeechRecognition || null));
+const SR = typeof window !== 'undefined' && speechAPI();
 export const canListen = !!SR;
 export function micButton(id) {
-  return canListen ? `<button type="button" class="btn icon" id="${id}" aria-label="Say what to add">${icon('mic')}</button>` : '';
+  if (canListen) return `<button type="button" class="btn icon" id="${id}" aria-label="Say what to add">${icon('mic')}</button>`;
+  return '';
 }
+export const dictationTip = () => canListen ? '' : `<p class="tiny muted" style="margin:.25rem 0 0">Tip: tap the box, then the microphone on your keyboard, and say a few items, like "two cans black beans, onions and garlic."</p>`;
 export function wireMic(btn, input, onDone) {
   if (!btn || !SR) return;
   btn.addEventListener('click', () => {

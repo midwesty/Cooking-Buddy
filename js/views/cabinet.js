@@ -2,7 +2,7 @@ import { S, on, feature, getRecipe, saveCabinetItem, deleteCabinetItem, saveShop
 import { esc, icon, $, openDialog, confirmDialog, toast, today, addDays, daysUntil, relDays, fmtDate, announce } from '../ui.js';
 import { searchRecipes, DEFAULT_FILTERS, TIER_LABEL, hasCabinet } from '../logic.js';
 import { resolveRef } from '../convert.js';
-import { parseMany, micButton, wireMic } from '../quickadd.js';
+import { parseMany, micButton, wireMic, dictationTip } from '../quickadd.js';
 import { fmtNum } from '../units.js';
 import { ZONES, emptyState, setTopActions } from './common.js';
 import { go } from '../app.js';
@@ -35,7 +35,7 @@ export async function render(main, [zone]) {
         <input id="qa" type="text" list="cab-cat" placeholder="e.g. 2 cans black beans, onions, garlic" enterkeyhint="done">
         <datalist id="cab-cat">${S.catalog.items.filter(i => i.id !== 'water').map(i => `<option value="${esc(i.name)}">`).join('')}</datalist>
         ${micButton('cab-mic')}<button class="btn primary">${icon('plus')}<span>Add</span></button>
-      </form>
+      </form>${dictationTip()}
       <div class="row" style="margin-bottom:1rem">
         <button class="btn small" data-stock>${icon('list')}<span>Stock up from a checklist</span></button>
         ${low.length ? `<button class="btn small" data-lowshop>${icon('cart')}<span>Low items → shopping list (${low.length})</span></button>` : ''}

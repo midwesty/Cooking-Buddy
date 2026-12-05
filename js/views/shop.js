@@ -1,7 +1,7 @@
 import { S, on, saveShop, deleteShop, saveCabinetItem, priceFor, saveSettings } from '../state.js';
 import { esc, icon, $, toast, today, copyText, confirmDialog, announce, openDialog } from '../ui.js';
 import { fmtMoney } from '../units.js';
-import { parseMany, micButton, wireMic } from '../quickadd.js';
+import { parseMany, micButton, wireMic, dictationTip } from '../quickadd.js';
 
 // Price of one package of an item: your latest price, else the starter estimate
 function pkgPrice(it) {
@@ -35,7 +35,7 @@ export async function render(main) {
     main.innerHTML = `
       <nav class="seg" aria-label="Planning" style="margin-bottom:.75rem"><a href="#/week">This week</a><a href="#/plan">Batch Day</a><a href="#/shop" aria-current="page">Shopping</a></nav>
       <h1>Shopping list</h1>
-      <form class="pill-input" id="add" autocomplete="off"><label class="sr-only" for="si">Add to the list — you can add several, separated by commas</label><input id="si" type="text" list="shop-cat" placeholder="e.g. 2 cans black beans, onions, garlic"><datalist id="shop-cat">${S.catalog.items.map(i => `<option value="${esc(i.name)}">`).join('')}</datalist>${micButton('shop-mic')}<button class="btn primary">${icon('plus')}<span>Add</span></button></form>
+      <form class="pill-input" id="add" autocomplete="off"><label class="sr-only" for="si">Add to the list — you can add several, separated by commas</label><input id="si" type="text" list="shop-cat" placeholder="e.g. 2 cans black beans, onions, garlic"><datalist id="shop-cat">${S.catalog.items.map(i => `<option value="${esc(i.name)}">`).join('')}</datalist>${micButton('shop-mic')}<button class="btn primary">${icon('plus')}<span>Add</span></button></form>${dictationTip()}
       ${open ? `<div class="row between card" style="margin-top:.75rem;padding:.6rem .9rem"><span><b>About ${fmtMoney(total)}</b> <span class="small muted">for ${priced} of ${open} item${open > 1 ? 's' : ''}${est ? ` · ${est} starter estimate${est > 1 ? 's' : ''}` : ''}</span></span>
         ${stores.length ? `<label class="row small" style="gap:.35rem"><span>Store</span><select id="shop-store" style="width:auto"><option value="">Any</option>${stores.map(x => `<option ${x === store ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>` : ''}</div>` : ''}
       <div class="row" style="margin:1rem 0">
