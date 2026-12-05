@@ -10,7 +10,7 @@ import { go } from '../app.js';
 const aisles = () => S.aisles.length ? S.aisles : ['other'];
 const zoneName = z => (ZONES.find(x => x[0] === z) || [z, z])[1];
 
-export async function render(main, [zone]) {
+export async function render(main, [zone], query = new URLSearchParams()) {
   zone = zone || 'all';
   setTopActions(`<button class="btn primary small" data-add>${icon('plus')}<span>Add</span></button>`);
   const draw = () => {
@@ -42,6 +42,7 @@ export async function render(main, [zone]) {
         ${low.length ? `<button class="btn small" data-lowshop>${icon('cart')}<span>Low items → shopping list (${low.length})</span></button>` : ''}
         ${zone === 'freezer' || zone === 'leftovers' || zone === 'all' ? `<button class="btn small" data-addmeal>${icon('bowl')}<span>Add a meal / leftovers</span></button>` : ''}
         ${zone === 'preserved' || zone === 'all' ? `<button class="btn small" data-addjar>${icon('jar')}<span>Add something I preserved</span></button>` : ''}
+        ${zone === 'preserved' ? `<a class="btn small" href="#/preserve">${icon('note')}<span>Canning guide</span></a>` : ''}
       </div>
       ${zone === 'freezer' ? scrapCard() : ''}
       ${tiers.length ? `<details class="card" ${S.cabinet.length ? 'open' : ''}><summary>What can I make?</summary>
@@ -69,6 +70,10 @@ export async function render(main, [zone]) {
       <button class="btn small ghost icon" data-edit="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button></div>`;
   };
   draw();
+  if (query.get && query.get('jar')) {
+    const id = query.get('jar');
+    fetch('data/preserving.json').then(r => r.json()).then(d => { const e = d.entries.find(x => x.id === id); if (e) editItem({ zone: 'preserved', kind: 'jar', level: 'have', method: 'canned', name: e.name, sourceUrl: e.url }); }).catch(() => {});
+  }
   const onQuick = async e => {
     e.preventDefault();
     const inp = $('#qa', main); const text = inp.value.trim(); if (!text) return;

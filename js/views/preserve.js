@@ -1,0 +1,70 @@
+// Canning guide: a small set of USDA-tested processes, worked out for your altitude and canner.
+// Numbers come only from data/preserving.json, which cites its source for every entry. Nothing is calculated or scaled.
+import { S, saveSettings } from '../state.js';
+import { esc, icon, $ } from '../ui.js';
+import { setTopActions } from './common.js';
+
+let data = null;
+async function load() { if (!data) data = await (await fetch('data/preserving.json')).json(); return data; }
+
+// tables are [[maxAltitudeFt or null for "above"], value] in order
+function pick(table, alt) { for (const [max, v] of table) if (max == null || alt <= max) return v; return null; }
+
+export function processFor(e, alt, canner) {
+  if (e.method === 'boiling') {
+    return e.jars.map(j => ({ size: j.size, minutes: pick(e.boiling[j.size], alt), how: 'boiling-water canner' }));
+  }
+  if (canner === 'boiling') return null; // low-acid: not allowed
+  const psi = canner === 'dial' ? pick(e.dial, alt) : pick(e.weighted, alt);
+  return e.jars.map(j => ({ size: j.size, minutes: j.minutes, psi, how: canner === 'dial' ? 'dial-gauge pressure canner' : 'weighted-gauge pressure canner' }));
+}
+
+export async function render(main) {
+  setTopActions(`<a class="btn small" href="#/cabinet/preserved">${icon('jar')}<span>My jars</span></a>`);
+  const d = await load();
+  const draw = () => {
+    const alt = S.settings.altitudeFt;
+    const canner = S.settings.canner || 'weighted';
+    main.innerHTML = `
+      <h1>Canning guide</h1>
+      <div class="callout warn stack-sm"><p><b>${icon('alert')} Only tested processes, followed exactly.</b> Home canning done wrong can cause botulism, which can be deadly. These are copied from the USDA's tested directions and linked to the source. Your own recipes from this app aren't tested for canning, so freeze those instead.</p></div>
+
+      <section class="card stack-sm" aria-labelledby="pv-set"><h2 id="pv-set">Your setup</h2>
+        <div class="grid-2">
+          <label class="field"><span>Your elevation (feet) <span class="hint">look up your town's elevation</span></span><input type="number" inputmode="numeric" id="pv-alt" min="0" max="12000" step="10" value="${alt ?? ''}" placeholder="e.g. 1300"></label>
+          <label class="field"><span>Your canner</span><select id="pv-canner">
+            <option value="weighted" ${canner === 'weighted' ? 'selected' : ''}>Pressure canner, weighted gauge (jiggler)</option>
+            <option value="dial" ${canner === 'dial' ? 'selected' : ''}>Pressure canner, dial gauge</option>
+            <option value="boiling" ${canner === 'boiling' ? 'selected' : ''}>Boiling-water canner only</option></select></label>
+        </div>
+        ${canner === 'dial' ? '<p class="small muted">Have a dial gauge checked for accuracy every year. Many county Extension offices test them.</p>' : ''}
+      </section>
+
+      <details class="card"><summary><b>The rules that always apply</b></summary><ul class="small">${d.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
+
+      ${alt == null || alt === '' ? `<p class="callout">${icon('info')} Enter your elevation to see the right pressure and time.</p>` : ''}
+      <div class="stack">${d.entries.map(e => {
+        const proc = alt == null || alt === '' ? null : processFor(e, +alt, canner);
+        const tooHigh = alt != null && alt !== '' && +alt > 8000;
+        const lowAcidNoCanner = e.method === 'pressure' && canner === 'boiling';
+        return `<section class="card stack-sm" aria-labelledby="pv-${e.id}"><h2 id="pv-${e.id}">${esc(e.name)}</h2>
+          <p class="small muted">${e.method === 'pressure' ? 'Pressure canner' : 'Boiling-water canner'} · ${esc(e.pack)} pack · ${esc(e.headspace)} headspace</p>
+          ${lowAcidNoCanner ? `<p class="callout warn small">${icon('alert')} This needs a pressure canner. A boiling-water canner isn't safe for it.</p>` :
+            tooHigh ? `<p class="callout warn small">Above 8,000 feet: see the source page.</p>` :
+            proc ? `<table class="nutri"><caption class="sr-only">Process for ${esc(e.name)} at ${esc(String(alt))} feet</caption><thead><tr><th scope="col">Jars</th><th scope="col">Time</th>${e.method === 'pressure' ? '<th scope="col">Pressure</th>' : ''}</tr></thead><tbody>${proc.map(p => `<tr><th scope="row" style="text-transform:capitalize">${esc(p.size)}</th><td><b>${p.minutes} min</b></td>${e.method === 'pressure' ? `<td><b>${p.psi} lb</b></td>` : ''}</tr>`).join('')}</tbody></table>
+            <p class="tiny muted">In a ${esc(proc[0].how)} at ${esc(String(alt))} ft.</p>` : ''}
+          ${e.acid ? `<p class="small"><b>Add acid to each jar:</b> pints, ${esc(e.acid.pints)}; quarts, ${esc(e.acid.quarts)}.</p>` : ''}
+          <details><summary class="small"><b>Steps (short version)</b></summary><ol class="small">${e.prep.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="tiny muted">Follow the full directions on the source page.</p></details>
+          ${e.cautions.length ? `<ul class="small">${e.cautions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+          <div class="row"><a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">${icon('share')}<span>Source: NCHFP</span></a><a class="btn small ghost" href="#/cabinet/preserved?jar=${esc(e.id)}">${icon('jar')}<span>Log a batch</span></a></div>
+          <p class="tiny muted">${esc(e.secondCheck)}</p>
+        </section>`;
+      }).join('')}</div>
+      <p class="small muted" style="margin-top:1rem">Source: ${esc(d.source)} Last checked ${esc(d.checked)}. More tested recipes at <a href="${esc(d.home)}" target="_blank" rel="noopener">nchfp.uga.edu</a>.</p>`;
+  };
+  draw();
+  main.addEventListener('change', async e => {
+    if (e.target.id === 'pv-alt') { const v = e.target.value === '' ? null : Math.max(0, Math.round(+e.target.value)); await saveSettings({ altitudeFt: v }); draw(); $('#pv-alt', main)?.focus(); }
+    if (e.target.id === 'pv-canner') { await saveSettings({ canner: e.target.value }); draw(); $('#pv-canner', main)?.focus(); }
+  });
+}

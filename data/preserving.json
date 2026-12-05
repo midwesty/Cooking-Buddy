@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "title": "Tested canning processes",
+  "source": "USDA Complete Guide to Home Canning (Agriculture Information Bulletin No. 539, revised 2015), as published by the National Center for Home Food Preservation (NCHFP), University of Georgia.",
+  "home": "https://nchfp.uga.edu/",
+  "howToChoose": "https://nchfp.uga.edu/how/can/general-information/selecting-the-correct-processing-time",
+  "checked": "2026-12-05",
+  "rules": [
+    "Follow the tested process exactly: the same ingredients, amounts, jar size, headspace, time and pressure. Don't shorten times, use bigger jars, or add thickeners, pasta, rice, dairy or extra low-acid ingredients.",
+    "Low-acid foods (meats, beans, most vegetables, soups, stock) must be processed in a pressure canner. A boiling-water bath is not hot enough for them.",
+    "Your altitude changes the pressure or the time. Use your own elevation, not a guess.",
+    "Read the NCHFP's pressure canner instructions and your canner's manual before your first batch.",
+    "If a jar didn't seal, refrigerate it and use it within a few days, or reprocess it within 24 hours."
+  ],
+  "entries": [
+    {
+      "id": "soups",
+      "name": "Soups: vegetable, dried bean or pea, meat, poultry",
+      "method": "pressure",
+      "pack": "hot",
+      "headspace": "1 inch",
+      "url": "https://nchfp.uga.edu/how/can/canning-vegetables/soups",
+      "jars": [{ "size": "pints", "minutes": 60 }, { "size": "quarts", "minutes": 75 }],
+      "dial": [[2000, 11], [4000, 12], [6000, 13], [8000, 14]],
+      "weighted": [[1000, 10], [null, 15]],
+      "prep": [
+        "Prepare each vegetable, meat or poultry as its own canning directions describe.",
+        "Cook meat in water until tender, cool, and remove the bones.",
+        "Dried beans or peas must be fully rehydrated first: for each cup, add 3 cups water, boil 2 minutes, soak 1 hour off the heat, reheat to boiling, and drain.",
+        "Combine the solids with meat broth, tomatoes or water to cover, and boil 5 minutes. Salt to taste if you like.",
+        "Fill jars halfway with solids, top with the hot liquid, and leave 1-inch headspace."
+      ],
+      "cautions": ["Do not add noodles or other pasta, rice, flour, cream, milk or other thickening agents.", "Seafood soups need a longer process (100 minutes); see the source page."],
+      "secondCheck": "Times and pressures read from the NCHFP soups page; pressure columns match the NCHFP stock and dried-bean tables."
+    },
+    {
+      "id": "meat-stock",
+      "name": "Meat stock: beef, chicken or turkey",
+      "method": "pressure",
+      "pack": "hot",
+      "headspace": "1 inch",
+      "url": "https://nchfp.uga.edu/how/can/preparing-and-canning-poultry-red-meats-and-seafoods/meat-stock/",
+      "jars": [{ "size": "pints", "minutes": 20 }, { "size": "quarts", "minutes": 25 }],
+      "dial": [[2000, 11], [4000, 12], [6000, 13], [8000, 14]],
+      "weighted": [[1000, 10], [null, 15]],
+      "prep": [
+        "Beef: cover cracked bones (meat removed) with water and simmer 3 to 4 hours.",
+        "Chicken or turkey: cover carcass bones (meat removed) with water and simmer 30 to 45 minutes, until any remaining meat falls off easily.",
+        "Remove the bones, cool the broth, and skim off and discard the fat. Return any meat bits if you like.",
+        "Reheat to boiling and fill jars, leaving 1-inch headspace."
+      ],
+      "cautions": ["This is meat stock only. Scrap-bag vegetable stock is a different process; freeze it instead."],
+      "secondCheck": "NCHFP page; quart time and pressures also confirmed by a Cooperative Extension expert answer (25 min at 11 lb dial / 10 lb weighted)."
+    },
+    {
+      "id": "dried-beans",
+      "name": "Dried beans or peas (all varieties), plain",
+      "method": "pressure",
+      "pack": "hot",
+      "headspace": "1 inch",
+      "url": "https://nchfp.uga.edu/how/can/canning-vegetables-and-vegetable-products/beans-or-peas-shelled-dried-all-varieties/",
+      "jars": [{ "size": "pints", "minutes": 75 }, { "size": "quarts", "minutes": 90 }],
+      "dial": [[2000, 11], [4000, 12], [6000, 13], [8000, 14]],
+      "weighted": [[1000, 10], [null, 15]],
+      "prep": [
+        "Sort out discolored seeds.",
+        "Soak 12 to 18 hours in a cool place and drain. Quick soak: cover with boiling water, boil 2 minutes, soak 1 hour off the heat, and drain.",
+        "Cover with fresh water and boil 30 minutes.",
+        "Fill jars with beans and cooking water, leaving 1-inch headspace. Salt is optional: ½ tsp per pint, 1 tsp per quart."
+      ],
+      "cautions": ["Don't use the soaking water.", "Beans in sauce (tomato or molasses) and baked beans have their own separate processes."],
+      "secondCheck": "NCHFP page; pint time also matches University of Alaska Fairbanks Extension (75 min)."
+    },
+    {
+      "id": "crushed-tomatoes",
+      "name": "Crushed tomatoes (no added liquid)",
+      "method": "boiling",
+      "pack": "hot",
+      "headspace": "½ inch",
+      "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/crushed-tomatoes-with-no-added-liquid/",
+      "jars": [{ "size": "pints", "minutes": null }, { "size": "quarts", "minutes": null }],
+      "boiling": { "pints": [[1000, 35], [3000, 40], [6000, 45], [null, 50]], "quarts": [[1000, 45], [3000, 50], [6000, 55], [null, 60]] },
+      "acid": { "pints": "1 tablespoon bottled lemon juice or ¼ teaspoon citric acid", "quarts": "2 tablespoons bottled lemon juice or ½ teaspoon citric acid" },
+      "prep": [
+        "Wash tomatoes, dip in boiling water until skins split, then into cold water. Slip off skins and remove cores. Quarter.",
+        "Heat about a sixth of the quarters in a large pot, crushing them as they heat. Keep adding quarters while it boils, stirring. Boil gently 5 minutes.",
+        "Add the acid to each jar (amounts below), then fill with the hot tomatoes, leaving ½-inch headspace. Salt is optional."
+      ],
+      "cautions": ["The acid is required, even if you use a pressure canner. Use bottled lemon juice, not fresh.", "The source page also lists pressure-canner options; this guide shows only the boiling-water method."],
+      "secondCheck": "Boiling-water times from the NCHFP page match the NCHFP tomato products table; acid amounts match the NCHFP tomato acidification table."
+    }
+  ]
+}

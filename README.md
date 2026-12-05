@@ -15,6 +15,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Helpers**: diet badges, a nutrition facts label, "make it lighter" copies, a fix-it guide while cooking, leftover remix ideas, a freezer scrap bag for stock, seal checks for canned jars, weigh-the-pot yield, and microwave wattage adjustments.
 - **How it's going**: meals eaten, money saved compared with takeout, and food tossed.
 - **Print**: a cookbook of your recipes, or freezer and jar labels.
+- **Canning guide**: a few USDA-tested processes (soups, meat stock, dried beans, crushed tomatoes), worked out for your elevation and canner, each linked to its source.
 - **Barcodes**: scan with the camera, a photo, or typed digits. Products are looked up in USDA FoodData Central and remembered on the device.
 - **Import**: recipes from photos, screenshots, PDFs, websites (bookmark button or iPhone Shortcut) and pasted text. Optional AI reading with your own key for handwriting and receipts.
 - **Sharing**: back up, share recipes or your cabinet, and import JSON from an AI chat.
@@ -22,6 +23,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 
 ## Data
 - `data/recipes.json`: the featured collection (schema 2)
+- `data/preserving.json`: tested canning processes, each with its NCHFP source link
 - `data/basics.json`: Mess Kit basics (starter recipes like Scrap-Bag Stock)
 - `data/ingredients/`: the ingredient catalog, one file per aisle (517 items). Each item has nutrition per 100 g, densities, starter prices, aliases, swaps, allergens, how long it keeps, and its form family (e.g. garlic cloves, jarred garlic and garlic powder, with conversions)
 - `data/equipment.json`: the equipment catalog
@@ -39,7 +41,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Open Food Facts fallback for barcodes:** for products USDA doesn't have (share-alike license to decide on first).
 - **Brand nutrition from barcodes:** use a scanned product's own nutrition in recipe totals.
 - **Shared household sync:** keep two phones in step without an account, or with an optional one.
-- **Canning times (to scope):** only from cited, tested USDA/NCHFP tables.
+- **More canning processes:** chili con carne, tomato sauce, salsa and pickles, each copied from the USDA/NCHFP source and checked twice.
 - **Farm Buddy link:** send harvests and preserved jars from Farm Buddy into the cabinet.
 
 Nutrition and prices are estimates. This app isn't medical or dietary advice. Fonts are licensed under the SIL Open Font License 1.1.
