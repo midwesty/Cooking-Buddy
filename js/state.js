@@ -4,7 +4,7 @@ import { buildCatalogIndex, newId, slug, resolveRef } from './convert.js';
 import { today, addDays } from './ui.js';
 
 export const DEFAULT_SETTINGS = {
-  theme: 'camp', contrast: 'normal', font: 'default', spacing: 'normal', scale: 1, motion: 'auto', targets: 'normal',
+  badges: true, theme: 'camp', contrast: 'normal', font: 'default', spacing: 'normal', scale: 1, motion: 'auto', targets: 'normal',
   detail: 'home', units: 'us', calorieTarget: 400, servingFlOz: 15, avoid: [], avoidAllergens: [],
   features: { nutrition: null, cost: null, quantities: null, yieldPrompt: null },
   readAloud: false, handsFree: false, keepAwake: true, timerSound: true, vibrate: true, timerWarn: 60, iosShortcut: false, shortcutName: 'Mess Kit Timer',
@@ -330,6 +330,7 @@ export async function loadStarterKitchen() {
 // ---------- backup ----------
 export async function exportAll({ photos = false } = {}) {
   const out = { app: 'cooking-buddy', schema: 2, type: 'backup', exported: new Date().toISOString(), settings: S.settings, recipes: S.userRecipes, logs: S.logs, cabinet: S.cabinet, prices: S.prices, people: S.people, equipment: S.kitchen, shopping: S.shopping, receiptDict: S.receiptDict, eats: S.eats, waste: S.waste, mealPlan: S.mealPlan, dayNotes: S.dayNotes, barcodes: (await db.getKV('barcodes')) || {} };
+  try { out.badges = await db.getKV('badges', {}); } catch (e) { }
   if (photos) {
     const all = await db.all('photos');
     out.photos = await Promise.all(all.map(async p => ({ id: p.id, data: await blobToDataURL(p.blob) })));
@@ -346,6 +347,7 @@ export async function importBackup(data, { merge = true } = {}) {
   if (Array.isArray(data.photos)) for (const p of data.photos) { const blob = await (await fetch(p.data)).blob(); await db.put('photos', { id: p.id, blob, type: blob.type }); }
   if (data.settings && !merge) await db.setKV('settings', data.settings);
   if (data.dayNotes && typeof data.dayNotes === 'object') { S.dayNotes = { ...data.dayNotes, ...S.dayNotes }; await db.setKV('dayNotes', S.dayNotes); }
+  if (data.badges) { const { importBadges, loadBadges } = await import('./badges.js'); await loadBadges(); await importBadges(data.badges); }
   if (data.barcodes) { const { importBarcodes } = await import('./barcode.js'); await importBarcodes(data.barcodes); }
   if (data.mealPlan && typeof data.mealPlan === 'object') { S.mealPlan = merge ? { ...data.mealPlan, ...S.mealPlan } : data.mealPlan; await db.setKV('mealPlan', S.mealPlan); }
   await load();

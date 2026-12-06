@@ -39,7 +39,7 @@ export function parseIngredientLine(line) {
 // Very forgiving whole-recipe text parser: finds title, ingredients and steps sections.
 export function parseRecipeText(text) {
   const lines = String(text).split(/\r?\n/).map(l => l.trim());
-  let title = '', mode = null, ingredients = [], steps = [], desc = [];
+  let title = '', mode = null, ingredients = [], steps = [], desc = [], lastIng = null;
   for (const raw of lines) {
     const l = raw.replace(/^#+\s*/, '').replace(/\*\*/g, '');
     if (!l) continue;
@@ -47,8 +47,22 @@ export function parseRecipeText(text) {
     if (/^(steps|directions|instructions|method|preparation):?$/i.test(l)) { mode = 'steps'; continue; }
     if (/^(notes?|storage|nutrition):?$/i.test(l)) { mode = 'notes'; continue; }
     if (!title) { title = l; continue; }
-    if (mode === 'ing') { const p = parseIngredientLine(l); if (p) ingredients.push(p); }
-    else if (mode === 'steps') steps.push(l.replace(/^(?:step\s*)?\d+[.):]\s*/i, ''));
+    if (mode === 'ing') {
+      // a cookbook column can wrap one ingredient onto two lines: "1 lb sausage, casings" / "removed"
+      if (lastIng && !/^\d|^[½¼¾⅓⅔]/.test(l) && (/(,|\(|\band|\bor|-)$/i.test(lastIng.raw) || /^(removed|chopped|diced|minced|sliced|drained|rinsed|divided|peeled|softened|melted|cubed|thawed|trimmed|crushed|shredded|grated|packed|halved|seeded|beaten|cut |torn|plus |or more|at room|for serving|for garnish|optional|undrained|cooked|uncooked|thinly|finely|roughly|coarsely)/.test(l))) {
+        lastIng.raw += ' ' + l; const p = parseIngredientLine(lastIng.raw);
+        if (p) ingredients[ingredients.length - 1] = p; continue;
+      }
+      const p = parseIngredientLine(l); if (p) { ingredients.push(p); lastIng = { raw: l }; }
+    }
+    else if (mode === 'steps') {
+      const numbered = /^(?:step\s*)?\d+[.):]\s*/i.test(l);
+      const text = l.replace(/^(?:step\s*)?\d+[.):]\s*/i, '');
+      const prev = steps[steps.length - 1];
+      // photos and PDFs break sentences at the column edge; glue an unfinished line to the next one
+      if (prev && !numbered && (!/[.!?:)"”]$/.test(prev) || /^[a-z(]/.test(text))) steps[steps.length - 1] = /\w-$/.test(prev) ? prev.slice(0, -1) + text : prev + ' ' + text;
+      else steps.push(text);
+    }
     else if (mode === null) {
       // guess: lines starting with a number+unit are ingredients
       const p = parseIngredientLine(l);

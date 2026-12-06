@@ -49,6 +49,7 @@ export async function render(main) {
       <label class="check"><input type="checkbox" data-bool="keepAwake" ${s.keepAwake ? 'checked' : ''}><span>Keep the screen awake while cooking</span></label>
       <label class="check"><input type="checkbox" data-bool="readAloud" ${s.readAloud ? 'checked' : ''}><span>Read each step aloud automatically</span></label>
       <label class="check"><input type="checkbox" data-bool="timerSound" ${s.timerSound ? 'checked' : ''}><span>Timer sound</span></label>
+      <label class="check"><input type="checkbox" data-bool="badges" ${s.badges !== false ? 'checked' : ''}><span>Kitchen Badges (little patches for cooking milestones)</span></label>
       <label class="check"><input type="checkbox" data-bool="vibrate" ${s.vibrate ? 'checked' : ''}><span>Vibrate when a timer finishes (where supported)</span></label>
       <label class="field"><span>"Almost done" warning</span><select data-timerwarn>${[['0', 'Off'], ['30', '30 seconds before'], ['60', '1 minute before'], ['120', '2 minutes before'], ['300', '5 minutes before'], ['pct', 'At 10% of the timer']].map(([v, l]) => `<option value="${v}" ${String(s.timerWarn ?? 60) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <p class="tiny muted">The timer turns amber with a soft chime, then red with an alarm when it's done. Flashing is slow and gentle, and stays off if you reduce motion.</p>

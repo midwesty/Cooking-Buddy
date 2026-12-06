@@ -25,6 +25,7 @@ const routes = [
   [/^\/data$/, 'more', () => import('./views/data.js')],
   [/^\/about$/, 'more', () => import('./views/about.js')],
   [/^\/stats$/, 'more', () => import('./views/stats.js')],
+  [/^\/badges$/, 'more', () => import('./views/badges.js')],
   [/^\/import$/, 'recipes', () => import('./views/import.js')],
   [/^\/preserve$/, 'cabinet', () => import('./views/preserve.js')],
   [/^\/ai-recipe$/, 'recipes', () => import('./views/ai-recipe.js')],
@@ -89,8 +90,11 @@ async function boot() {
   window.addEventListener('hashchange', route);
   await route();
   if (!S.settings.onboarded) (await import('./views/onboarding.js')).run();
+  import('./badges.js').then(m => m.startBadges()).catch(() => { });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').then(reg => {
+      // home-screen apps rarely reload, so look for a new version whenever the app comes back to the front
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => { }); });
       reg.addEventListener('updatefound', () => {
         const nw = reg.installing;
         nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) toast('A fresh version of Mess Kit is ready.', { action: 'Reload', onAction: () => location.reload() }); });

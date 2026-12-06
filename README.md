@@ -32,6 +32,8 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 
 ## Roadmap
 
+- **Social (needs a server):** share recipes, browse and rate other households' recipes, maybe show off Kitchen Badges.
+
 - **Calmer cards (maybe):** fewer chips on recipe cards — show the two that matter most, the rest on the recipe page.
 - **USDA data update:** replace the estimated ingredient numbers with values from USDA FoodData Central (SR Legacy CSV, to be added to the repo).
 - **Push notifications:** alarms when the app is closed. Needs a small push server; on iPhone this only works when the app is added to the home screen.

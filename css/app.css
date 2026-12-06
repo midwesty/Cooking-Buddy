@@ -57,7 +57,7 @@
   --texture: radial-gradient(circle at 15% 5%, rgb(255 255 255 / .35), transparent 55%);
   color-scheme: light;
 }
-/* Camp: stencil-style section labels and stitched cards */
+/* Camp: trail-sign section labels and stitched cards */
 [data-theme="camp"] h1 { letter-spacing: .01em; }
 [data-theme="camp"] .card:not(.rcard) > h2, [data-theme="camp"] .card:not(.rcard) > .row > h2, [data-theme="camp"] .group-h { text-transform: uppercase; letter-spacing: .08em; font-size: 1.02rem; }
 [data-theme="camp"] .topbar { border-bottom: 3px solid var(--accent); }
@@ -518,7 +518,7 @@ ol.chat { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-dire
 
 /* ---------- delight: stamp + steam ---------- */
 .stamp { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; }
-.stamp svg { transform: rotate(-12deg); filter: drop-shadow(0 2px 0 rgb(255 255 255 / .6)); animation: stamp-thump .45s cubic-bezier(.2, 1.6, .4, 1) both; background: rgb(250 245 232 / .97); border-radius: 50%; box-shadow: 0 6px 30px rgb(0 0 0 / .25); }
+.stamp > svg { transform: rotate(-12deg); filter: drop-shadow(0 2px 0 rgb(255 255 255 / .6)); animation: stamp-thump .45s cubic-bezier(.2, 1.6, .4, 1) both; background: rgb(250 245 232 / .97); border-radius: 50%; box-shadow: 0 6px 30px rgb(0 0 0 / .25); }
 .stamp.fade { opacity: 0; transition: opacity 1s; }
 @keyframes stamp-thump { 0% { transform: rotate(-12deg) scale(2.2); opacity: 0; } 60% { opacity: 1; } 100% { transform: rotate(-12deg) scale(1); } }
 .steam { width: 1.1em; height: .9em; vertical-align: -.05em; margin-right: .15em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; overflow: visible; }
@@ -529,3 +529,18 @@ ol.chat { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-dire
 @media (prefers-reduced-motion: reduce) { .steam path { opacity: .8; } }
 [data-motion="reduce"] .steam path { opacity: .8; }
 .install-tip ol { margin: .2rem 0 0; padding-left: 1.3rem; }
+
+/* ---------- Kitchen Badges ---------- */
+.badge-pop { display: grid; justify-items: center; gap: .5rem; padding: 1.2rem 1.6rem; background: var(--surface); border-radius: 24px; box-shadow: 0 10px 40px rgb(0 0 0 / .3); border: 2px dashed var(--border-strong); animation: badge-pop .5s cubic-bezier(.2, 1.5, .4, 1) both; }
+.badge-pop b { font-family: var(--font-head); font-size: 1.25rem; }
+@keyframes badge-pop { 0% { transform: scale(.3) rotate(-20deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.badgeart { flex: none; display: block; }
+.badgeart.locked { opacity: .9; }
+.sash { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.sash li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .8rem .7rem; display: grid; justify-items: center; text-align: center; gap: .3rem; }
+.sash li.locked { background: transparent; border-style: dashed; }
+.sash h3 { font-size: 1rem; margin: .2rem 0 0; }
+.sash progress { width: 100%; height: .5rem; accent-color: var(--accent); }
+.badge-summary { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 24px; }
+[data-theme="midnight"] .linkish, [data-contrast="high"] .linkish { color: var(--text); }
