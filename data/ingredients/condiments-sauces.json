@@ -1481,6 +1481,37 @@
     "qty": 1,
     "unit": "tbsp"
    }
+  },
+  {
+   "id": "guacamole",
+   "name": "guacamole",
+   "aliases": [
+    "guac"
+   ],
+   "category": "condiments & sauces",
+   "storage": "fridge",
+   "nutrition100g": {
+    "kcal": 155,
+    "protein": 2,
+    "fat": 14,
+    "satFat": 2.1,
+    "carbs": 8.5,
+    "fiber": 6,
+    "sugar": 0.7,
+    "sodium": 380
+   },
+   "gramsPerCup": 240,
+   "countUnits": {},
+   "allergens": [],
+   "subs": [],
+   "tags": [],
+   "price": {
+    "amount": 4.0,
+    "qty": 8,
+    "unit": "oz",
+    "source": "estimate"
+   },
+   "keepsDays": 3
   }
  ]
 }

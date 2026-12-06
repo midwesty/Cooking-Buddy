@@ -5919,11 +5919,11 @@
    "schema": 2,
    "id": "chicken-refried-beanballs",
    "title": "Crispy Chicken & Refried Beanballs",
-   "tagline": "Shredded chicken and refried beans rolled into crisp panko bites.",
-   "description": "An original: refried beans and shredded chicken mixed with seasoning, rolled into balls, coated in panko and air fried. The concept is tried and true; the exact amounts, seasoning and air-fryer settings are a starting point to tweak on the next batch.",
+   "tagline": "Cheesy chicken-and-bean bites with a crisp panko shell.",
+   "description": "Mat’s original beanballs combine cooked shredded chicken, refried beans, cheese and seasonings. The mixture is shaped into balls, rolled in panko and air-fried.",
    "author": "Mat · Mess Kit Kitchen",
    "source": "featured",
-   "category": "snack",
+   "category": "main",
    "method": "air fryer",
    "equipment": [
     {
@@ -5934,8 +5934,8 @@
    "status": "testing",
    "servings": null,
    "servingSize": {
-    "qty": null,
-    "unit": "serving"
+    "qty": 15,
+    "unit": "fl oz"
    },
    "yield": null,
    "times": {
@@ -5945,21 +5945,22 @@
    },
    "gooMeter": 4,
    "heat": 1,
-   "tableHeat": [],
+   "tableHeat": [
+    "hot sauce"
+   ],
    "flavorTags": [
     "savory",
     "crispy",
     "bean-forward",
-    "air fried"
+    "air fried",
+    "cheesy"
    ],
-   "dietTags": [
-    "chicken"
-   ],
+   "dietTags": [],
    "ingredients": [
     {
      "id": "i1",
      "ref": "refried-beans",
-     "name": "refried beans",
+     "name": "canned refried beans",
      "qty": 1,
      "qtyMax": null,
      "unit": "can",
@@ -5974,7 +5975,7 @@
     {
      "id": "i2",
      "ref": "rotisserie-chicken",
-     "name": "cooked shredded chicken",
+     "name": "cooked chicken",
      "qty": 1.5,
      "qtyMax": null,
      "unit": "cup",
@@ -5988,6 +5989,21 @@
     },
     {
      "id": "i3",
+     "ref": "cheddar",
+     "name": "shredded cheese",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "Mix into chicken and beans before shaping. Required by user correction; exact type and amount unknown.",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
      "ref": "panko",
      "name": "panko breadcrumbs",
      "qty": 1,
@@ -6002,7 +6018,7 @@
      "substitutes": []
     },
     {
-     "id": "i4",
+     "id": "i5",
      "ref": "garlic-powder",
      "name": "garlic powder",
      "qty": 1,
@@ -6017,7 +6033,7 @@
      "substitutes": []
     },
     {
-     "id": "i5",
+     "id": "i6",
      "ref": "cumin",
      "name": "ground cumin",
      "qty": 0.5,
@@ -6032,7 +6048,7 @@
      "substitutes": []
     },
     {
-     "id": "i6",
+     "id": "i7",
      "ref": "smoked-paprika",
      "name": "smoked paprika",
      "qty": 0.5,
@@ -6047,7 +6063,7 @@
      "substitutes": []
     },
     {
-     "id": "i7",
+     "id": "i8",
      "ref": "dehydrated-onion",
      "name": "dried minced onion",
      "qty": 1,
@@ -6062,7 +6078,7 @@
      "substitutes": []
     },
     {
-     "id": "i8",
+     "id": "i9",
      "ref": "black-pepper",
      "name": "black pepper",
      "qty": 0.25,
@@ -6077,7 +6093,7 @@
      "substitutes": []
     },
     {
-     "id": "i9",
+     "id": "i10",
      "ref": "salt",
      "name": "salt",
      "qty": null,
@@ -6092,7 +6108,7 @@
      "substitutes": []
     },
     {
-     "id": "i10",
+     "id": "i11",
      "ref": "egg",
      "name": "egg",
      "qty": 1,
@@ -6107,7 +6123,7 @@
      "substitutes": []
     },
     {
-     "id": "i11",
+     "id": "i12",
      "ref": "olive-oil",
      "name": "olive oil",
      "qty": 1,
@@ -6125,44 +6141,61 @@
    "steps": [
     {
      "id": "s1",
-     "text": "Mix the shredded chicken (drained if wet) with the refried beans and the seasonings.",
+     "text": "Mix fully cooked, finely shredded chicken with refried beans, shredded cheese and seasonings. Drain excess liquid from chicken first.",
      "timerMin": null
     },
     {
      "id": "s2",
-     "text": "If it's too soft to shape, chill it a bit. Test one small ball; add the egg only if it won't hold together.",
+     "text": "Chill briefly if too soft to shape. Test a small ball; optional egg was previously proposed as a binder, but omit unless needed.",
      "timerMin": null
     },
     {
      "id": "s3",
-     "text": "Roll into bite-size balls, coat in panko, and lightly mist or brush with oil.",
+     "text": "Form bite-sized balls, roll in panko and optionally brush or mist lightly with oil.",
      "timerMin": null
     },
     {
      "id": "s4",
-     "text": "Air fry around 375°F for 10–14 minutes, turning halfway, until crisp and hot in the center. (Starting point — log what works.)",
+     "text": "Air fry at 375°F for approximately 10–14 minutes as a proposed trial setting, turning halfway. Check that centers reach 165°F and the coating is crisp.",
      "timerMin": 12
     },
     {
      "id": "s5",
-     "text": "Serve with a dipping sauce. Note what you'd change for next time.",
+     "text": "Serve hot with optional dipping sauce.",
      "timerMin": null
     }
    ],
    "storage": {
-    "fridgeDays": 3,
+    "fridgeDays": 4,
     "freezable": true,
-    "freezerMonths": null,
-    "portionTip": "Divide into shallow portions and chill promptly; freeze what will not be eaten within 3–4 days.",
-    "container": "Shallow sealed food-safe container",
-    "thaw": "Thaw in refrigerator or reheat from frozen when appropriate.",
-    "reheat": "Reheat thoroughly to 165°F (74°C).",
-    "notes": ""
+    "freezerMonths": 3,
+    "portionTip": "Chill promptly; freeze in a single layer before transferring to a sealed container.",
+    "container": "Shallow airtight food-safe container",
+    "thaw": "Thaw in the refrigerator.",
+    "reheat": "Air fry or bake until crisp and heated to 165°F."
    },
-   "serveWith": [],
+   "serveWith": [
+    "salsa",
+    "salad"
+   ],
    "toppings": [],
-   "remixes": [],
-   "variations": [],
+   "remixes": [
+    {
+     "name": "Beanball wrap",
+     "howTo": "Slice or crumble reheated beanballs into a tortilla with salsa and lettuce."
+    },
+    {
+     "name": "Beanball bowl",
+     "howTo": "Serve over rice with fresh toppings."
+    }
+   ],
+   "variations": [
+    {
+     "name": "Milder filling",
+     "change": "Omit optional cumin and smoked paprika if desired.",
+     "tested": false
+    }
+   ],
    "versions": [
     {
      "label": "original user recipe (unquantified)",
@@ -6173,15 +6206,53 @@
      "label": "app trial v1 (assistant estimate)",
      "change": "1 16-oz can beans, 1½ cups shredded chicken, up to 1 cup panko, garlic/cumin/paprika/onion/pepper; 375°F for 10–14 minutes to start",
      "why": "User explicitly asked for seasonings and approximate recipe to tweak later"
+    },
+    {
+     "label": "cheese correction",
+     "change": "Add cheese directly to the chicken-and-refried-bean mixture before shaping.",
+     "why": "User confirmed it is part of the original filling."
     }
    ],
    "estimates": {
-    "costNote": "",
-    "note": ""
+    "costTotal": null,
+    "costNote": "No confirmed recipe cost; not estimated for this export.",
+    "note": "",
+    "kcalPerServing": {
+     "min": {
+      "min": null,
+      "max": null
+     },
+     "max": {
+      "min": null,
+      "max": null
+     }
+    }
    },
    "history": [],
-   "notes": "",
-   "unknowns": [],
+   "notes": "Cheese is a required ingredient INSIDE the filling, not merely a topping. Its amount and type were not specified. Other numeric amounts and air-fryer settings are retained from the prior proposed trial, not historical measurements. The original technique is user-authored. Goo and heat scores are editorial estimates.",
+   "unknowns": [
+    "historicalExactAmounts",
+    "historicalSeasoningBlend",
+    "historicalAirFryerTimeTemp",
+    "cheeseType",
+    "microwaveWatts",
+    "vessel.minSizeQt",
+    "servings",
+    "servingSize",
+    "totalYield",
+    "kcalPerServing.min",
+    "kcalPerServing.max",
+    "times.prepMin",
+    "times.cookMin",
+    "times.totalMin",
+    "ingredients[2].qty",
+    "ingredients[9].qty",
+    "steps[0].timerMin",
+    "steps[1].timerMin",
+    "steps[2].timerMin",
+    "steps[4].timerMin",
+    "cost.total"
+   ],
    "photos": [],
    "created": "2026-12-05",
    "updated": "2026-12-05"
@@ -6778,6 +6849,927 @@
    "history": [],
    "notes": "",
    "unknowns": [],
+   "photos": [],
+   "created": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
+   "schema": 2,
+   "id": "slow-cooker-french-onion-soup",
+   "title": "Slow-Cooker French Onion Soup",
+   "tagline": "French Onion Goo without the stovetop babysitting.",
+   "description": "Slow-cooked onions in a savory broth, finished with toasted bread and melted cheese. Reconstructed from the September 4, 2026 cooking record and our subsequent discussion.",
+   "author": "Mat · Mess Kit Kitchen",
+   "source": "featured",
+   "category": "soup",
+   "method": "slow cooker",
+   "equipment": [
+    {
+     "name": "slow cooker",
+     "sizeQt": null
+    }
+   ],
+   "status": "staple",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 2,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "savory",
+    "onion",
+    "caramelized",
+    "cheesy"
+   ],
+   "dietTags": [],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 5,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "Medium, thinly sliced; recovered historical count.",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "chicken-broth",
+     "name": "chicken broth",
+     "qty": 43.5,
+     "qtyMax": null,
+     "unit": "fl oz",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Three 14.5-oz cans; recovered historical amount.",
+     "substitutes": [
+      "beef broth"
+     ]
+    },
+    {
+     "id": "i3",
+     "ref": "butter",
+     "name": "unsalted butter",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed reconstruction.",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "worcestershire",
+     "name": "Worcestershire sauce",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed reconstruction.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed reconstruction.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "thyme",
+     "name": "dried thyme",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed reconstruction.",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "black-pepper",
+     "name": "black pepper",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed reconstruction.",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "bay-leaf",
+     "name": "bay leaf",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Remove before serving; proposed.",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "agave",
+     "name": "agave syrup",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Optional; proposed amount, historical amount unknown.",
+     "substitutes": [
+      "honey"
+     ]
+    },
+    {
+     "id": "i10",
+     "ref": "bread",
+     "name": "bread",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "slice",
+     "prep": "One slice per serving, not one loaf; quantity is per serving.",
+     "group": "topping",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "swiss",
+     "name": "Swiss cheese",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "oz",
+     "prep": "",
+     "group": "topping",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Per serving; proposed amount.",
+     "substitutes": [
+      "Gruyère cheese",
+      "mozzarella cheese"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Thinly slice onions and add to slow cooker with butter.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Cook on HIGH for about 2½–4 hours, stirring occasionally, until soft and browned to your liking. Historical onion stage was about 2 hours 35 minutes. Slow cookers vary; color is the endpoint.",
+     "timerMin": 155
+    },
+    {
+     "id": "s3",
+     "text": "Add broth, Worcestershire, garlic, thyme, pepper, bay leaf and optional agave. Cook on HIGH for another 1–2 hours (proposed range).",
+     "timerMin": 60
+    },
+    {
+     "id": "s4",
+     "text": "Remove bay leaf. Ladle into broiler-safe individual ramekins, top with toasted bread and cheese, and broil briefly until melted and golden. Watch continuously.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": 3,
+    "portionTip": "Freeze the onion broth without bread or cheese; add fresh toppings when serving.",
+    "container": "Shallow airtight food-safe container",
+    "thaw": "Thaw in the refrigerator.",
+    "reheat": "Reheat leftovers to 165°F."
+   },
+   "serveWith": [
+    "toasted bread"
+   ],
+   "toppings": [
+    "Swiss cheese",
+    "Gruyère cheese",
+    "mozzarella cheese"
+   ],
+   "remixes": [
+    {
+     "name": "Onion gravy",
+     "howTo": "Use a little leftover broth and onions as a sauce over cooked meat or potatoes."
+    }
+   ],
+   "variations": [
+    {
+     "name": "Beef broth",
+     "change": "Substitute beef broth for chicken broth.",
+     "tested": false
+    },
+    {
+     "name": "Individual cheese toast",
+     "change": "Keep topping separate until serving.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "historical 2026-09-04",
+     "change": "Five onions, three cans broth; onion stage about 155 minutes on HIGH; agave mentioned; cheese toast discussed.",
+     "why": "Original cooking record."
+    },
+    {
+     "label": "reconstruction",
+     "change": "Added proposed butter, Worcestershire, herbs and individual broiled topping.",
+     "why": "Make the historical dish repeatable."
+    }
+   ],
+   "estimates": {
+    "costTotal": null,
+    "costNote": "No confirmed recipe cost; not estimated for this export.",
+    "note": "",
+    "kcalPerServing": {
+     "min": {
+      "min": null,
+      "max": null
+     },
+     "max": {
+      "min": null,
+      "max": null
+     }
+    }
+   },
+   "history": [],
+   "notes": "User reported the longer onion stage improved caramelization and tasted delicious. Historical quantities are recovered from the earlier conversation summary, not independently rechecked here. Remaining quantities and finishing method were previously proposed. Bread and cheese amounts are per serving, not batch totals. Goo and heat scores are editorial estimates.",
+   "unknowns": [
+    "historicalExactSeasoningAmounts",
+    "historicalFinalCookTime",
+    "historicalToppingAmounts",
+    "microwaveWatts",
+    "vessel.minSizeQt",
+    "servings",
+    "servingSize",
+    "totalYield",
+    "kcalPerServing.min",
+    "kcalPerServing.max",
+    "times.prepMin",
+    "times.cookMin",
+    "times.totalMin",
+    "steps[0].timerMin",
+    "steps[3].timerMin",
+    "cost.total"
+   ],
+   "photos": [],
+   "created": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
+   "schema": 2,
+   "id": "mats-lazy-tacos",
+   "title": "Mat's Lazy Tacos",
+   "tagline": "All the taco, none of the assembly.",
+   "description": "Browned ground meat and refried beans form a thick, scoopable taco filling. Add fresh toppings and eat with chips, or use it in shells and tortillas.",
+   "author": "Mat · Mess Kit Kitchen",
+   "source": "featured",
+   "category": "goo",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "large pot or skillet",
+     "sizeQt": null
+    }
+   ],
+   "status": "staple",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": null,
+    "totalMin": null
+   },
+   "gooMeter": 5,
+   "heat": 1,
+   "tableHeat": [
+    "hot sauce"
+   ],
+   "flavorTags": [
+    "taco",
+    "savory",
+    "bean-forward"
+   ],
+   "dietTags": [],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "ground-turkey",
+     "name": "ground turkey",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "User standard minimum; any ground meat works.",
+     "group": "protein",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": [
+      "ground beef",
+      "ground chicken",
+      "ground pork"
+     ]
+    },
+    {
+     "id": "i2",
+     "ref": "refried-beans",
+     "name": "canned refried beans",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "16-oz cans; one can per pound of meat.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "yellow-onion",
+     "name": "yellow onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Medium, chopped; proposed count.",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "chili-powder",
+     "name": "chili powder",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed seasoning.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed seasoning.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "garlic-powder",
+     "name": "garlic powder",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed seasoning.",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "paprika",
+     "name": "paprika",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed seasoning.",
+     "substitutes": []
+    },
+    {
+     "id": "i8",
+     "ref": "oregano",
+     "name": "dried oregano",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed seasoning.",
+     "substitutes": []
+    },
+    {
+     "id": "i9",
+     "ref": "black-pepper",
+     "name": "black pepper",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed seasoning.",
+     "substitutes": []
+    },
+    {
+     "id": "i10",
+     "ref": "msg",
+     "name": "MSG",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Previously proposed optional seasoning.",
+     "substitutes": []
+    },
+    {
+     "id": "i11",
+     "ref": "salt",
+     "name": "salt",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "pinch",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "To taste.",
+     "substitutes": []
+    },
+    {
+     "id": "i12",
+     "ref": "water",
+     "name": "water",
+     "qty": null,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": true,
+     "maybe": false,
+     "confidence": "unknown",
+     "note": "Splash as needed to loosen.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Brown ground meat with chopped onion, breaking into small pieces. Cook ground poultry to 165°F or ground beef/pork to 160°F.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Add taco seasonings and stir thoroughly.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Stir in refried beans, one can for each pound of meat. Add water if needed and heat thoroughly.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Serve in bowls with fresh toppings and tortilla chips, or fill taco shells or tortillas.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": 3,
+    "portionTip": "Freeze the cooked meat-and-bean base separately from chips and fresh toppings.",
+    "container": "Shallow airtight food-safe container",
+    "thaw": "Thaw in the refrigerator.",
+    "reheat": "Reheat leftovers to 165°F."
+   },
+   "serveWith": [
+    "tortilla chips",
+    "taco shells",
+    "flour tortillas",
+    "rice"
+   ],
+   "toppings": [
+    "tomato",
+    "lettuce",
+    "yellow onion",
+    "sliced black olives",
+    "salsa",
+    "shredded cheese",
+    "sour cream",
+    "guacamole"
+   ],
+   "remixes": [
+    {
+     "name": "Burrito filling",
+     "howTo": "Roll warmed meat-and-bean base into tortillas with fresh toppings."
+    },
+    {
+     "name": "Loaded nachos",
+     "howTo": "Spread warm base over chips and top with cheese and salsa."
+    },
+    {
+     "name": "Taco salad",
+     "howTo": "Serve over lettuce with tomatoes and salsa."
+    }
+   ],
+   "variations": [
+    {
+     "name": "Flexible meat",
+     "change": "Use any ground meat, keeping one can of refried beans per pound.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "original",
+     "change": "Brown at least 2 lb ground meat with onion and taco seasonings; add one can refried beans per pound; serve with fresh toppings.",
+     "why": "User personal staple."
+    },
+    {
+     "label": "reconstruction",
+     "change": "Added proposed spice quantities and serving variations.",
+     "why": "Provide a repeatable starting point."
+    }
+   ],
+   "estimates": {
+    "costTotal": null,
+    "costNote": "No confirmed recipe cost; not estimated for this export.",
+    "note": "",
+    "kcalPerServing": {
+     "min": {
+      "min": null,
+      "max": null
+     },
+     "max": {
+      "min": null,
+      "max": null
+     }
+    }
+   },
+   "history": [],
+   "notes": "The one-can-per-pound ratio is user-authored; 2 lb is the usual minimum. Seasoning amounts are the previously discussed proposals, not recovered measurements. Fresh toppings and chips are excluded from the base batch. Goo and heat scores are editorial estimates.",
+   "unknowns": [
+    "historicalSeasoningAmounts",
+    "microwaveWatts",
+    "vessel.minSizeQt",
+    "servings",
+    "servingSize",
+    "totalYield",
+    "kcalPerServing.min",
+    "kcalPerServing.max",
+    "times.prepMin",
+    "times.cookMin",
+    "times.totalMin",
+    "ingredients[10].qty",
+    "ingredients[11].qty",
+    "steps[0].timerMin",
+    "steps[1].timerMin",
+    "steps[2].timerMin",
+    "steps[3].timerMin",
+    "cost.total"
+   ],
+   "photos": [],
+   "created": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
+   "schema": 2,
+   "id": "seven-layer-taco-dip",
+   "title": "Seven-Layer Taco Dip",
+   "tagline": "Seven layers of reasons not to put the chips away.",
+   "description": "A chilled, no-cook layered bean dip based on Mat’s remembered seven ingredients. The quantities and layer order are the previously discussed reconstruction, not a verified historical batch.",
+   "author": "Mat · Mess Kit Kitchen",
+   "source": "featured",
+   "category": "side",
+   "method": "other",
+   "equipment": [
+    {
+     "name": "9-by-13-inch dish",
+     "sizeQt": null
+    }
+   ],
+   "status": "testing",
+   "servings": null,
+   "servingSize": {
+    "qty": 15,
+    "unit": "fl oz"
+   },
+   "yield": null,
+   "times": {
+    "prepMin": null,
+    "cookMin": 0,
+    "totalMin": null
+   },
+   "gooMeter": 5,
+   "heat": 0,
+   "tableHeat": [],
+   "flavorTags": [
+    "creamy",
+    "taco",
+    "fresh",
+    "layered"
+   ],
+   "dietTags": [],
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "refried-beans",
+     "name": "canned refried beans",
+     "qty": 2,
+     "qtyMax": null,
+     "unit": "can",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "16-oz cans; proposed amount.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "guacamole",
+     "name": "guacamole",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Proposed amount.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "sour-cream",
+     "name": "sour cream",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Proposed amount.",
+     "substitutes": [
+      "plain Greek yogurt"
+     ]
+    },
+    {
+     "id": "i4",
+     "ref": "salsa",
+     "name": "salsa",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Drain excess liquid; proposed amount.",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "cheddar",
+     "name": "shredded cheese",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "topping",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Proposed amount.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "tomato",
+     "name": "tomato",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Diced, drained; proposed amount.",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "black-olives",
+     "name": "sliced black olives",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "topping",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Drained; proposed amount.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Spread refried beans evenly in the dish.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Layer guacamole, sour cream, salsa, shredded cheese, diced tomatoes and sliced black olives in that order.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Cover and refrigerate until serving. Serve chilled with tortilla chips.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 3,
+    "freezable": false,
+    "freezerMonths": null,
+    "portionTip": "Refrigerate promptly; serve in small batches and avoid leaving out over two hours.",
+    "container": "Covered shallow serving dish",
+    "thaw": "Not recommended for freezing.",
+    "reheat": "Serve cold."
+   },
+   "serveWith": [
+    "tortilla chips"
+   ],
+   "toppings": [],
+   "remixes": [
+    {
+     "name": "Taco bowls",
+     "howTo": "Spoon chilled dip onto a bowl of rice or lettuce."
+    },
+    {
+     "name": "Burrito filling",
+     "howTo": "Use as a cold topping for a warm burrito."
+    }
+   ],
+   "variations": [
+    {
+     "name": "Greek yogurt",
+     "change": "Replace sour cream with plain Greek yogurt.",
+     "tested": false
+    },
+    {
+     "name": "Lazy Tacos base",
+     "change": "Use cooled Lazy Tacos in place of plain refried beans.",
+     "tested": false
+    },
+    {
+     "name": "Extra toppings",
+     "change": "Add green onions, lettuce or jalapeños if desired.",
+     "tested": false
+    }
+   ],
+   "versions": [
+    {
+     "label": "original recollection",
+     "change": "Refried beans, sour cream, cheese, tomatoes, black olives, salsa and guacamole.",
+     "why": "User recalled a previous no-cook dip."
+    },
+    {
+     "label": "reconstruction",
+     "change": "Proposed quantities and seven-layer assembly.",
+     "why": "Make the remembered dip repeatable."
+    }
+   ],
+   "estimates": {
+    "costTotal": null,
+    "costNote": "No confirmed recipe cost; not estimated for this export.",
+    "note": "",
+    "kcalPerServing": {
+     "min": {
+      "min": null,
+      "max": null
+     },
+     "max": {
+      "min": null,
+      "max": null
+     }
+    }
+   },
+   "history": [],
+   "notes": "User recalled making a very good seven-layer dip previously. All seven ingredients came from that recollection; exact quantities and sequence are proposed. This specific reconstructed version is not confirmed cooked or assembled. No cooking required. Goo and heat scores are editorial estimates.",
+   "unknowns": [
+    "historicalLayerAmounts",
+    "historicalLayerOrder",
+    "microwaveWatts",
+    "vessel.minSizeQt",
+    "servings",
+    "servingSize",
+    "totalYield",
+    "kcalPerServing.min",
+    "kcalPerServing.max",
+    "times.prepMin",
+    "times.totalMin",
+    "steps[0].timerMin",
+    "steps[1].timerMin",
+    "steps[2].timerMin",
+    "storage.freezerMonths",
+    "cost.total"
+   ],
    "photos": [],
    "created": "2026-12-05",
    "updated": "2026-12-05"
