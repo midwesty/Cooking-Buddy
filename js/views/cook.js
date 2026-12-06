@@ -1,5 +1,5 @@
 // Live cooking dashboard: several dishes at once, many timers, step-by-step, on-the-fly changes, wrap-up.
-import { S, getRecipe, saveRecipe, saveLog, saveCabinetItem, deleteCabinetItem, myPots, saveEquipment, catalogEquipment, newId, savePhoto, stockOf, ctx } from '../state.js';
+import { S, getRecipe, saveRecipe, saveLog, saveCabinetItem, deleteCabinetItem, myPots, saveEquipment, catalogEquipment, newId, savePhoto, stockOf, ctx, saveSettings } from '../state.js';
 import { db } from '../store.js';
 import { esc, icon, $, $$, openDialog, confirmDialog, toast, announce, starsInput, wireStars, today, addDays, resizeImage, promptDialog } from '../ui.js';
 import { fmtIngAmount } from './recipe.js';
@@ -11,6 +11,8 @@ import { go } from '../app.js';
 import { speechAPI, IOS_OTHER } from '../quickadd.js';
 import { stopAlarm, getSession, setSession, persist, onCook, addTimer, timerAction, sortedTimers, stageOf, remaining, mmss, agoText, shortcutURL, miniSupported, openMini } from '../cooking.js';
 import { emptyArt } from '../art.js';
+import { needsFor, gearState, gearLabel, setGear } from '../gear.js';
+import { gearQuestion, handleGearClick } from '../gearui.js';
 
 const UNITS = ['whole', 'tsp', 'tbsp', 'cup', 'fl oz', 'oz', 'lb', 'g', 'ml', 'l', 'qt', 'can', 'clove', 'stalk', 'bag', 'jar', 'packet', 'bunch', 'pinch'];
 const STOP = new Set(['powder', 'pepper', 'sauce', 'juice', 'oil', 'blend', 'mix', 'base', 'fresh', 'frozen', 'canned', 'dried', 'ground', 'yellow', 'green', 'white', 'black', 'red', 'chicken', 'cubes', 'flakes', 'paste', 'seasoned', 'instant', 'large', 'small']);
@@ -130,6 +132,7 @@ function paint(main) {
       <button class="btn small" data-act="voice" aria-pressed="${!!recog}" title="Hands-free commands">${icon('mic')}<span>Hands-free</span></button>
       <button class="btn small" data-act="add-dish">${icon('plus')}<span>Add a dish</span></button>
     </div>
+    ${unknownFor(r).filter(t => !askedThisCook.has(t)).map(t => gearQuestion(t, { where: 'cook' })).join('')}
     ${session.recipes.length > 1 ? `<div class="cook-tabs" role="tablist" aria-label="Dishes cooking now">${session.recipes.map((x, i) => `<button role="tab" class="chip" aria-selected="${i === session.active}" aria-pressed="${i === session.active}" data-tab="${i}">${esc(getRecipe(x.id)?.title || '')} · ${Math.min(x.step + 1, (getRecipe(x.id)?.steps || []).length)}/${(getRecipe(x.id)?.steps || []).length}</button>`).join('')}</div>` : ''}
     <section aria-label="Timers" class="timer-sec"><div class="row" id="timer-head" aria-live="off"></div><div class="timers" id="timers"></div></section>
     <div class="cook">
@@ -195,6 +198,8 @@ function amountFor(d, ing) {
 
 function wire(main) {
   main.onclick = async e => {
+    const gs = e.target.closest('[data-gearset]');
+    if (gs) { askedThisCook.add(gs.dataset.geartype); await handleGearClick(e); paint(main); return; }
     const b = e.target.closest('button, input[data-check]');
     if (!b) return;
     const d = dish(), r = recipeOf(d), ds = b.dataset;
@@ -515,8 +520,18 @@ async function wrapUp(main) {
   if (!session.recipes.length && !session.timers.length) { setSession(null); session = null; }
   else persist();
   toast(`Nice cook!${fz ? ` ${fz} portion${fz > 1 ? 's' : ''} in the freezer.` : ''}`);
+  // they just cooked with gear we didn't know about: offer to remember it (asked once per kind)
+  const unk = unknownFor(target).filter(t => !(S.settings.gearAskedAfter || []).includes(t));
+  if (unk.length) setTimeout(async () => {
+    const t = unk[0];
+    await saveSettings({ gearAskedAfter: [...(S.settings.gearAskedAfter || []), t] });
+    if (await confirmDialog(`Add ${gearLabel(t).toLowerCase()} to your kitchen?`, `You just cooked with one. Adding it means Make it now and Lift the Lid can count on it.`, { ok: 'Add it', cancel: 'Not mine' })) await setGear(t, 'have');
+  }, 900);
   go(session && session.recipes.length ? '/cook' : '/recipe/' + encodeURIComponent(target.id));
 }
+// gear this recipe needs that we haven't learned about yet
+const askedThisCook = new Set();
+const unknownFor = r => needsFor(r).filter(t => gearState(t) === 'unknown');
 
 function ratingRow(people, n) {
   return `<div class="grid-2" data-rating="${n}" style="align-items:end">

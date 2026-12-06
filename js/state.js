@@ -20,7 +20,7 @@ const LEVELS = {
 
 const listeners = new Set();
 export const S = {
-  aisles: [], catalog: null, equipmentCatalog: [], safety: null, collection: null,
+  aisles: [], catalog: null, equipmentCatalog: [], gearTypes: {}, gearSections: [], safety: null, collection: null,
   featured: [], userRecipes: [], recipes: new Map(),
   logs: [], cabinet: [], prices: [], people: [], kitchen: [], shopping: [], receiptDict: [], eats: [], waste: [], mealPlan: {}, dayNotes: {},
   settings: { ...DEFAULT_SETTINGS },
@@ -38,6 +38,7 @@ export async function load() {
   S.aisles = idx.aisles;
   S.catalog = buildCatalogIndex(aisles.flatMap(a => a.items));
   S.equipmentCatalog = eq.items;
+  S.gearTypes = eq.types || {}; S.gearSections = eq.sections || [];
   S.safety = safety;
   S.collection = rec.collection;
   S.featured = [...rec.recipes, ...(basics.recipes || [])];

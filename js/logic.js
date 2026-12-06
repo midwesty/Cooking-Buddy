@@ -1,5 +1,6 @@
 // Search, "what can I make", and other cross-cutting helpers.
 import { S, ctx, stockOf, avgRating, logsFor, feature, on } from './state.js';
+import { gearReport, gearState } from './gear.js';
 import { calcRecipe, mid, needsChecking } from './calc.js';
 import { norm } from './convert.js';
 import { convert, displayQty, unitLabel, fmtNum, toGrams } from './units.js';
@@ -75,11 +76,15 @@ export function makeability(r) {
   }
   if (r.needsScrapBag && !((S.settings.scrapBag?.veg || 0) >= 4)) missing.push({ id: 'scrapbag', name: 'a fuller scrap bag (about 8 cups)', ref: null });
   const n = missing.length;
-  const tier = n === 0 ? (ahead.length ? 'ahead' : subs.length ? 'swap' : 'now') : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
-  return { tier, missing, minorMissing, subs, forms, low, ahead };
+  const gear = gearReport(r);
+  // food first; then gear you've said you don't have; then prep that fits in today
+  const tier = n === 0 ? (gear.missing.length ? 'gear' : ahead.length ? 'ahead' : subs.length ? 'swap' : 'now') : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
+  return { tier, missing, minorMissing, subs, forms, low, ahead, gear, prepMin: ahead.length ? beanPrepMin() : 0 };
 }
-export const TIER_LABEL = { now: 'Make it now', swap: 'Make it now with a swap', ahead: 'Plan ahead: soak beans', one: 'Missing 1 thing', two: 'Missing 2 things', more: 'Need a shopping trip' };
-export const TIER_ORDER = ['now', 'swap', 'ahead', 'one', 'two', 'more'];
+export const TIER_LABEL = { now: 'Make it now', swap: 'Make it now with a swap', ahead: 'Make it today, with bean prep', gear: 'Needs equipment', one: 'Missing 1 thing', two: 'Missing 2 things', more: 'Need a shopping trip' };
+export const TIER_ORDER = ['now', 'swap', 'ahead', 'gear', 'one', 'two', 'more'];
+// Dry beans the same day: quick soak (about an hour) plus cooking. A pressure cooker cuts the cooking.
+export const beanPrepMin = () => gearState('pressure cooker') === 'have' ? 90 : 180;
 // Does the shopping list need this ingredient? (respects forms; swaps still listed)
 export function needToBuy(ing) {
   if (!ing.ref || ing.ref === 'water' || S.catalog.byId.get(ing.ref)?.staple) return false;
@@ -93,7 +98,7 @@ export const hasCabinet = () => S.cabinet.some(c => !c.recipeId);
 export const DEFAULT_FILTERS = {
   q: '', sort: 'smart', category: [], method: [], status: [], gooMin: 1, gooMax: 5, heatMax: 5,
   kcalMax: null, proteinMin: null, fiberMin: null, sugarMax: null, sodiumMax: null, costMax: null,
-  makeNow: false, favorites: false, underTarget: false, highProtein: false, highFiber: false,
+  makeNow: false, includePrep: false, favorites: false, underTarget: false, highProtein: false, highFiber: false,
   hidAvoid: true, allergens: [], diets: [], photosOnly: false, mine: false, needsCheck: false
 };
 export function loadFilters() { try { return { ...DEFAULT_FILTERS, ...JSON.parse(localStorage.getItem('cb-filters') || '{}'), q: '' }; } catch (e) { return { ...DEFAULT_FILTERS }; } }
@@ -174,7 +179,7 @@ export function searchRecipes(f) {
     if (f.allergens.length && r.ingredients.some(i => counts(i) && (S.catalog.byId.get(i.ref)?.allergens || []).some(a => f.allergens.includes(a)))) continue;
     if (f.hidAvoid && avoid.length && r.ingredients.some(i => counts(i) && avoid.some(a => norm(i.name).includes(a)))) continue;
     let mk = null;
-    if (hasCabinet()) { mk = makeability(r); if (f.makeNow && mk.tier !== 'now' && mk.tier !== 'swap') continue; }
+    if (hasCabinet()) { mk = makeability(r); if (f.makeNow && !(mk.tier === 'now' || mk.tier === 'swap' || (f.includePrep && mk.tier === 'ahead'))) continue; }
     res.push({ r, c, score, mk, cps });
   }
   const sorters = {
@@ -197,7 +202,7 @@ const nz = (v, d = 1e9) => v == null || isNaN(v) ? (d === -1 ? -1e9 : d) : v;
 export function isFav(r) { return !!(r.favorite || (S.settings.favorites || []).includes(r.id)); }
 const fav = r => (isFav(r) ? 2 : 0) + (r.status === 'staple' ? 1 : 0);
 const statusRank = r => r.inProgress ? 3 : ({ staple: 0, testing: 1, idea: 2 }[r.status] ?? 1);
-const tierRank = mk => mk ? ({ now: 0, swap: 1, ahead: 2, one: 3, two: 4, more: 5 }[mk.tier]) : 6;
+const tierRank = mk => mk ? ({ now: 0, swap: 1, ahead: 2, gear: 3, one: 4, two: 5, more: 6 }[mk.tier]) : 7;
 export function lastCook(r) { const l = logsFor(r.id)[0]; return l ? l.date || '' : ''; }
 
 // ---------- freezer/fridge meals ----------

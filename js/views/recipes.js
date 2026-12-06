@@ -2,6 +2,7 @@ import { S, on, feature } from '../state.js';
 import { esc, icon, openDialog, $ } from '../ui.js';
 import { searchRecipes, loadFilters, saveFilters, activeFilterCount, DEFAULT_FILTERS, hasCabinet, DIETS } from '../logic.js';
 import { recipeCard, hydratePhotos, CATEGORIES, METHODS, STATUSES, emptyState, setTopActions } from './common.js';
+import { gearBanner, handleGearClick } from '../gearui.js';
 
 const ALLERGENS = [['milk', 'Dairy'], ['egg', 'Egg'], ['wheat', 'Wheat / gluten'], ['soy', 'Soy'], ['fish', 'Fish'], ['shellfish', 'Shellfish'], ['peanut', 'Peanut'], ['treenut', 'Tree nut'], ['sesame', 'Sesame']];
 const SORTS = [['smart', 'Best match'], ['name', 'A–Z'], ['recent', 'Recently cooked'], ['rating', 'Top rated'], ['kcal', 'Fewest calories'], ['protein', 'Most protein'], ['fiber', 'Most fiber'], ['cost', 'Cheapest per serving'], ['goo', 'Gooiest'], ['make', 'Easiest to make now']];
@@ -25,11 +26,13 @@ export async function render(main, _p, query) {
       </div>
     </div>
     ${uses ? `<div class="callout row between" style="margin-top:.75rem"><span>${icon('leaf')} Recipes that use <b>${esc(S.catalog.byId.get(uses)?.name || uses)}</b></span><a class="btn small" href="#/recipes">Show all</a></div>` : ''}
+    <div id="gearban"></div>
     <p class="sr-only" id="rcount" aria-live="polite"></p>
     <div class="grid" id="rlist" style="margin-top:1rem"></div>`;
 
   const quickDefs = () => [
     ['makeNow', 'Can make now', hasCabinet()],
+    ['includePrep', '+ Ready today with prep', hasCabinet() && f.makeNow],
     ['favorites', 'Favorites', true],
     ['underTarget', `Under ${S.settings.calorieTarget || 400} cal`, !!feature('nutrition')],
     ['highProtein', 'High protein', !!feature('nutrition')],
@@ -41,6 +44,7 @@ export async function render(main, _p, query) {
     $('#fcount', main).textContent = n ? ` (${n})` : '';
     $('#clear', main).hidden = !(n || quickDefs().some(q => f[q[0]]));
     const res = searchRecipes(uses ? { ...f, uses } : f);
+    $('#gearban', main).innerHTML = f.makeNow ? gearBanner() : '';
     const list = $('#rlist', main);
     list.innerHTML = res.length ? res.map(x => recipeCard(x.r, { mk: x.mk })).join('') : emptyState('search', 'Nothing matches', 'Try fewer filters or a different word.', `<button class="btn" data-clear>Clear filters</button>`);
     $('#rcount', main).textContent = `${res.length} recipe${res.length === 1 ? '' : 's'}`;
@@ -50,14 +54,15 @@ export async function render(main, _p, query) {
   let t;
   $('#rq', main).addEventListener('input', e => { f.q = e.target.value; clearTimeout(t); t = setTimeout(draw, 120); });
   $('#sort', main).addEventListener('change', e => { f.sort = e.target.value; draw(); });
-  main.addEventListener('click', e => {
+  main.addEventListener('click', async e => {
+    if (await handleGearClick(e)) { draw(); return; }
     const q = e.target.closest('[data-q]');
     if (q) { f[q.dataset.q] = !f[q.dataset.q]; draw(); return; }
     if (e.target.closest('#clear') || e.target.closest('[data-clear]')) { Object.assign(f, { ...DEFAULT_FILTERS, sort: f.sort }); $('#rq', main).value = ''; draw(); }
   });
   $('#more-filters', main).addEventListener('click', () => filterDialog(f).then(draw));
   draw();
-  return on(w => { if (['recipes', 'cabinet', 'prices', 'logs', 'settings'].includes(w)) draw(); });
+  return on(w => { if (['recipes', 'cabinet', 'prices', 'logs', 'settings', 'kitchen'].includes(w)) draw(); });
 }
 
 async function filterDialog(f) {

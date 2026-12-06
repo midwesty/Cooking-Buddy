@@ -69,6 +69,7 @@ export function metrics() {
     prices: S.prices.length,
     cabinet: S.cabinet.length,
     people: S.people.length,
+    gearAnswered: Object.keys(S.gearTypes || {}).filter(t => S.gearTypes[t].required && !S.gearTypes[t].assumed && ['have', 'no'].includes(S.settings.gear?.[t] || (S.kitchen.some(k => (k.type || S.equipmentCatalog.find(e => e.id === k.ref)?.type) === t) ? 'have' : ''))).length,
     fromDry: logs.filter(l => ['pot-of-beans', 'refried-beans-from-dry', 'lentil-base'].includes(l.recipeId)).length + (S.settings.beanBatches || 0)
   };
 }

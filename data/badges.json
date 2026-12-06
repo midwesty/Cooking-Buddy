@@ -30,6 +30,7 @@
     { "id": "measure-twice", "name": "Measure Twice", "metric": "measuredCooks", "tiers": [1, 5], "glyph": "scale", "color": "#6e5a3c", "how": "Weigh the pot or measure the yield after cooking.", "unit": "cook" },
     { "id": "price-checker", "name": "Price Checker", "metric": "prices", "tiers": [10, 50], "glyph": "receipt", "color": "#4a6a4a", "how": "Record what you actually pay (receipts count).", "unit": "price" },
     { "id": "stocked-pantry", "name": "Stocked Pantry", "metric": "cabinet", "tiers": [10, 30], "glyph": "cabinet", "color": "#7a5a3a", "how": "Keep track of what's in your cabinet.", "unit": "item" },
+    { "id": "gear-check", "name": "Gear Check", "metric": "gearAnswered", "tiers": [6], "glyph": "wrench", "color": "#5a5a3a", "how": "Tell Mess Kit what gear you have (slow cooker, air fryer, canner…).", "unit": "item" },
     { "id": "family-table", "name": "Family Table", "metric": "people", "tiers": [2, 4], "glyph": "people", "color": "#8a4a5a", "how": "Add the people you cook for.", "unit": "person" }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "items": [
   {
    "id": "saucepan-1",
@@ -483,7 +483,7 @@
   },
   {
    "id": "saute-pan-5",
-   "name": "5-quart saut\u00e9 pan",
+   "name": "5-quart sauté pan",
    "type": "skillet",
    "capacityQt": 5,
    "diameterIn": 12,
@@ -499,7 +499,7 @@
   },
   {
    "id": "sheet-pan-half",
-   "name": "half sheet pan (18\u00d713)",
+   "name": "half sheet pan (18×13)",
    "type": "sheet pan",
    "widthIn": 18,
    "lengthIn": 13,
@@ -513,7 +513,7 @@
   },
   {
    "id": "sheet-pan-quarter",
-   "name": "quarter sheet pan (13\u00d79)",
+   "name": "quarter sheet pan (13×9)",
    "type": "sheet pan",
    "widthIn": 13,
    "lengthIn": 9,
@@ -527,7 +527,7 @@
   },
   {
    "id": "baking-dish-9x13",
-   "name": "9\u00d713 baking dish",
+   "name": "9×13 baking dish",
    "type": "baking dish",
    "capacityQt": 3,
    "heat": [
@@ -539,7 +539,7 @@
   },
   {
    "id": "baking-dish-8x8",
-   "name": "8\u00d78 baking dish",
+   "name": "8×8 baking dish",
    "type": "baking dish",
    "capacityQt": 2,
    "heat": [
@@ -551,7 +551,7 @@
   },
   {
    "id": "baking-dish-5x5",
-   "name": "5\u00d75 baking dish",
+   "name": "5×5 baking dish",
    "type": "baking dish",
    "capacityQt": 0.75,
    "heat": [
@@ -649,7 +649,7 @@
   {
    "id": "immersion-blender",
    "name": "immersion blender",
-   "type": "tool",
+   "type": "blender",
    "aliases": [
     "stick blender"
    ]
@@ -759,6 +759,414 @@
    "type": "container",
    "portionFlOz": 32,
    "notes": "Leave 1 inch headspace when freezing."
+  },
+  {
+   "id": "air-fryer-small",
+   "name": "small air fryer (2–3 qt)",
+   "type": "air fryer",
+   "capacityQt": 2.5,
+   "heat": [
+    "air fryer"
+   ]
+  },
+  {
+   "id": "air-fryer-oven",
+   "name": "air fryer oven",
+   "type": "air fryer",
+   "capacityQt": 10,
+   "heat": [
+    "air fryer"
+   ]
+  },
+  {
+   "id": "toaster-oven",
+   "name": "toaster oven",
+   "type": "toaster oven",
+   "heat": [
+    "oven"
+   ]
+  },
+  {
+   "id": "blender",
+   "name": "countertop blender",
+   "type": "blender"
+  },
+  {
+   "id": "food-processor",
+   "name": "food processor",
+   "type": "blender"
+  },
+  {
+   "id": "stand-mixer",
+   "name": "stand mixer",
+   "type": "mixer"
+  },
+  {
+   "id": "hand-mixer",
+   "name": "hand mixer",
+   "type": "mixer"
+  },
+  {
+   "id": "grill-outdoor",
+   "name": "outdoor grill",
+   "type": "grill",
+   "heat": [
+    "grill"
+   ]
+  },
+  {
+   "id": "grill-pan",
+   "name": "grill pan",
+   "type": "skillet",
+   "heat": [
+    "stovetop"
+   ],
+   "aliases": [
+    "griddle"
+   ]
+  },
+  {
+   "id": "cast-iron-10",
+   "name": "10-inch cast-iron skillet",
+   "type": "skillet",
+   "diameterIn": 10,
+   "heat": [
+    "stovetop",
+    "oven"
+   ]
+  },
+  {
+   "id": "wok",
+   "name": "wok",
+   "type": "skillet",
+   "heat": [
+    "stovetop"
+   ]
+  },
+  {
+   "id": "dehydrator",
+   "name": "food dehydrator",
+   "type": "dehydrator"
+  },
+  {
+   "id": "freeze-dryer",
+   "name": "home freeze dryer",
+   "type": "freeze dryer",
+   "aliases": [
+    "harvest right"
+   ]
+  },
+  {
+   "id": "wb-canner",
+   "name": "water-bath canner",
+   "type": "water-bath canner",
+   "capacityQt": 21,
+   "aliases": [
+    "boiling-water canner"
+   ]
+  },
+  {
+   "id": "pc-dial",
+   "name": "pressure canner (dial gauge)",
+   "type": "pressure canner",
+   "gauge": "dial"
+  },
+  {
+   "id": "pc-weighted",
+   "name": "pressure canner (weighted gauge)",
+   "type": "pressure canner",
+   "gauge": "weighted"
+  },
+  {
+   "id": "jar-lifter",
+   "name": "jar lifter",
+   "type": "tool"
+  },
+  {
+   "id": "canning-funnel",
+   "name": "canning funnel",
+   "type": "tool"
+  },
+  {
+   "id": "loaf-pan",
+   "name": "loaf pan (9×5)",
+   "type": "bakeware"
+  },
+  {
+   "id": "muffin-tin",
+   "name": "muffin tin",
+   "type": "bakeware",
+   "aliases": [
+    "cupcake pan"
+   ]
+  },
+  {
+   "id": "cooling-rack",
+   "name": "wire cooling rack",
+   "type": "bakeware",
+   "aliases": [
+    "baking rack"
+   ]
+  },
+  {
+   "id": "cake-pan-9",
+   "name": "9-inch round cake pan",
+   "type": "bakeware"
+  },
+  {
+   "id": "casserole-2qt",
+   "name": "2-quart glass casserole",
+   "type": "baking dish",
+   "capacityQt": 2
+  },
+  {
+   "id": "thermometer",
+   "name": "instant-read thermometer",
+   "type": "tool",
+   "aliases": [
+    "meat thermometer"
+   ]
+  },
+  {
+   "id": "scale",
+   "name": "kitchen scale",
+   "type": "tool"
+  },
+  {
+   "id": "skewers",
+   "name": "skewers",
+   "type": "tool",
+   "aliases": [
+    "kebab"
+   ]
+  },
+  {
+   "id": "ladle",
+   "name": "ladle",
+   "type": "tool"
+  },
+  {
+   "id": "colander",
+   "name": "colander",
+   "type": "tool",
+   "aliases": [
+    "strainer"
+   ]
+  },
+  {
+   "id": "potato-masher",
+   "name": "potato masher",
+   "type": "tool"
+  },
+  {
+   "id": "cutting-board",
+   "name": "cutting board",
+   "type": "tool"
+  },
+  {
+   "id": "chef-knife",
+   "name": "chef's knife",
+   "type": "tool"
+  },
+  {
+   "id": "measuring",
+   "name": "measuring cups & spoons",
+   "type": "tool"
+  },
+  {
+   "id": "vacuum-sealer",
+   "name": "vacuum sealer",
+   "type": "tool"
+  },
+  {
+   "id": "mylar",
+   "name": "mylar bags & oxygen absorbers",
+   "type": "container"
+  },
+  {
+   "id": "ruler",
+   "name": "ruler or tape measure",
+   "type": "tool"
   }
+ ],
+ "types": {
+  "stovetop": {
+   "label": "Stovetop",
+   "section": "basics",
+   "required": true,
+   "assumed": true
+  },
+  "oven": {
+   "label": "Oven",
+   "section": "basics",
+   "required": true,
+   "assumed": true
+  },
+  "microwave": {
+   "label": "Microwave",
+   "section": "appliances",
+   "required": true,
+   "assumed": true,
+   "unlocks": "Exact reheat and microwave-recipe times for your wattage."
+  },
+  "stockpot": {
+   "label": "Stockpots",
+   "section": "pots",
+   "required": false
+  },
+  "saucepan": {
+   "label": "Saucepans",
+   "section": "pots",
+   "required": false
+  },
+  "dutch oven": {
+   "label": "Dutch ovens",
+   "section": "pots",
+   "required": false
+  },
+  "skillet": {
+   "label": "Skillets & sauté pans",
+   "section": "pots",
+   "required": false
+  },
+  "slow cooker": {
+   "label": "Slow cooker",
+   "section": "appliances",
+   "required": true,
+   "unlocks": "Slow-cooker recipes in Make it now and Lift the Lid."
+  },
+  "pressure cooker": {
+   "label": "Pressure cooker / Instant Pot",
+   "section": "appliances",
+   "required": true,
+   "unlocks": "Faster bean times, and pressure-cooker recipes."
+  },
+  "air fryer": {
+   "label": "Air fryer",
+   "section": "appliances",
+   "required": true,
+   "unlocks": "Air-fryer recipes in Make it now and Lift the Lid."
+  },
+  "rice cooker": {
+   "label": "Rice cooker",
+   "section": "appliances",
+   "required": true,
+   "unlocks": "Rice-cooker recipes."
+  },
+  "toaster oven": {
+   "label": "Toaster oven",
+   "section": "appliances",
+   "required": false
+  },
+  "blender": {
+   "label": "Blenders & processors",
+   "section": "appliances",
+   "required": false
+  },
+  "mixer": {
+   "label": "Mixers",
+   "section": "appliances",
+   "required": false
+  },
+  "grill": {
+   "label": "Grill",
+   "section": "appliances",
+   "required": true,
+   "unlocks": "Grill recipes."
+  },
+  "dehydrator": {
+   "label": "Dehydrator",
+   "section": "preserving",
+   "required": true,
+   "unlocks": "Dehydrator recipes."
+  },
+  "freeze dryer": {
+   "label": "Freeze dryer",
+   "section": "preserving",
+   "required": true,
+   "unlocks": "Freeze-drying leftovers into Preserved."
+  },
+  "water-bath canner": {
+   "label": "Water-bath canner",
+   "section": "preserving",
+   "required": true,
+   "unlocks": "Boiling-water canning in the Canning & pickling guide."
+  },
+  "pressure canner": {
+   "label": "Pressure canner",
+   "section": "preserving",
+   "required": true,
+   "unlocks": "Pressure canning (soups, stock, beans, chili) in the guide."
+  },
+  "sheet pan": {
+   "label": "Sheet pans",
+   "section": "bakeware",
+   "required": false
+  },
+  "baking dish": {
+   "label": "Baking dishes",
+   "section": "bakeware",
+   "required": false
+  },
+  "bakeware": {
+   "label": "Other bakeware",
+   "section": "bakeware",
+   "required": false
+  },
+  "bowl": {
+   "label": "Bowls",
+   "section": "tools",
+   "required": false
+  },
+  "kettle": {
+   "label": "Kettle",
+   "section": "tools",
+   "required": false
+  },
+  "tool": {
+   "label": "Tools",
+   "section": "tools",
+   "required": false
+  },
+  "freezer": {
+   "label": "Freezers",
+   "section": "storage",
+   "required": false
+  },
+  "container": {
+   "label": "Containers",
+   "section": "storage",
+   "required": false
+  }
+ },
+ "sections": [
+  [
+   "basics",
+   "The basics"
+  ],
+  [
+   "pots",
+   "Pots & pans"
+  ],
+  [
+   "appliances",
+   "Small appliances"
+  ],
+  [
+   "bakeware",
+   "Bakeware"
+  ],
+  [
+   "preserving",
+   "Preserving"
+  ],
+  [
+   "tools",
+   "Tools"
+  ],
+  [
+   "storage",
+   "Storage"
+  ]
  ]
 }

@@ -5,12 +5,13 @@ import { S, getRecipe, thawStatus } from './state.js';
 import { esc, icon, openDialog, relDays, today, addDays } from './ui.js';
 import { searchRecipes, DEFAULT_FILTERS, hasCabinet, isFav } from './logic.js';
 import { potArt } from './art.js';
+import { gearBanner, handleGearClick } from './gearui.js';
 
 // What kind of dish? Building blocks (stock, sauce, cooked beans, bases) never come up — they aren't a meal.
 export const COURSES = [['any', 'Surprise me'], ['main', 'Main meal'], ['side', 'Sides'], ['snack', 'Snacks'], ['dessert', 'Desserts'], ['drink', 'Drinks']];
 const COURSE_OF = { soup: 'main', stew: 'main', chili: 'main', curry: 'main', goo: 'main', main: 'main', other: 'main', side: 'side', snack: 'snack', dessert: 'dessert', drink: 'drink' };
 export const courseOf = r => r ? (COURSE_OF[r.category] || null) : 'main';
-export function candidates(course = 'any') {
+export function candidates(course = 'any', includePrep = false) {
   const out = [], t = today();
   const fits = r => { const k = courseOf(r); return k && (course === 'any' || k === course); };
   for (const c of S.cabinet) {
@@ -29,8 +30,9 @@ export function candidates(course = 'any') {
       out.push({ kind: 'freezer', weight: 1.5, name, r, c, why: `In your freezer${c.portions ? `, ${c.portions} portion${c.portions > 1 ? 's' : ''}` : ''}.${thaw}`, go: '#/cabinet/freezer' });
     }
   }
-  if (hasCabinet()) for (const x of searchRecipes({ ...DEFAULT_FILTERS, makeNow: true, hidAvoid: true }).filter(x => fits(x.r)).slice(0, 15)) {
-    out.push({ kind: 'make', weight: isFav(x.r) ? 2 : 1, name: x.r.title, r: x.r, why: x.mk?.tier === 'swap' ? 'You can cook this tonight with a swap from your cabinet.' : 'You have everything to cook this tonight.', go: '#/recipe/' + encodeURIComponent(x.r.id) });
+  if (hasCabinet()) for (const x of searchRecipes({ ...DEFAULT_FILTERS, makeNow: true, includePrep, hidAvoid: true }).filter(x => fits(x.r)).slice(0, 15)) {
+    const prep = x.mk?.tier === 'ahead';
+    out.push({ kind: prep ? 'prep' : 'make', weight: prep ? 0.7 : isFav(x.r) ? 2 : 1, name: x.r.title, r: x.r, why: prep ? `Doable today with dry-bean prep — about ${Math.round(x.mk.prepMin / 30) / 2} extra hours.` : x.mk?.tier === 'swap' ? 'You can cook this tonight with a swap from your cabinet.' : 'You have everything (food and gear) to cook this tonight.', go: '#/recipe/' + encodeURIComponent(x.r.id) });
   }
   return out;
 }
@@ -45,8 +47,8 @@ function pick(list, not) {
   for (const x of pool) { t -= x.weight; if (t <= 0) return x; }
   return pool[pool.length - 1];
 }
-const LABEL = { fridge: 'Ready in the fridge', freezer: 'From the freezer', make: 'Cook it tonight', idea: 'Shopping idea' };
-const PATCH = { fridge: 'tried', freezer: 'testing', make: 'dialed', idea: 'idea' };
+const LABEL = { fridge: 'Ready in the fridge', freezer: 'From the freezer', make: 'Cook it tonight', prep: 'Cook it today, with prep', idea: 'Shopping idea' };
+const PATCH = { fridge: 'tried', freezer: 'testing', make: 'dialed', prep: 'testing', idea: 'idea' };
 const BITS = ['#5f8a3a', '#e8833a', '#c23b22', '#f3e2b8', '#7aa64a', '#e0a52a', '#3d2a1e'];
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduce';
 
@@ -57,8 +59,8 @@ const LID = `<svg class="lid-lid" viewBox="0 0 320 140" aria-hidden="true" focus
   <rect x="140" y="16" width="40" height="18" rx="9" fill="#b07a45" stroke="#5d636b" stroke-width="3"/></svg>`;
 
 export async function liftTheLid() {
-  let course = 'any', list = [], fallback = false;
-  const choose = () => { list = candidates(course); fallback = !list.length; if (fallback) list = ideas(course); };
+  let course = 'any', list = [], fallback = false, prep = false;
+  const choose = () => { list = candidates(course, prep); fallback = !list.length; if (fallback) list = ideas(course); };
   choose();
   // only offer kinds that have something to pick from
   const kinds = COURSES.filter(([k]) => k === 'any' || candidates(k).length || ideas(k).length);
@@ -101,9 +103,11 @@ export async function liftTheLid() {
     } else { st.classList.add('shake'); setTimeout(() => { st.classList.remove('shake'); reveal(d); }, reduced() ? 0 : 480); }
   };
   const intro = () => fallback ? 'Nothing ready in your fridge or freezer, and nothing you can cook with what\'s on hand — so this picks a recipe to shop for.' : 'Picks from meals ready in your fridge, meals in your freezer, and recipes you can cook tonight with what you have.';
-  await openDialog({
+  const res = await openDialog({
     title: 'Lift the Lid',
     body: `${kinds.length > 1 ? `<fieldset class="lid-kinds"><legend class="small"><b>What are you hungry for?</b></legend><div class="row">${kinds.map(([k, l]) => `<label class="chip-radio"><input type="radio" name="lidkind" value="${k}" ${k === 'any' ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div></fieldset>` : ''}
+      ${hasCabinet() ? `<label class="check small" style="margin-top:.3rem"><input type="checkbox" name="lidprep"><span>Include recipes I can make today with some prep (like dry beans)</span></label>` : ''}
+      ${gearBanner()}
       <p class="small muted lid-intro" style="margin-top:.4rem">${intro()}</p>
       <div class="lid-wrap">
         <button type="button" class="lid-stage closed" data-pot aria-label="Lift the lid">
@@ -120,6 +124,16 @@ export async function liftTheLid() {
       d.querySelector('[data-lift]').addEventListener('click', () => lift(d));
       d.querySelector('[data-pot]').addEventListener('click', () => lift(d));
       d.querySelector('[data-go]').addEventListener('click', () => d.close('go'));
+      const reset = () => { choose(); cur = null; open = false; busy = false;
+        d.querySelector('.lid-intro').textContent = intro();
+        const st = d.querySelector('.lid-stage'); st.className = 'lid-stage closed'; st.setAttribute('aria-label', 'Lift the lid');
+        d.querySelector('.lid-what').innerHTML = ''; d.querySelector('.lid-fx').innerHTML = '';
+        d.querySelector('[data-go]').hidden = true; d.querySelector('[data-lift] span').textContent = 'Lift the lid'; };
+      d.querySelector('input[name="lidprep"]')?.addEventListener('change', e => { prep = e.target.checked; reset(); });
+      d.addEventListener('click', async e => {
+        if (e.target.closest('[data-gearcheck]')) { d.close('gear'); return; } // one dialog at a time
+        if (await handleGearClick(e)) reset();
+      });
       d.querySelectorAll('input[name="lidkind"]').forEach(inp => inp.addEventListener('change', () => {
         course = inp.value; choose(); cur = null; open = false; busy = false;
         d.querySelector('.lid-intro').textContent = intro();
@@ -130,4 +144,5 @@ export async function liftTheLid() {
       setTimeout(() => d.querySelector('[data-lift]').focus(), 0);
     }
   });
+  if (res?.value === 'gear') { const { gearChecklist } = await import('./gearui.js'); await gearChecklist(); return liftTheLid(); }
 }

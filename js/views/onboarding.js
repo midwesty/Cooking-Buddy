@@ -36,11 +36,12 @@ export async function run(force = false) {
 
   const r3 = await openDialog({
     title: 'Your kitchen',
-    body: `<p>Mess Kit can check whether a batch fits your pots and count containers for the freezer. Add your gear now or later from <b>More → My kitchen</b>.</p>
+    body: `<p>Tell Mess Kit what gear you have so <b>Make it now</b> and <b>Lift the Lid</b> only suggest what you can actually cook. It takes about 10 seconds, and you can skip it — the app will ask gently as you cook.</p>
+      <p class="small">Later, add pots and containers with sizes in <b>More → My kitchen</b> for batch-size and freezer checks.</p>
       <p class="small muted">Testing with Mat? Load his kitchen setup: pots, people, a 400-calorie target, 15 fl oz bowls, and his avoid list.</p>`,
-    foot: `<button class="btn" value="later">Later</button><button class="btn" value="mat">Load Mat's kitchen</button><button class="btn primary" value="add">Add my gear</button>`
+    foot: `<button class="btn" value="later">Skip for now</button><button class="btn" value="mat">Load Mat's kitchen</button><button class="btn primary" value="add">Tap my gear</button>`
   });
   if (r3.value === 'mat') { await loadStarterKitchen(); toast('Loaded Mat\'s kitchen'); }
   await saveSettings({ onboarded: true });
-  if (r3.value === 'add') location.hash = '#/kitchen';
+  if (r3.value === 'add') { const { gearChecklist } = await import('../gearui.js'); await gearChecklist({ skipLabel: 'Skip for now' }); }
 }

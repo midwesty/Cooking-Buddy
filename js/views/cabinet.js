@@ -6,6 +6,7 @@ import { parseMany, micButton, wireMic, dictationTip } from '../quickadd.js';
 import { fmtNum } from '../units.js';
 import { ZONES, emptyState, setTopActions } from './common.js';
 import { go } from '../app.js';
+import { gearState } from '../gear.js';
 
 const aisles = () => S.aisles.length ? S.aisles : ['other'];
 const zoneName = z => (ZONES.find(x => x[0] === z) || [z, z])[1];
@@ -151,7 +152,7 @@ async function moveDialog(c) {
   if (!c) return;
   let to = c.zone === 'freezer' ? 'fridge' : 'freezer';
   const many = (c.portions || 0) > 1;
-  const canFD = c.zone !== 'preserved';
+  const canFD = c.zone !== 'preserved' && gearState('freeze dryer') !== 'no'; // hidden if you've said you don't have one
   const res = await openDialog({
     title: to === 'fridge' ? `Thaw ${c.name}` : `Freeze ${c.name}`,
     body: `<div class="stack-sm">
