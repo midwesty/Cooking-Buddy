@@ -47,7 +47,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Builder:** an editor for the ingredient, equipment and recipe JSON files.
 - **Name:** renamed from Cooking Buddy to Mess Kit. Get a trademark attorney's clearance search before a public launch.
 - **Android recipe links:** a small Cloudflare Worker so links can be shared from Android (iPhone and computers already work).
-- **Brand nutrition from barcodes:** use a scanned product's own nutrition in recipe totals.
+- **Per-serving ingredients:** mark toppings like "1 slice bread per bowl" so calories and shopping scale with servings (French Onion Soup needs this).
 - **Shared household sync:** keep two phones in step without an account, or with an optional one.
 - **More canning processes:** chili con carne, tomato sauce, salsa and pickles, each copied from the USDA/NCHFP source and checked twice.
 - **Farm Buddy link:** send harvests and preserved jars from Farm Buddy into the cabinet.
