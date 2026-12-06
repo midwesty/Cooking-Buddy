@@ -6,6 +6,7 @@ import { fmtRange, unitLabel, displayQty, fmtMoney, normUnit, convert, VOLUME_ML
 import { statusChip, hydratePhotos, nutritionTable, nutritionLabel, CATEGORIES, METHODS, label, heatLabel, setTopActions } from './common.js';
 import { go } from '../app.js';
 import { hasAI } from '../ai.js';
+import { potArt, gooGauge, stampHTML } from '../art.js';
 
 const GROUP_LABEL = { protein: 'Protein', base: 'Base', veg: 'Vegetables', liquid: 'Liquid', spice: 'Seasoning', finish: 'To finish', topping: 'Toppings' };
 const GROUP_ORDER = ['protein', 'base', 'veg', 'liquid', 'spice', 'finish', 'topping'];
@@ -175,7 +176,7 @@ function paint(main, r) {
     <nav class="no-print"><a href="#/recipes" class="btn ghost small">${icon('left')}<span>All recipes</span></a></nav>
     <div class="hero">
       <div class="stack-sm">
-        <div class="photo ${photos.length ? "" : "nophoto"}" id="hero-photo">${photos.length ? `<img alt="Photo of ${esc(r.title)}" data-photo="${esc(photos[0])}">` : icon(r.category === 'side' ? 'bowl' : 'pot')}</div>
+        <div class="photo ${photos.length ? "" : "nophoto"}" id="hero-photo">${photos.length ? `<img alt="Photo of ${esc(r.title)}" data-photo="${esc(photos[0])}">` : potArt(r)}</div>
         ${photos.length > 1 ? `<div class="thumbs" role="group" aria-label="Photos">${photos.map((p, i) => `<button type="button" aria-pressed="${i === 0}" data-thumb="${esc(p)}" aria-label="Show photo ${i + 1}"><img alt="" data-photo="${esc(p)}"></button>`).join('')}</div>` : ''}
         <div class="row no-print"><label class="btn small soft" for="add-photo">${icon('camera')}<span>Add photo</span></label><input id="add-photo" type="file" accept="image/*" class="sr-only"></div>
       </div>
@@ -184,7 +185,7 @@ function paint(main, r) {
         <h1>${esc(r.title)}</h1>
         ${r.tagline ? `<p class="label" style="font-size:1.05rem">${esc(r.tagline)}</p>` : ''}
         ${r.description ? `<p>${esc(r.description)}</p>` : ''}
-        <div class="row small">${dots(r.gooMeter || 3)}<span><b>Goo-Meter:</b> ${GOO_LABELS[r.gooMeter || 3]}</span><span aria-hidden="true">·</span>${dots(r.heat || 0, 5, 'heat')}<span><b>Heat:</b> ${heatLabel(r.heat)}</span></div>
+        <div class="row small"><span class="goo-row">${gooGauge(r.gooMeter || 3, { size: 36 })}<span><b>Goo-Meter:</b></span></span><span> ${GOO_LABELS[r.gooMeter || 3]}</span><span aria-hidden="true">·</span>${dots(r.heat || 0, 5, 'heat')}<span><b>Heat:</b> ${heatLabel(r.heat)}</span></div>
         ${(lv => `<div class="stack-sm" style="max-width:340px"><div class="row between small"><span><b>${esc(lv.label)}</b></span><span class="muted">${lv.pct}% measured</span></div><div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.pct}" aria-label="How much of this recipe is measured"><i style="width:${lv.pct}%"></i></div></div>`)(levelOf(r))}
         ${dietInfo(r).length ? `<div class="row" aria-label="Diet (worked out from the ingredients — check labels)">${dietInfo(r).map(d => `<span class="chip info">${icon('leaf')} ${esc(dietLabel(d.key))}${d.skip.length ? ` <span class="small">if you skip the ${esc(d.skip.join(' & '))}</span>` : ''}</span>`).join('')}</div>` : ''}
         ${rating ? `<div class="row small">${starsDisplay(rating.avg)}<span>${rating.avg.toFixed(1)} from ${rating.n} rating${rating.n > 1 ? 's' : ''}${hhRating && hhRating.n !== rating.n ? ` · household ${hhRating.avg.toFixed(1)}` : ''}</span></div>` : ''}
@@ -276,6 +277,7 @@ function paint(main, r) {
   </article>`;
 
   hydratePhotos(main);
+  earnedStamp(r, main);
   view.r = r;
   main.querySelector('#add-photo').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -426,4 +428,29 @@ export async function logDialog(r, existing = null, preset = {}) {
   const saved = await saveLog(l);
   toast('Cook logged');
   return saved;
+}
+
+// A little ceremony when a recipe newly earns Tried & True or Dialed In. First visit just records; no stamp.
+let pendingStamp = null;
+function earnedStamp(r, main) {
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem('mk-levels') || '{}'); } catch (e) { }
+  const lv = levelOf(r);
+  const now = { staple: r.status === 'staple', dialed: lv.pct >= 80 && r.status !== 'idea' };
+  const before = seen[r.id];
+  seen[r.id] = now;
+  try { localStorage.setItem('mk-levels', JSON.stringify(seen)); } catch (e) { }
+  const kind = !before ? null : now.staple && !before.staple ? 'tried' : now.dialed && !before.dialed ? 'dialed' : null;
+  if (kind) {
+    pendingStamp = { id: r.id, kind, until: Date.now() + 3400 };
+    toast(kind === 'tried' ? 'Patch earned: Tried & true' : 'Patch earned: Dialed in');
+  }
+  // the page can redraw right after opening; keep the stamp showing until it's had its moment
+  if (!pendingStamp || pendingStamp.id !== r.id || Date.now() > pendingStamp.until) return;
+  const host = main; if (host.querySelector('.stamp')) return;
+  host.insertAdjacentHTML('beforeend', stampHTML(pendingStamp.kind));
+  const st = host.querySelector('.stamp');
+  if (!kind) st.querySelector('svg').style.animation = 'none';
+  const left = pendingStamp.until - Date.now();
+  setTimeout(() => st.classList.add('fade'), Math.max(0, left));
+  setTimeout(() => st.remove(), Math.max(0, left) + 1000);
 }

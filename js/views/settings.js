@@ -4,7 +4,7 @@ import { esc, icon, $, toast, announce } from '../ui.js';
 import { clearCalcCache } from '../logic.js';
 import { setTopActions } from './common.js';
 
-const THEMES = [['cozy', 'Cozy Kitchen', 'Warm cream, cast-iron browns, tomato red'], ['clean', 'Clean Modern', 'Crisp white, slate and green'], ['midnight', 'Midnight Diner', 'Dark, easy on the eyes, amber accents']];
+const THEMES = [['camp', 'Camp', 'Olive drab, khaki and stitched patches'], ['cozy', 'Cozy Kitchen', 'Warm cream, cast-iron browns, tomato red'], ['clean', 'Clean Modern', 'Crisp white, slate and green'], ['midnight', 'Midnight Diner', 'Dark, easy on the eyes, amber accents']];
 const seg = (name, val, opts) => `<div class="seg" role="radiogroup" aria-label="${esc(name)}">${opts.map(([v, l]) => `<button type="button" role="radio" aria-checked="${String(val) === String(v)}" data-set="${esc(name)}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
 
 function aiSection() {

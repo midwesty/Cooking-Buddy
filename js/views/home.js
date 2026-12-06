@@ -34,6 +34,7 @@ export async function render(main) {
         <a class="btn" href="#/receipt">${icon('receipt')}<span>Add a receipt</span></a>
         <a class="btn" href="#/new">${icon('plus')}<span>New recipe</span></a>
       </div>
+      ${installTip()}
       ${staleBackup ? `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('alert')} Your recipes and cabinet live on this device. Save a backup now and then.</span><a class="btn small" href="#/data">Back up</a></div>` : ''}
       ${S.cabinet.filter(c => c.zone === 'preserved' && c.sealChecked === false && c.addedOn < today()).map(c => `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('jar')} <b>Check the seals</b> on ${esc(c.name)}${c.portions ? ` (${c.portions} jar${c.portions > 1 ? 's' : ''})` : ''}. Press the middle of each lid: it shouldn't pop or flex.</span><span class="row" style="gap:.25rem"><button class="btn small" data-sealok="${esc(c.id)}">All sealed</button><button class="btn small ghost" data-sealbad="${esc(c.id)}">Some didn't</button></span></div>`).join('')}
       ${(() => { const tm = addDays(today(), 1); const need = (S.mealPlan[tm] || []).filter(e => !e.eaten && e.cabinetId).map(e => ({ e, c: S.cabinet.find(x => x.id === e.cabinetId) })).filter(x => x.c && x.c.zone === 'freezer' && !S.cabinet.some(y => y.zone === 'fridge' && y.recipeId === x.c.recipeId));
@@ -60,6 +61,8 @@ export async function render(main) {
   };
   await draw();
   main.addEventListener('click', async e => {
+    if (e.target.closest('[data-installno]')) { try { localStorage.setItem('mk-install-tip', 'no'); } catch (x) { } e.target.closest('.install-tip').remove(); return; }
+    if (e.target.closest('[data-installgo]')) { const p = window.__mkInstall; if (p) { p.prompt(); const r = await p.userChoice; window.__mkInstall = null; if (r.outcome === 'accepted') { try { localStorage.setItem('mk-install-tip', 'no'); } catch (x) { } } draw(); } return; }
     const b = e.target.closest('[data-eat]');
     if (b) {
       const c = S.cabinet.find(x => x.id === b.dataset.eat); if (!c) return;
@@ -91,4 +94,18 @@ export async function render(main) {
     if (e.target.closest('[data-needs]')) { e.preventDefault(); const f = JSON.parse(localStorage.getItem('cb-filters') || '{}'); f.needsCheck = true; localStorage.setItem('cb-filters', JSON.stringify(f)); location.hash = '#/recipes'; }
   });
   return on(w => { if (['cabinet', 'recipes', 'logs', 'settings', 'mealPlan'].includes(w)) draw(); });
+}
+
+// "Put Mess Kit on your home screen" — only when it isn't installed yet, and only until dismissed.
+function installTip() {
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let off = false; try { off = localStorage.getItem('mk-install-tip') === 'no'; } catch (e) { }
+  if (standalone || off) return '';
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const iosChrome = ios && /CriOS/.test(ua);
+  let how;
+  if (window.__mkInstall) how = `<p style="margin:.3rem 0 0">Opens like an app, full screen, and works without internet.</p><div class="row" style="margin-top:.5rem"><button class="btn primary small" data-installgo>${icon('plus')}<span>Install Mess Kit</span></button></div>`;
+  else if (ios) how = `<ol class="small"><li>Tap the <b>Share</b> button ${iosChrome ? '(top right, next to the address bar)' : '(the square with an arrow, bottom of the screen)'}.</li><li>Scroll and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>`;
+  else return '';
+  return `<section class="card install-tip" aria-labelledby="inst-h" style="margin-bottom:1rem"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><h2 id="inst-h" style="margin:0;font-size:1.05rem;flex:1">${icon('download')} Add Mess Kit to your home screen</h2><button class="btn small ghost icon" data-installno aria-label="Hide this tip">${icon('x')}</button></div>${how}</section>`;
 }

@@ -40,7 +40,7 @@ function render() {
   el.innerHTML = `<a href="#/cook" class="cb-main"><span class="sr-only">Back to the stove: </span>
       <span class="cb-ic">${icon('pot')}</span>
       <span class="cb-text"><span class="cb-what">${what}</span>${sub ? `<span class="cb-timer"><b>${sub}</b></span>` : top ? `<span class="cb-timer"><span class="cb-lbl">${esc(top.label)}</span>${ts.length > 1 ? ` <span class="muted">+${ts.length - 1}</span>` : ''}</span>` : '<span class="cb-timer muted">Tap to go back to the stove</span>'}</span>
-      ${top ? `<span class="cb-count" data-cbt>${st === 'done' ? 'Done!' : mmss(remaining(top))}</span>` : ''}
+      ${top ? `<span class="cb-count" data-cbt>${st === 'done' ? `<svg class="steam" viewBox="0 0 30 24" aria-hidden="true"><path d="M7 22c-4-4 4-7 0-12s3-7 0-9"/><path d="M15 22c-4-4 4-7 0-12s3-7 0-9"/><path d="M23 22c-4-4 4-7 0-12s3-7 0-9"/></svg> Done!` : mmss(remaining(top))}</span>` : ''}
     </a>
     ${top && st === 'done' ? `<button class="btn small primary" data-ok="${top.id}" aria-label="Dismiss ${esc(top.label)} (finished ${agoText(top)})">OK</button>` : ''}
     <button class="btn small ghost icon" data-hide aria-label="Hide the cooking bar (it comes back when a timer is almost done)">${icon('x')}</button>`;

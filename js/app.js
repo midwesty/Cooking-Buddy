@@ -1,3 +1,4 @@
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__mkInstall = e; });
 // Boot + hash router.
 import { S, load, on, saveSettings } from './state.js';
 import { icon, logoSVG, esc, toast } from './ui.js';

@@ -325,7 +325,7 @@ function timerHTML(t, big = false) {
   const onStep = t.step != null && session.recipes.some(d => d.id === t.recipeId && d.step === t.step);
   return `<div class="timer ${st}${big ? ' big' : ''}" role="timer" aria-label="${esc(t.label)}" data-tid="${t.id}">
     <button class="lbl linkish" data-jump="${t.id}" title="Go to this dish">${esc(t.label)}</button>
-    <span class="t" data-t>${st === 'done' ? 'Done!' : mmss(rem)}</span>
+    <span class="t" data-t>${st === 'done' ? `<svg class="steam" viewBox="0 0 30 24" aria-hidden="true"><path d="M7 22c-4-4 4-7 0-12s3-7 0-9"/><path d="M15 22c-4-4 4-7 0-12s3-7 0-9"/><path d="M23 22c-4-4 4-7 0-12s3-7 0-9"/></svg> Done!` : mmss(rem)}</span>
     <span class="stage" data-stage>${st === 'done' ? `${icon('alert')} finished ${agoText(t)}` : STAGE_LABEL[st] ? `${st === 'paused' ? icon('pause') : icon('alert')} ${STAGE_LABEL[st]}` : ''}</span>
     <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
     <div class="row" style="gap:.25rem">${st === 'done'

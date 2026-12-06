@@ -9,6 +9,7 @@ export async function run(force = false) {
     body: `<div class="stack-sm"><p>Big pots, cheap bowls, a well-stocked freezer. This app helps you <b>find</b> a recipe, <b>cook</b> it with timers and notes, <b>freeze</b> the portions, and know what you can <b>make with what you have</b>.</p>
       <label class="field"><span>What should we call you? <span class="hint">optional</span></span><input type="text" name="name" value="${esc(S.settings.householdName || '')}" autocomplete="given-name"></label>
       <fieldset><legend>Pick a look <span class="hint">(change any time in Settings)</span></legend>
+        <label class="check"><input type="radio" name="theme" value="camp" ${S.settings.theme === 'camp' ? 'checked' : ''}><span>Camp — olive, khaki and stitched patches</span></label>
         <label class="check"><input type="radio" name="theme" value="cozy" ${S.settings.theme === 'cozy' ? 'checked' : ''}><span>Cozy Kitchen — warm and homey</span></label>
         <label class="check"><input type="radio" name="theme" value="clean" ${S.settings.theme === 'clean' ? 'checked' : ''}><span>Clean Modern — crisp and simple</span></label>
         <label class="check"><input type="radio" name="theme" value="midnight" ${S.settings.theme === 'midnight' ? 'checked' : ''}><span>Midnight Diner — dark mode</span></label></fieldset>
@@ -18,7 +19,7 @@ export async function run(force = false) {
   if (r1.value === 'skip' || r1.value === 'cancel') { await saveSettings({ onboarded: true }); return; }
   const f1 = new FormData(r1.form);
   const name = (f1.get('name') || '').trim();
-  await saveSettings({ householdName: name, theme: f1.get('theme') || 'cozy', scale: f1.get('large') ? 1.15 : S.settings.scale });
+  await saveSettings({ householdName: name, theme: f1.get('theme') || 'camp', scale: f1.get('large') ? 1.15 : S.settings.scale });
   if (name && !S.people.some(p => p.name === name)) await savePerson({ name, kind: 'household' });
 
   const r2 = await openDialog({

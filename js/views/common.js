@@ -1,7 +1,8 @@
 // Shared bits for views: recipe cards, stat chips, photo hydration, nutrition table.
 import { S, feature, avgRating, photoURL, ctx } from '../state.js';
 import { esc, icon, dots, GOO_LABELS, HEAT_LABELS, starsDisplay } from '../ui.js';
-import { calcFor, TIER_LABEL, isFav } from '../logic.js';
+import { calcFor, TIER_LABEL, isFav, levelOf } from '../logic.js';
+import { potArt, gooGauge } from '../art.js';
 import { NUTRIENTS, fmtNR, needsChecking } from '../calc.js';
 import { fmtMoney } from '../units.js';
 
@@ -13,9 +14,11 @@ export const ZONES = [['pantry', 'Pantry', 'pantry'], ['fridge', 'Fridge', 'frid
 
 export function statusChip(r) {
   if (r.inProgress) return `<span class="chip warn">${icon('pot')} In progress</span>`;
-  if (r.status === 'staple') return `<span class="chip ok">${icon('check')} Tried &amp; true</span>`;
-  if (r.status === 'idea') return `<span class="chip info">${icon('sparkle')} Idea</span>`;
-  return `<span class="chip">${icon('edit')} Still tweaking</span>`;
+  const lv = levelOf(r);
+  if (r.status === 'staple') return `<span class="patch tried">${icon('check')} Tried &amp; true</span>${lv.pct >= 80 ? '<span class="patch dialed">Dialed in</span>' : ''}`;
+  if (r.status === 'idea') return `<span class="patch idea">${icon('sparkle')} Idea</span>`;
+  if (lv.key === 'dialed') return `<span class="patch dialed">Dialed in</span>`;
+  return `<span class="patch testing">${icon('edit')} Still tweaking</span>`;
 }
 
 export function kcalChip(c) {
@@ -39,12 +42,12 @@ export function recipeCard(r, { mk } = {}) {
   if (feature('cost') && c.cost.perServing && c.cost.lo > 0) chips.push(`<span class="chip">${fmtMoney((c.cost.perServing.lo + c.cost.perServing.hi) / 2)}/serving</span>`);
   if (mk) chips.push(`<span class="chip ${mk.tier === 'now' || mk.tier === 'swap' ? 'ok' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span>`);
   return `<a class="card rcard" href="#/recipe/${encodeURIComponent(r.id)}">
-    <div class="ph">${(r.photos || []).length ? `<img alt="" data-photo="${esc(r.photos[0])}" loading="lazy">` : icon(r.category === 'side' ? 'bowl' : r.category === 'snack' ? 'jar' : 'pot')}</div>
+    <div class="ph">${(r.photos || []).length ? `<img alt="" data-photo="${esc(r.photos[0])}" loading="lazy">` : potArt(r)}</div>
     ${isFav(r) ? `<span class="fav chip accent">${icon('heart')}<span class="sr-only">House favorite</span></span>` : ''}
     <div class="body">
       <h2>${esc(r.title)}</h2>
       ${r.tagline ? `<div class="tag">${esc(r.tagline)}</div>` : ''}
-      <div class="row small muted">${dots(r.gooMeter || 3)}<span>${GOO_LABELS[r.gooMeter || 3]}</span>${r.heat ? `<span aria-hidden="true">·</span>${dots(r.heat, 5, 'heat')}<span class="sr-only">Heat ${r.heat} of 5</span>` : ''}${rating ? `<span aria-hidden="true">·</span>${starsDisplay(rating.avg)}` : ''}</div>
+      <div class="row small muted"><span class="goo-row">${gooGauge(r.gooMeter || 3, { size: 28 })}<span><span class="sr-only">Goo-Meter: </span>${GOO_LABELS[r.gooMeter || 3]}</span></span>${r.heat ? `<span aria-hidden="true">·</span>${dots(r.heat, 5, 'heat')}<span class="sr-only">Heat ${r.heat} of 5</span>` : ''}${rating ? `<span aria-hidden="true">·</span>${starsDisplay(rating.avg)}` : ''}</div>
       <div class="stats">${statusChip(r)}${chips.join('')}${chk ? `<span class="chip warn" title="Things to measure next time">${icon('ruler')} ${chk} to measure</span>` : ''}</div>
     </div></a>`;
 }

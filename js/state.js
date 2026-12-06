@@ -4,7 +4,7 @@ import { buildCatalogIndex, newId, slug, resolveRef } from './convert.js';
 import { today, addDays } from './ui.js';
 
 export const DEFAULT_SETTINGS = {
-  theme: 'cozy', contrast: 'normal', font: 'default', spacing: 'normal', scale: 1, motion: 'auto', targets: 'normal',
+  theme: 'camp', contrast: 'normal', font: 'default', spacing: 'normal', scale: 1, motion: 'auto', targets: 'normal',
   detail: 'home', units: 'us', calorieTarget: 400, servingFlOz: 15, avoid: [], avoidAllergens: [],
   features: { nutrition: null, cost: null, quantities: null, yieldPrompt: null },
   readAloud: false, handsFree: false, keepAwake: true, timerSound: true, vibrate: true, timerWarn: 60, iosShortcut: false, shortcutName: 'Mess Kit Timer',
