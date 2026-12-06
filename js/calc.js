@@ -30,7 +30,7 @@ export function pricePerGram(ref, ctx) {
 
 export function calcRecipe(recipe, ctx, { scale = 1 } = {}) {
   const lo = zero(), hi = zero();
-  const missing = [], costMissing = [];
+  const missing = [], costMissing = [], brands = [];
   let costLo = 0, costHi = 0, costSources = { estimate: 0, typed: 0, receipt: 0 }, counted = 0, measurable = 0;
   for (const ing of recipe.ingredients || []) {
     if (!counts(ing)) continue;
@@ -42,7 +42,13 @@ export function calcRecipe(recipe, ctx, { scale = 1 } = {}) {
     const gLo = toGrams(qLo * scale, ing.unit, item), gHi = toGrams(qHi * scale, ing.unit, item);
     if (gLo == null) { missing.push(ing); costMissing.push(ing); continue; }
     counted++;
-    const n = item.nutrition100g;
+    // your scanned brand's label beats the generic estimate, nutrient by nutrient
+    const brand = ctx.brandFor ? ctx.brandFor(ing.ref) : null;
+    let n = item.nutrition100g;
+    if (brand) {
+      n = { ...n }; for (const k in brand.per100g) if (brand.per100g[k] != null && k in lo) n[k] = brand.per100g[k];
+      if (!brands.some(x => x.ref === ing.ref)) brands.push({ ref: ing.ref, ingredient: ing.name || item.name, product: [brand.brand, brand.name].filter(Boolean).join(' ') });
+    }
     for (const k in lo) { lo[k] += (n[k] || 0) * gLo / 100; hi[k] += (n[k] || 0) * gHi / 100; }
     const pp = pricePerGram(ing.ref, ctx);
     if (pp) { costLo += pp.perGram * gLo; costHi += pp.perGram * gHi; costSources[pp.source] = (costSources[pp.source] || 0) + 1; }
@@ -55,6 +61,7 @@ export function calcRecipe(recipe, ctx, { scale = 1 } = {}) {
     perServing: per,
     servings,
     missing,
+    brands,
     completeness: measurable ? counted / measurable : 1,
     cost: { lo: costLo, hi: costHi, perServing: servings ? { lo: costLo / servings.max, hi: costHi / servings.min } : null, sources: costSources, missing: costMissing }
   };

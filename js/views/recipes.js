@@ -10,6 +10,7 @@ export async function render(main, _p, query) {
   const f = loadFilters();
   if (query.get('q')) f.q = query.get('q');
   if (query.get('make')) f.makeNow = true;
+  const uses = query.get('uses') || null;
   setTopActions(`<a class="btn small" href="#/import">${icon('upload')}<span>Import</span></a><a class="btn primary small" href="#/new">${icon('plus')}<span>New</span></a>`);
   main.innerHTML = `
     <h1>Recipes</h1>
@@ -23,6 +24,7 @@ export async function render(main, _p, query) {
         <label class="row small"><span class="muted">Sort</span><select id="sort" style="width:auto;min-height:38px">${SORTS.map(([v, l]) => `<option value="${v}" ${f.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       </div>
     </div>
+    ${uses ? `<div class="callout row between" style="margin-top:.75rem"><span>${icon('leaf')} Recipes that use <b>${esc(S.catalog.byId.get(uses)?.name || uses)}</b></span><a class="btn small" href="#/recipes">Show all</a></div>` : ''}
     <p class="sr-only" id="rcount" aria-live="polite"></p>
     <div class="grid" id="rlist" style="margin-top:1rem"></div>`;
 
@@ -38,7 +40,7 @@ export async function render(main, _p, query) {
     const n = activeFilterCount(f);
     $('#fcount', main).textContent = n ? ` (${n})` : '';
     $('#clear', main).hidden = !(n || quickDefs().some(q => f[q[0]]));
-    const res = searchRecipes(f);
+    const res = searchRecipes(uses ? { ...f, uses } : f);
     const list = $('#rlist', main);
     list.innerHTML = res.length ? res.map(x => recipeCard(x.r, { mk: x.mk })).join('') : emptyState('search', 'Nothing matches', 'Try fewer filters or a different word.', `<button class="btn" data-clear>Clear filters</button>`);
     $('#rcount', main).textContent = `${res.length} recipe${res.length === 1 ? '' : 's'}`;

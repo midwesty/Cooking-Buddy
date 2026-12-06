@@ -49,6 +49,7 @@ export async function render(main) {
       <label class="check"><input type="checkbox" data-bool="keepAwake" ${s.keepAwake ? 'checked' : ''}><span>Keep the screen awake while cooking</span></label>
       <label class="check"><input type="checkbox" data-bool="readAloud" ${s.readAloud ? 'checked' : ''}><span>Read each step aloud automatically</span></label>
       <label class="check"><input type="checkbox" data-bool="timerSound" ${s.timerSound ? 'checked' : ''}><span>Timer sound</span></label>
+      <label class="check"><input type="checkbox" data-bool="kitchenSounds" ${s.kitchenSounds ? 'checked' : ''}><span>Kitchen sounds: a lid clink when a timer finishes, a stamp thud, a chime for badges</span></label>
       <label class="check"><input type="checkbox" data-bool="badges" ${s.badges !== false ? 'checked' : ''}><span>Kitchen Badges (little patches for cooking milestones)</span></label>
       <label class="check"><input type="checkbox" data-bool="vibrate" ${s.vibrate ? 'checked' : ''}><span>Vibrate when a timer finishes (where supported)</span></label>
       <label class="field"><span>"Almost done" warning</span><select data-timerwarn>${[['0', 'Off'], ['30', '30 seconds before'], ['60', '1 minute before'], ['120', '2 minutes before'], ['300', '5 minutes before'], ['pct', 'At 10% of the timer']].map(([v, l]) => `<option value="${v}" ${String(s.timerWarn ?? 60) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -84,7 +85,7 @@ export async function render(main) {
     <section class="card stack-sm" aria-labelledby="bc-h"><h2 id="bc-h">${icon('scan')} Barcode lookups</h2>
       <p class="small">Scanned products are looked up in the USDA's free product database (and Open Food Facts when USDA doesn't have them), then remembered on this device. Without a key, the app uses the USDA's shared demo key: about 30 lookups an hour and 50 a day, counted per internet connection. Products you've scanned before don't count. For more, get your own free key (it takes a minute, just an email address) from <a href="https://api.data.gov/signup/" target="_blank" rel="noopener">api.data.gov</a> and paste it here.</p>
       <label class="field"><span>Your free USDA key <span class="hint">optional</span></span><input type="text" id="usda-key" spellcheck="false" autocomplete="off" value="${esc((() => { try { const k = localStorage.getItem('cb-usda-key'); return k || ''; } catch { return ''; } })())}" placeholder="Leave blank to use the shared key"></label>
-    </section>
+    <label class="check"><input type="checkbox" data-bool="brandNutrition" ${s.brandNutrition !== false ? 'checked' : ''}><span>Use scanned labels in recipe nutrition (when that product is in your cabinet)</span></label></section>
     <section class="card stack-sm"><h2>For recipe authors</h2>
       <label class="check"><input type="checkbox" data-bool="authorMode" ${s.authorMode ? 'checked' : ''}><span>Author mode: show "Export featured collection" in Your data</span></label>
       <button class="btn small" data-onboard>Show the welcome tour again</button>
@@ -111,6 +112,7 @@ export async function render(main) {
     const t = e.target, d = t.dataset;
     if (t.id === 'usda-key') { try { t.value.trim() ? localStorage.setItem('cb-usda-key', t.value.trim()) : localStorage.removeItem('cb-usda-key'); } catch { } toast('Saved'); return; }
     if (d.bool) await saveSettings({ [d.bool]: t.checked });
+    if (d.bool === 'kitchenSounds' && t.checked) import('../sounds.js').then(m => m.kitchenSound('clink')); // a sample, so you know it's on
     if (d.num) await saveSettings({ [d.num]: parseFloat(t.value) || null });
     if (d.text) await saveSettings({ [d.text]: t.value.trim() });
     if (d.list) await saveSettings({ [d.list]: t.value.split(',').map(x => x.trim()).filter(Boolean) });

@@ -138,6 +138,7 @@ export function badgeArt(def, tier = 0, { size = 88 } = {}) {
 
 // The stamp moment for a newly earned badge (or a few at once).
 function celebrate(list) {
+  import('./sounds.js').then(m => m.kitchenSound('chime'));
   const b = list[0];
   const name = b.def.name + (tierName(b.def, b.tier) ? ` (${tierName(b.def, b.tier)})` : '');
   toast(list.length > 1 ? `Kitchen Badges earned: ${list.map(x => x.def.name).join(', ')}` : `Kitchen Badge earned: ${name}`, { action: 'See badges', onAction: () => { location.hash = '#/badges'; } });

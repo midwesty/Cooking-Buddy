@@ -76,3 +76,32 @@ export function stampHTML(kind) {
     <g transform="translate(100 104)" fill="${col}"><path d="M-26-8l10 0 8-22 8 22 10 0-8 7 4 22-14-11-14 11 4-22z" transform="scale(1.25) translate(8 0)"/></g>
   </svg></div>`;
 }
+
+// Little scenes for empty pages (decorative; the page text says what's going on).
+const AL = '<linearGradient id="ea-al" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e9ed"/><stop offset="1" stop-color="#9aa1aa"/></linearGradient>';
+const EMPTY = {
+  pan: `<ellipse cx="100" cy="98" rx="70" ry="8" fill="var(--surface-3)"/>
+    <g transform="rotate(-14 150 70)"><rect x="140" y="64" width="52" height="12" rx="6" fill="url(#ea-al)" stroke="#5d636b" stroke-width="2.5"/></g>
+    <path d="M42 66c0 22 26 32 58 32s58-10 58-32z" fill="url(#ea-al)" stroke="#5d636b" stroke-width="2.5"/>
+    <ellipse cx="100" cy="66" rx="58" ry="17" fill="#d9dde1" stroke="#5d636b" stroke-width="2.5"/>
+    <ellipse cx="100" cy="68" rx="46" ry="11" fill="#c4c9ce"/>
+    <g transform="rotate(-28 80 40)"><rect x="76" y="6" width="7" height="58" rx="3.5" fill="#b07a45"/><ellipse cx="79.5" cy="66" rx="9" ry="12" fill="#c48a52"/></g>
+    <path d="M150 30q4-6 0-12M162 34q4-6 0-12" stroke="var(--border-strong)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>`,
+  shelf: `<rect x="24" y="84" width="152" height="8" rx="3" fill="#b07a45"/><rect x="34" y="92" width="6" height="14" fill="#8f6236"/><rect x="160" y="92" width="6" height="14" fill="#8f6236"/>
+    <rect x="58" y="44" width="34" height="40" rx="6" fill="#e9eef0" stroke="#5d636b" stroke-width="2.5" opacity=".95"/><rect x="55" y="36" width="40" height="10" rx="3" fill="#c9a227" stroke="#5d636b" stroke-width="2.5"/>
+    <rect x="62" y="64" width="26" height="16" rx="3" fill="#cfe0c4" opacity=".7"/>
+    <rect x="112" y="58" width="22" height="26" rx="4" fill="none" stroke="var(--border-strong)" stroke-width="2.5" stroke-dasharray="5 4"/>`,
+  list: `<rect x="56" y="14" width="88" height="92" rx="6" fill="#fbf6e6" stroke="#5d636b" stroke-width="2.5" transform="rotate(-4 100 60)"/>
+    <g transform="rotate(-4 100 60)" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"><path d="M70 36h52M70 52h44M70 68h50M70 84h30"/></g>
+    <g transform="rotate(-4 100 60)"><rect x="86" y="8" width="28" height="12" rx="3" fill="#c0641f"/></g>
+    <g transform="rotate(32 150 70)"><rect x="146" y="30" width="8" height="58" rx="2" fill="#e0a52a" stroke="#5d636b" stroke-width="2"/><path d="M146 88l4 10 4-10z" fill="#3d2a1e"/></g>`,
+  book: `<path d="M100 26c-18-8-40-8-58-2v74c18-6 40-6 58 2z" fill="#fbf6e6" stroke="#5d636b" stroke-width="2.5"/>
+    <path d="M100 26c18-8 40-8 58-2v74c-18-6-40-6-58 2z" fill="#f3ead4" stroke="#5d636b" stroke-width="2.5"/>
+    <g stroke="#9aa1aa" stroke-width="2.5" stroke-linecap="round"><path d="M54 44h34M54 56h30M54 68h34"/></g>
+    <path d="M114 78l10-14 10 6 12-20" stroke="#5f8a3a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+};
+const EMPTY_FOR = { pot: 'pan', search: 'pan', cabinet: 'shelf', jar: 'shelf', cart: 'list', plan: 'list', chart: 'book' };
+export function emptyArt(kind) {
+  const k = EMPTY_FOR[kind] || (EMPTY[kind] ? kind : 'pan');
+  return `<svg class="emptyart" viewBox="0 0 200 112" aria-hidden="true" focusable="false"><defs>${AL}</defs>${EMPTY[k]}</svg>`;
+}

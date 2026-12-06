@@ -3,6 +3,7 @@
 import { S, getRecipe, newId } from './state.js';
 import { db } from './store.js';
 import { announce, toast } from './ui.js';
+import { kitchenSound } from './sounds.js';
 
 let session = null, saveT = null, tickT = null, audio = null, alarmLoop = null, alarmStop = null;
 const listeners = new Set();
@@ -140,6 +141,7 @@ function warn(t, r) {
   emit('cookbar-show');
 }
 function ring(t, { short = false } = {}) {
+  kitchenSound('clink');
   announce(`Timer done: ${t.label}`, true);
   if (S.settings.vibrate && navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 600]);
   emit('cookbar-show');

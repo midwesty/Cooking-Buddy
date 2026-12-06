@@ -544,3 +544,9 @@ ol.chat { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-dire
 .badge-summary { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 24px; }
 [data-theme="midnight"] .linkish, [data-contrast="high"] .linkish { color: var(--text); }
+
+.empty svg.emptyart, .emptyart { width: min(220px, 70%); height: auto; display: block; margin: 0 auto 1rem; color: inherit; }
+.recap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.recap-list li { display: block; }
+.recap-list li .ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: .45rem; }
+.recap { border-left: 5px solid var(--accent); }

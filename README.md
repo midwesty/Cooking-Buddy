@@ -32,6 +32,11 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 
 ## Roadmap
 
+- **Seasonal & new recipes:** featured recipes and suggestions that change with the time of year ("Soup season" at the first cold snap), plus a "new this month" shelf, as a reason to come back.
+- **Camp journal:** a scrapbook timeline of your cooks — photos, notes and ratings.
+- **"What's for dinner?" picker:** picks from what's in your fridge and freezer. Give it our own name (e.g. "Pot Luck" or "Draw from the Pot") — do NOT use "Dinner Spinner" (an Allrecipes brand) or copy its slot-machine look.
+- **Shareable recipe card:** a pretty picture of a recipe for texting, always sent along with the plain-text recipe (for screen readers and copying).
+
 - **Social (needs a server):** share recipes, browse and rate other households' recipes, maybe show off Kitchen Badges.
 
 - **Calmer cards (maybe):** fewer chips on recipe cards — show the two that matter most, the rest on the recipe page.

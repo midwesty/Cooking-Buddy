@@ -21,10 +21,11 @@ export function dayTotals(d) {
   }
   return { n, kcal, protein, unknown };
 }
-export function totals(sinceDate) {
+export function totals(sinceDate, untilDate = null) {
   const take = S.settings.takeoutPrice ?? 12;
-  const eats = S.eats.filter(e => !sinceDate || e.date >= sinceDate);
-  const waste = S.waste.filter(w => !sinceDate || w.date >= sinceDate);
+  const inRange = d => (!sinceDate || d >= sinceDate) && (!untilDate || d <= untilDate);
+  const eats = S.eats.filter(e => inRange(e.date));
+  const waste = S.waste.filter(w => inRange(w.date));
   let meals = 0, spent = 0, saved = 0, known = 0;
   for (const e of eats) {
     const n = e.portions || 1; meals += n;

@@ -2,7 +2,7 @@
 import { S, feature, avgRating, photoURL, ctx } from '../state.js';
 import { esc, icon, dots, GOO_LABELS, HEAT_LABELS, starsDisplay } from '../ui.js';
 import { calcFor, TIER_LABEL, isFav, levelOf } from '../logic.js';
-import { potArt, gooGauge } from '../art.js';
+import { potArt, gooGauge, emptyArt } from '../art.js';
 import { NUTRIENTS, fmtNR, needsChecking } from '../calc.js';
 import { fmtMoney } from '../units.js';
 
@@ -87,7 +87,7 @@ export function nutritionLabel(c, { perServing = true, level = 'full', servingTe
 }
 
 export function emptyState(ic, title, text, action = '') {
-  return `<div class="empty">${icon(ic)}<h2>${esc(title)}</h2><p>${esc(text)}</p>${action}</div>`;
+  return `<div class="empty">${emptyArt(ic)}<h2>${esc(title)}</h2><p>${esc(text)}</p>${action}</div>`;
 }
 
 export function heatLabel(n) { return HEAT_LABELS[n || 0]; }

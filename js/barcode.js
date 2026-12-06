@@ -1,6 +1,6 @@
 // Barcode scanning: camera (or a photo of the barcode, or typed digits) → USDA FoodData Central lookup.
 // Each product is remembered on this device after the first scan, so repeat scans work offline.
-import { S, saveCabinetItem, saveShop } from './state.js';
+import { S, saveCabinetItem, saveShop, emit } from './state.js';
 import { db } from './store.js';
 import { esc, icon, openDialog, toast, today, announce } from './ui.js';
 import { resolveRef } from './convert.js';
@@ -10,8 +10,8 @@ const FDC = 'https://api.nal.usda.gov/fdc/v1/foods/search';
 
 // ---------- remembered barcodes ----------
 let memo = null;
-async function memory() { if (!memo) memo = (await db.getKV('barcodes')) || {}; return memo; }
-export async function rememberCode(code, info) { const m = await memory(); m[norm(code)] = { ...info, saved: today() }; await db.setKV('barcodes', m); }
+async function memory() { if (!memo) memo = S.barcodes || (await db.getKV('barcodes')) || {}; S.barcodes = memo; return memo; }
+export async function rememberCode(code, info) { const m = await memory(); m[norm(code)] = { ...info, saved: today() }; await db.setKV('barcodes', m); emit('barcodes'); }
 export async function allBarcodes() { return { ...(await memory()) }; }
 export async function importBarcodes(obj) { if (!obj || typeof obj !== 'object') return; const m = await memory(); for (const [k, v] of Object.entries(obj)) if (!m[k]) m[k] = v; await db.setKV('barcodes', m); }
 
@@ -227,8 +227,8 @@ export async function scanAndAdd(target = 'cabinet', { zone = null } = {}) {
   } else {
     const z = zone && zone !== 'all' && zone !== 'leftovers' ? zone : (cat?.storage || 'pantry');
     const ex = S.cabinet.find(c => !c.recipeId && c.zone === z && (ref ? c.ref === ref : c.name === name));
-    if (ex) await saveCabinetItem({ ...ex, level: 'have', qty: (ex.qty || 0) + count, unit: ex.unit || 'pkg' });
-    else await saveCabinetItem({ name: cat?.name || name, ref, zone: z, level: 'have', qty: count, unit: 'pkg', note: p?.brand || '' });
+    if (ex) await saveCabinetItem({ ...ex, level: 'have', qty: (ex.qty || 0) + count, unit: ex.unit || 'pkg', barcode: norm(code) });
+    else await saveCabinetItem({ name: cat?.name || name, ref, zone: z, level: 'have', qty: count, unit: 'pkg', note: p?.brand || '', barcode: norm(code) });
     toast(`Added ${cat?.name || name}`);
   }
   announce(`${name} added`);

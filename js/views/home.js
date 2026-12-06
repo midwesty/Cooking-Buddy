@@ -2,7 +2,7 @@ import { remixFor } from '../logic.js';
 import { S, on, getRecipe, saveCabinetItem, deleteCabinetItem, ctx, saveSettings, eatPortion, tossItem, moveMeal } from '../state.js';
 import { getSession } from '../cooking.js';
 import { esc, icon, toast, relDays, daysUntil, fmtDate, today, addDays } from '../ui.js';
-import { searchRecipes, DEFAULT_FILTERS, hasCabinet, eatSoon, mealsIn, isFav } from '../logic.js';
+import { searchRecipes, DEFAULT_FILTERS, hasCabinet, eatSoon, mealsIn, isFav, useItUp } from '../logic.js';
 import { needsChecking } from '../calc.js';
 import { recipeCard, hydratePhotos } from './common.js';
 
@@ -12,7 +12,8 @@ export async function render(main) {
     const hour = new Date().getHours();
     const hello = hour < 5 ? 'Late-night pot?' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
     const name = S.settings.householdName;
-    const soon = eatSoon().slice(0, 6);
+    const useIds = new Set(useItUp().map(x => x.item.id));
+    const soon = eatSoon().filter(c => !useIds.has(c.id)).slice(0, 6); // ones in "Use it up" aren't listed twice
     const frozen = mealsIn('freezer').sort((a, b) => (a.addedOn || '').localeCompare(b.addedOn || ''));
     const frozenTotal = frozen.reduce((a, c) => a + (c.portions || 1), 0);
     const preserved = S.cabinet.filter(c => c.zone === 'preserved' && c.level !== 'out');
@@ -34,6 +35,7 @@ export async function render(main) {
         <a class="btn" href="#/receipt">${icon('receipt')}<span>Add a receipt</span></a>
         <a class="btn" href="#/new">${icon('plus')}<span>New recipe</span></a>
       </div>
+      ${await weeklyRecap()}
       ${installTip()}
       ${staleBackup ? `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('alert')} Your recipes and cabinet live on this device. Save a backup now and then.</span><a class="btn small" href="#/data">Back up</a></div>` : ''}
       ${S.cabinet.filter(c => c.zone === 'preserved' && c.sealChecked === false && c.addedOn < today()).map(c => `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('jar')} <b>Check the seals</b> on ${esc(c.name)}${c.portions ? ` (${c.portions} jar${c.portions > 1 ? 's' : ''})` : ''}. Press the middle of each lid: it shouldn't pop or flex.</span><span class="row" style="gap:.25rem"><button class="btn small" data-sealok="${esc(c.id)}">All sealed</button><button class="btn small ghost" data-sealbad="${esc(c.id)}">Some didn't</button></span></div>`).join('')}
@@ -41,9 +43,11 @@ export async function render(main) {
         return need.length ? `<div class="callout row between" style="margin-bottom:1rem"><span>${icon('snow')} <b>Thaw for tomorrow:</b> move ${esc(need.map(x => `${x.e.name} (${x.e.slot.toLowerCase()})`).join(', '))} to the fridge tonight.</span><button class="btn small" data-thawall="${esc(need.map(x => x.c.id).join(','))}">${icon('fridge')}<span>Move ${need.length > 1 ? 'them' : 'it'}</span></button></div>` : ''; })()}
       ${(S.mealPlan[today()] || []).length ? `<section class="card" aria-labelledby="today-h" style="margin-bottom:1rem"><div class="row between"><h2 id="today-h" style="margin:0">${icon('calendar')} Today's meals</h2><a class="btn small ghost" href="#/week">Whole week</a></div>
         <ul class="list">${S.mealPlan[today()].map(e => `<li class="row between ${e.eaten ? 'done' : ''}"><span><span class="small muted">${esc(e.slot)}</span><br><b>${esc(e.name)}</b></span>${e.eaten ? `<span class="chip ok">${icon('check')} Eaten</span>` : `<button class="btn small" data-planeat="${esc(e.id)}">${icon('bowl')}<span>Ate it</span></button>`}</li>`).join('')}</ul></section>` : ''}
+      ${(() => { const u = useItUp(); return u.length ? `<section class="card" aria-labelledby="use-h" style="margin-bottom:1rem"><h2 id="use-h">${icon('leaf')} Use it up</h2>
+        <ul class="list">${u.slice(0, 5).map(x => `<li class="row between"><span><b>${esc(x.item.name || S.catalog.byId.get(x.item.ref)?.name || x.item.ref)}</b><br><span class="small ${x.left <= 0 ? '' : 'muted'}">${x.left < 0 ? 'past its use-by — check it' : 'use ' + relDays(x.item.useBy)}</span></span><a class="btn small" href="#/recipes?uses=${encodeURIComponent(x.item.ref)}">${x.recipes.length} recipe${x.recipes.length > 1 ? 's' : ''} use${x.recipes.length > 1 ? '' : 's'} this</a></li>`).join('')}</ul></section>` : ''; })()}
       <div class="grid-2">
         <section class="card" aria-labelledby="soon-h"><h2 id="soon-h">${icon('fridge')} Eat these first</h2>
-          ${soon.length ? `<ul class="list">${soon.map(c => { const d = daysUntil(c.useBy); return `<li class="row between"><span><b>${esc(c.name || getRecipe(c.recipeId)?.title || 'Leftovers')}</b><br><span class="small ${d <= 0 ? '' : 'muted'}">${c.portions ? c.portions + ' portion' + (c.portions > 1 ? 's' : '') + ' · ' : ''}${d < 0 ? `<span class="chip danger">past use-by</span>` : `use ${relDays(c.useBy)}`}</span></span><span class="row" style="gap:.25rem;justify-content:flex-end">${c.portions ? `<button class="btn small" data-eat="${esc(c.id)}">${icon('bowl')}<span>Ate one</span></button>` : ''}${d <= 1 && d >= 0 ? `<button class="btn small" data-freeze="${esc(c.id)}">${icon('snow')}<span>Freeze it</span></button>` : ''}${d < 0 ? `<button class="btn small" data-toss="${esc(c.id)}">${icon('trash')}<span>Tossed it</span></button>` : ''}</span>${(rx => d <= 1 && d >= 0 && rx ? `<span class="small" style="flex-basis:100%">${icon('refresh')} Tired of it? Try <b>${esc(rx.name)}</b>: ${esc(rx.howTo)}</span>` : '')(remixFor(getRecipe(c.recipeId)))}</li>`; }).join('')}</ul>` : '<p class="muted">Nothing waiting in the fridge.</p>'}
+          ${soon.length ? `<ul class="list">${soon.map(c => { const d = daysUntil(c.useBy); return `<li class="row between"><span><b>${esc(c.name || getRecipe(c.recipeId)?.title || 'Leftovers')}</b><br><span class="small ${d <= 0 ? '' : 'muted'}">${c.portions ? c.portions + ' portion' + (c.portions > 1 ? 's' : '') + ' · ' : ''}${d < 0 ? `<span class="chip danger">past use-by</span>` : `use ${relDays(c.useBy)}`}</span></span><span class="row" style="gap:.25rem;justify-content:flex-end">${c.portions ? `<button class="btn small" data-eat="${esc(c.id)}">${icon('bowl')}<span>Ate one</span></button>` : ''}${d <= 1 && d >= 0 ? `<button class="btn small" data-freeze="${esc(c.id)}">${icon('snow')}<span>Freeze it</span></button>` : ''}${d < 0 ? `<button class="btn small" data-toss="${esc(c.id)}">${icon('trash')}<span>Tossed it</span></button>` : ''}</span>${(rx => d <= 1 && d >= 0 && rx ? `<span class="small" style="flex-basis:100%">${icon('refresh')} Tired of it? Try <b>${esc(rx.name)}</b>: ${esc(rx.howTo)}</span>` : '')(remixFor(getRecipe(c.recipeId)))}</li>`; }).join('')}</ul>` : (useIds.size ? '<p class="muted">Nothing else — see Use it up.</p>' : '<p class="muted">Nothing waiting in the fridge.</p>')}
         </section>
         <section class="card" aria-labelledby="frz-h"><h2 id="frz-h">${icon('snow')} In the freezer</h2>
           ${frozen.length ? `<p class="small muted">${frozenTotal} portion${frozenTotal > 1 ? 's' : ''} of ${frozen.length} dish${frozen.length > 1 ? 'es' : ''} — oldest first.</p><ul class="list">${frozen.slice(0, 6).map(c => `<li class="row between"><span><b>${esc(c.name || getRecipe(c.recipeId)?.title)}</b><br><span class="small muted">${c.portions ?? '?'} left · frozen ${fmtDate(c.addedOn)}</span></span><button class="btn small" data-eat="${esc(c.id)}">${icon('bowl')}<span>Ate one</span></button></li>`).join('')}</ul><a class="btn small" href="#/cabinet/freezer">Open freezer</a>` : `<p class="muted">Empty. Finish a cook and send portions here — or add what's already in there.</p><a class="btn small" href="#/cabinet/freezer">${icon('plus')}<span>Add freezer meals</span></a>`}
@@ -61,6 +65,7 @@ export async function render(main) {
   };
   await draw();
   main.addEventListener('click', async e => {
+    if (e.target.closest('[data-recapno]')) { try { localStorage.setItem('mk-recap', e.target.closest('[data-recapno]').dataset.recapno); } catch (x) { } e.target.closest('.recap').remove(); return; }
     if (e.target.closest('[data-installno]')) { try { localStorage.setItem('mk-install-tip', 'no'); } catch (x) { } e.target.closest('.install-tip').remove(); return; }
     if (e.target.closest('[data-installgo]')) { const p = window.__mkInstall; if (p) { p.prompt(); const r = await p.userChoice; window.__mkInstall = null; if (r.outcome === 'accepted') { try { localStorage.setItem('mk-install-tip', 'no'); } catch (x) { } } draw(); } return; }
     const b = e.target.closest('[data-eat]');
@@ -108,4 +113,39 @@ function installTip() {
   else if (ios) how = `<ol class="small"><li>Tap the <b>Share</b> button ${iosChrome ? '(top right, next to the address bar)' : '(the square with an arrow, bottom of the screen)'}.</li><li>Scroll and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>`;
   else return '';
   return `<section class="card install-tip" aria-labelledby="inst-h" style="margin-bottom:1rem"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><h2 id="inst-h" style="margin:0;font-size:1.05rem;flex:1">${icon('download')} Add Mess Kit to your home screen</h2><button class="btn small ghost icon" data-installno aria-label="Hide this tip">${icon('x')}</button></div>${how}</section>`;
+}
+
+// Sunday (and Monday) look back at the week. Only when something happened — no guilt cards.
+async function weeklyRecap() {
+  const d = new Date(today() + 'T12:00:00').getDay(); // 0 Sun, 1 Mon
+  if (d !== 0 && d !== 1) return '';
+  const end = d === 0 ? today() : addDays(today(), -1), start = addDays(end, -6);
+  let off = ''; try { off = localStorage.getItem('mk-recap'); } catch (e) { }
+  if (off === start) return '';
+  const { totals } = await import('./stats.js');
+  const t = totals(start, end);
+  const cooks = S.logs.filter(l => !l.seed && l.date >= start && l.date <= end);
+  if (!t.meals && !cooks.length) return '';
+  let badgeLine = '', next = '';
+  if (S.settings.badges !== false) {
+    try {
+      const B = await import('../badges.js'); await B.loadBadges();
+      const st = B.badgeStatus();
+      const won = st.filter(b => b.on && b.on >= start && b.on <= end);
+      if (won.length) badgeLine = `<li>${icon('star')} Badges earned: <b>${won.map(b => esc(b.def.name)).join(', ')}</b></li>`;
+      const close = st.filter(b => b.next != null && b.value > 0 && !b.def.hideLocked).map(b => ({ b, pct: b.value / b.next })).sort((a, b) => b.pct - a.pct)[0];
+      if (close && close.pct < 1) next = `<p class="small" style="margin:.5rem 0 0">Closest badge: <a href="#/badges">${esc(close.b.def.name)}</a> — ${Math.round(close.pct * 100)}% of the way there.</p>`;
+    } catch (e) { }
+  }
+  const money = n => '$' + Math.round(n).toLocaleString();
+  return `<section class="card recap" aria-labelledby="recap-h" style="margin-bottom:1rem">
+    <div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><h2 id="recap-h" style="margin:0;font-size:1.1rem;flex:1">${icon('calendar')} Your week in the kitchen</h2><button class="btn small ghost icon" data-recapno="${start}" aria-label="Hide this week's recap">${icon('x')}</button></div>
+    <p class="small muted" style="margin:.2rem 0 .5rem">${fmtDate(start)} – ${fmtDate(end)}</p>
+    <ul class="recap-list">
+      ${cooks.length ? `<li>${icon('pot')} Cooked <b>${cooks.length}</b> time${cooks.length > 1 ? 's' : ''}${new Set(cooks.map(c => c.recipeId)).size > 1 ? ` (${new Set(cooks.map(c => c.recipeId)).size} recipes)` : ''}</li>` : ''}
+      ${t.meals ? `<li>${icon('bowl')} Ate <b>${t.meals}</b> home meal${t.meals > 1 ? 's' : ''}</li>` : ''}
+      ${t.saved >= 1 ? `<li>${icon('chart')} Saved about <b>${money(t.saved)}</b> compared with takeout</li>` : ''}
+      ${badgeLine}
+    </ul>${next}
+  </section>`;
 }

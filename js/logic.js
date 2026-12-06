@@ -1,11 +1,12 @@
 // Search, "what can I make", and other cross-cutting helpers.
-import { S, ctx, stockOf, avgRating, logsFor, feature } from './state.js';
+import { S, ctx, stockOf, avgRating, logsFor, feature, on } from './state.js';
 import { calcRecipe, mid, needsChecking } from './calc.js';
 import { norm } from './convert.js';
 import { convert, displayQty, unitLabel, fmtNum, toGrams } from './units.js';
 
 // ---------- calc cache ----------
 const cache = new Map();
+on(w => { if (['cabinet', 'barcodes', 'all', 'settings'].includes(w)) cache.clear(); }); // brand labels depend on what's on hand
 export function calcFor(r, scale = 1) {
   const key = `${r.id}|${r.updated}|${scale}|${S.prices.length}|${S.logs.length}`;
   if (!cache.has(key)) cache.set(key, calcRecipe(r, ctx(), { scale }));
@@ -146,6 +147,7 @@ export function searchRecipes(f) {
     const k = n => per ? mid(per, n) : null;
     const want = (min, v) => min == null || min === '' || (v != null && v >= +min);
     const cap = (max, v) => max == null || max === '' || (v != null && v <= +max);
+    if (f.uses && !(r.ingredients || []).some(i => i.ref === f.uses)) continue;
     if (f.category.length && !f.category.includes(r.category)) continue;
     if (f.method.length && !f.method.includes(r.method)) continue;
     if (f.status.length && !f.status.includes(r.inProgress ? 'testing' : r.status)) continue;
@@ -303,4 +305,17 @@ export function remixFor(r) {
   if (!r) return null;
   if ((r.remixes || []).length) return r.remixes[0];
   return GENERIC_REMIX[r.category] || null;
+}
+
+// "Use it up": fridge ingredients close to their use-by, with the recipes that use them.
+export function useItUp(days = 3) {
+  const out = [];
+  for (const c of S.cabinet) {
+    if (!c.ref || c.recipeId || !c.useBy || c.level === 'out' || c.zone === 'freezer') continue;
+    const left = Math.round((new Date(c.useBy + 'T12:00:00') - new Date(new Date().toDateString())) / 864e5);
+    if (left > days) continue;
+    const recipes = [...S.recipes.values()].filter(r => (r.ingredients || []).some(i => i.ref === c.ref && !i.optional));
+    if (recipes.length) out.push({ item: c, recipes, left });
+  }
+  return out.sort((a, b) => a.item.useBy.localeCompare(b.item.useBy));
 }

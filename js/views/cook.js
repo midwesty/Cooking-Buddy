@@ -10,6 +10,7 @@ import { setTopActions } from './common.js';
 import { go } from '../app.js';
 import { speechAPI, IOS_OTHER } from '../quickadd.js';
 import { stopAlarm, getSession, setSession, persist, onCook, addTimer, timerAction, sortedTimers, stageOf, remaining, mmss, agoText, shortcutURL, miniSupported, openMini } from '../cooking.js';
+import { emptyArt } from '../art.js';
 
 const UNITS = ['whole', 'tsp', 'tbsp', 'cup', 'fl oz', 'oz', 'lb', 'g', 'ml', 'l', 'qt', 'can', 'clove', 'stalk', 'bag', 'jar', 'packet', 'bunch', 'pinch'];
 const STOP = new Set(['powder', 'pepper', 'sauce', 'juice', 'oil', 'blend', 'mix', 'base', 'fresh', 'frozen', 'canned', 'dried', 'ground', 'yellow', 'green', 'white', 'black', 'red', 'chicken', 'cubes', 'flakes', 'paste', 'seasoned', 'instant', 'large', 'small']);
@@ -93,7 +94,7 @@ export async function render(main, [id], query) {
     history.replaceState(null, '', '#/cook');
   }
   if (!session || !session.recipes.length) {
-    main.innerHTML = `<div class="empty">${icon('pot')}<h1>Nothing cooking</h1><p>Pick a recipe and tap <b>Start cooking</b>. You can cook several dishes at once with all their timers in one place.</p><a class="btn primary" href="#/recipes">Choose a recipe</a></div>`;
+    main.innerHTML = `<div class="empty">${emptyArt('pot')}<h1>Nothing cooking</h1><p>Pick a recipe and tap <b>Start cooking</b>. You can cook several dishes at once with all their timers in one place.</p><a class="btn primary" href="#/recipes">Choose a recipe</a></div>`;
     document.body.classList.remove('cooking');
     return;
   }

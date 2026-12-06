@@ -225,6 +225,7 @@ function paint(main, r) {
       <div class="row between"><h2 id="nut-h">Nutrition</h2>
       ${c.perServing ? `<div class="seg" role="group" aria-label="Show nutrition"><button type="button" data-per="1" aria-pressed="${view.perServing}">Per serving</button><button type="button" data-per="0" aria-pressed="${!view.perServing}">Whole batch</button></div>` : ''}</div>
       ${nutritionLabel(c, { perServing: view.perServing, level: nutr, servingText: ss })}
+      ${(c.brands || []).length ? `<p class="small muted" style="margin:.4rem 0 0">${icon('scan')} Using your scanned label for ${c.brands.map(b => `${esc(b.ingredient)} (${esc(b.product || 'scanned product')})`).join(', ')}.</p>` : ''}
       ${(() => { const ideas = c.perServing && (c.perServing.lo.kcal + c.perServing.hi.kcal) / 2 > target ? lighterIdeas(r, c1) : []; return ideas.length ? `<details class="no-print" style="margin-top:.75rem"><summary><b>${icon('leaf')} Make it lighter</b> <span class="small muted">— over your ${target}-calorie target</span></summary><form id="lighter" class="stack-sm" style="margin-top:.5rem">${ideas.map((x, i) => `<label class="check"><input type="checkbox" name="idea" value="${i}"><span>${esc(x.text)} <span class="chip ok">−${Math.round(x.save)} cal</span></span></label>`).join('')}<p class="small muted">Estimates per serving. Saves as your own copy so the original stays put.</p><button type="button" class="btn small" data-act="lighter">${icon('copy')}<span>Save a lighter copy</span></button></form></details>` : ''; })()}
       <p class="tiny muted" style="margin-top:.5rem">${c.completeness < 1 ? `${Math.round(c.completeness * 100)}% of ingredients have amounts, so this is a partial estimate. ` : ''}${!c.perServing ? 'Count your bowls next cook to see per-serving numbers. ' : ''}${r.estimates?.kcalPerServing ? `Earlier chat estimate: ${r.estimates.kcalPerServing.min}${r.estimates.kcalPerServing.max !== r.estimates.kcalPerServing.min ? '–' + r.estimates.kcalPerServing.max : ''} cal per serving. ` : ''}Estimates from typical ingredient data — not medical or dietary advice.</p>
     </section>` : ''}
@@ -443,6 +444,7 @@ function earnedStamp(r, main) {
   if (kind) {
     pendingStamp = { id: r.id, kind, until: Date.now() + 3400 };
     toast(kind === 'tried' ? 'Patch earned: Tried & true' : 'Patch earned: Dialed in');
+    import('../sounds.js').then(m => m.kitchenSound('thud'));
   }
   // the page can redraw right after opening; keep the stamp showing until it's had its moment
   if (!pendingStamp || pendingStamp.id !== r.id || Date.now() > pendingStamp.until) return;

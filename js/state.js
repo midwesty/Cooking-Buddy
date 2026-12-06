@@ -4,7 +4,7 @@ import { buildCatalogIndex, newId, slug, resolveRef } from './convert.js';
 import { today, addDays } from './ui.js';
 
 export const DEFAULT_SETTINGS = {
-  badges: true, theme: 'camp', contrast: 'normal', font: 'default', spacing: 'normal', scale: 1, motion: 'auto', targets: 'normal',
+  badges: true, kitchenSounds: false, brandNutrition: true, theme: 'camp', contrast: 'normal', font: 'default', spacing: 'normal', scale: 1, motion: 'auto', targets: 'normal',
   detail: 'home', units: 'us', calorieTarget: 400, servingFlOz: 15, avoid: [], avoidAllergens: [],
   features: { nutrition: null, cost: null, quantities: null, yieldPrompt: null },
   readAloud: false, handsFree: false, keepAwake: true, timerSound: true, vibrate: true, timerWarn: 60, iosShortcut: false, shortcutName: 'Mess Kit Timer',
@@ -46,6 +46,7 @@ export async function load() {
   ]);
   Object.assign(S, { userRecipes, logs, cabinet, prices, people, kitchen, shopping, receiptDict: dict, eats, waste, mealPlan: mealPlan || {}, dayNotes: dayNotes || {} });
   S.settings = { ...DEFAULT_SETTINGS, ...(settings || {}), features: { ...DEFAULT_SETTINGS.features, ...((settings || {}).features || {}) } };
+  S.barcodes = (await db.getKV('barcodes')) || {};
   rebuildRecipes();
   applySettings();
 }
@@ -82,7 +83,17 @@ export async function saveSettings(patch) {
 }
 
 // ---------- context for calc.js ----------
-export function ctx() { return { catalog: S.catalog, priceFor, logsFor }; }
+export function ctx() { return { catalog: S.catalog, priceFor, logsFor, brandFor: S.settings.brandNutrition === false ? null : brandFor }; }
+// A scanned product's label nutrition for an ingredient you have on hand (newest scan wins).
+export function brandFor(ref) {
+  if (!ref || !S.barcodes) return null;
+  const have = S.cabinet.filter(c => c.ref === ref && !c.recipeId && c.level !== 'out');
+  if (!have.length) return null;
+  const linked = have.map(c => c.barcode && S.barcodes[c.barcode]).find(p => p && p.per100g && p.per100g.kcal != null);
+  if (linked) return linked;
+  const any = Object.values(S.barcodes).filter(p => p.ref === ref && p.per100g && p.per100g.kcal != null).sort((a, b) => (b.saved || '').localeCompare(a.saved || ''));
+  return any[0] || null;
+}
 
 // ---------- recipes ----------
 export const allRecipes = () => [...S.recipes.values()];
