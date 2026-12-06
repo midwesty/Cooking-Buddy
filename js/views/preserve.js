@@ -11,6 +11,7 @@ async function load() { if (!data) data = await (await fetch('data/preserving.js
 function pick(table, alt) { for (const [max, v] of table) if (max == null || alt <= max) return v; return null; }
 
 export function processFor(e, alt, canner) {
+  if (e.method === 'fridge') return null; // no canner at all
   if (e.method === 'boiling') {
     return e.jars.map(j => ({ size: j.size, minutes: pick(e.boiling[j.size], alt), how: 'boiling-water canner' }));
   }
@@ -26,7 +27,7 @@ export async function render(main) {
     const alt = S.settings.altitudeFt;
     const canner = S.settings.canner || 'weighted';
     main.innerHTML = `
-      <h1>Canning guide</h1>
+      <h1>Canning &amp; pickling</h1>
       <div class="callout warn stack-sm"><p><b>${icon('alert')} Only tested processes, followed exactly.</b> Home canning done wrong can cause botulism, which can be deadly. These are copied from the USDA's tested directions and linked to the source. Your own recipes from this app aren't tested for canning, so freeze those instead.</p></div>
 
       <section class="card stack-sm" aria-labelledby="pv-set"><h2 id="pv-set">Your setup</h2>
@@ -43,23 +44,9 @@ export async function render(main) {
       <details class="card"><summary><b>The rules that always apply</b></summary><ul class="small">${d.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
 
       ${alt == null || alt === '' ? `<p class="callout">${icon('info')} Enter your elevation to see the right pressure and time.</p>` : ''}
-      <div class="stack">${d.entries.map(e => {
-        const proc = alt == null || alt === '' ? null : processFor(e, +alt, canner);
-        const tooHigh = alt != null && alt !== '' && +alt > 8000;
-        const lowAcidNoCanner = e.method === 'pressure' && canner === 'boiling';
-        return `<section class="card stack-sm" aria-labelledby="pv-${e.id}"><h2 id="pv-${e.id}">${esc(e.name)}</h2>
-          <p class="small muted">${e.method === 'pressure' ? 'Pressure canner' : 'Boiling-water canner'} · ${esc(e.pack)} pack · ${esc(e.headspace)} headspace</p>
-          ${lowAcidNoCanner ? `<p class="callout warn small">${icon('alert')} This needs a pressure canner. A boiling-water canner isn't safe for it.</p>` :
-            tooHigh ? `<p class="callout warn small">Above 8,000 feet: see the source page.</p>` :
-            proc ? `<table class="nutri"><caption class="sr-only">Process for ${esc(e.name)} at ${esc(String(alt))} feet</caption><thead><tr><th scope="col">Jars</th><th scope="col">Time</th>${e.method === 'pressure' ? '<th scope="col">Pressure</th>' : ''}</tr></thead><tbody>${proc.map(p => `<tr><th scope="row" style="text-transform:capitalize">${esc(p.size)}</th><td><b>${p.minutes} min</b></td>${e.method === 'pressure' ? `<td><b>${p.psi} lb</b></td>` : ''}</tr>`).join('')}</tbody></table>
-            <p class="tiny muted">In a ${esc(proc[0].how)} at ${esc(String(alt))} ft.</p>` : ''}
-          ${e.acid ? `<p class="small"><b>Add acid to each jar:</b> pints, ${esc(e.acid.pints)}; quarts, ${esc(e.acid.quarts)}.</p>` : ''}
-          <details><summary class="small"><b>Steps (short version)</b></summary><ol class="small">${e.prep.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="tiny muted">Follow the full directions on the source page.</p></details>
-          ${e.cautions.length ? `<ul class="small">${e.cautions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
-          <div class="row"><a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">${icon('share')}<span>Source: NCHFP</span></a><a class="btn small ghost" href="#/cabinet/preserved?jar=${esc(e.id)}">${icon('jar')}<span>Log a batch</span></a></div>
-          <p class="tiny muted">${esc(e.secondCheck)}</p>
-        </section>`;
-      }).join('')}</div>
+      ${pickling(d)}
+      ${section(d, 'canning', 'Canning: shelf-stable jars', alt, canner)}
+      ${section(d, 'fridge', 'Fridge pickles: no canner needed', alt, canner)}
       <p class="small muted" style="margin-top:1rem">Source: ${esc(d.source)} Last checked ${esc(d.checked)}. More tested recipes at <a href="${esc(d.home)}" target="_blank" rel="noopener">nchfp.uga.edu</a>.</p>`;
   };
   draw();
@@ -67,4 +54,37 @@ export async function render(main) {
     if (e.target.id === 'pv-alt') { const v = e.target.value === '' ? null : Math.max(0, Math.round(+e.target.value)); await saveSettings({ altitudeFt: v }); draw(); $('#pv-alt', main)?.focus(); }
     if (e.target.id === 'pv-canner') { await saveSettings({ canner: e.target.value }); draw(); $('#pv-canner', main)?.focus(); }
   });
+}
+
+function pickling(d) {
+  const p = d.pickling; if (!p) return '';
+  return `<section class="card stack-sm" aria-labelledby="pk-h"><h2 id="pk-h">${icon('jar')} Pickling</h2><p class="small">${esc(p.intro)}</p>
+    <ul class="small pk-ways">${p.ways.map(w => `<li><b>${w.id ? `<a href="#pv-${esc(w.id)}">${esc(w.name)}</a>` : esc(w.name)}:</b> ${esc(w.what)}${w.url ? ` <a href="${esc(w.url)}" target="_blank" rel="noopener">NCHFP</a>` : ''}</li>`).join('')}</ul></section>`;
+}
+function section(d, group, title, alt, canner) {
+  const list = d.entries.filter(e => (e.group || 'canning') === group);
+  if (!list.length) return '';
+  return `<h2 class="section-title" style="margin-top:1.4rem">${esc(title)}</h2><div class="stack">${list.map(e => entryHTML(e, alt, canner)).join('')}</div>`;
+}
+function entryHTML(e, alt, canner) {
+  const fridge = e.method === 'fridge';
+  const proc = fridge || alt == null || alt === '' ? null : processFor(e, +alt, canner);
+  const tooHigh = !fridge && alt != null && alt !== '' && +alt > 8000;
+  const lowAcidNoCanner = e.method === 'pressure' && canner === 'boiling';
+  const how = fridge ? 'No canner · keep at 40°F or colder' : `${e.method === 'pressure' ? 'Pressure canner' : 'Boiling-water canner'} · ${esc(e.pack)} pack · ${esc(e.headspace)} headspace`;
+  return `<section class="card stack-sm" aria-labelledby="pv-${e.id}-h" id="pv-${e.id}"><h3 id="pv-${e.id}-h" style="margin:0">${esc(e.name)}</h3>
+    <p class="small muted" style="margin:0">${how}${e.yield ? ` · ${esc(e.yield)}` : ''}</p>
+    ${e.fixed ? `<p class="callout ${fridge ? '' : 'warn'} small" style="margin:0">${icon(fridge ? 'fridge' : 'alert')} ${esc(e.fixed)}</p>` : ''}
+    ${fridge ? `<p class="small" style="margin:0"><b>Keeps:</b> ${e.keepDays} days in the fridge. Logging a batch sets the use-by for you.</p>` :
+      lowAcidNoCanner ? `<p class="callout warn small">${icon('alert')} This needs a pressure canner. A boiling-water canner isn't safe for it.</p>` :
+      tooHigh ? `<p class="callout warn small">Above 8,000 feet: see the source page.</p>` :
+      proc ? `<table class="nutri"><caption class="sr-only">Process for ${esc(e.name)} at ${esc(String(alt))} feet</caption><thead><tr><th scope="col">Jars</th><th scope="col">Time</th>${e.method === 'pressure' ? '<th scope="col">Pressure</th>' : ''}</tr></thead><tbody>${proc.map(p => `<tr><td>${esc(p.size)}</td><td>${p.minutes} min</td>${e.method === 'pressure' ? `<td>${p.psi} lb</td>` : ''}</tr>`).join('')}</tbody></table>
+      <p class="tiny muted">In a ${esc(proc[0].how)} at ${esc(String(alt))} ft.</p>` : ''}
+    ${e.acid ? `<p class="small"><b>Add acid to each jar:</b> pints, ${esc(e.acid.pints)}; quarts, ${esc(e.acid.quarts)}.</p>` : ''}
+    ${e.ingredients ? `<details><summary class="small"><b>Ingredients (exactly as tested)</b></summary><ul class="small">${e.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul></details>` : ''}
+    <details><summary class="small"><b>Steps (short version)</b></summary><ol class="small">${e.prep.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="tiny muted">Follow the full directions on the source page.</p></details>
+    ${e.cautions.length ? `<ul class="small">${e.cautions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+    <div class="row"><a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">${icon('share')}<span>${esc(e.urlLabel || 'Source: NCHFP')}</span></a><a class="btn small ghost" href="#/cabinet/${fridge ? 'fridge' : 'preserved'}?jar=${esc(e.id)}">${icon('jar')}<span>Log a batch</span></a></div>
+    <p class="tiny muted">${esc(e.secondCheck)}</p>
+  </section>`;
 }

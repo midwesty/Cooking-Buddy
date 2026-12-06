@@ -10,7 +10,7 @@ export async function render(main) {
       ${link('#/stats', 'chart', 'How it\'s going', 'Meals eaten, money saved compared with takeout, and what got tossed.')}
       ${link('#/print', 'print', 'Print a cookbook', 'All your recipes, favorites, or one kind — one per page, or save as a PDF.')}
       ${link('#/labels', 'tag', 'Freezer & jar labels', 'Name, date, best-by and calories, ready to cut out.')}
-      ${link('#/preserve', 'jar', 'Canning guide', 'USDA-tested canning processes worked out for your elevation and canner.')}
+      ${link('#/preserve', 'jar', 'Canning & pickling', 'USDA-tested canning for your elevation and canner, plus fridge pickles that need no canner.')}
       ${link('#/kitchen', 'pot', 'My kitchen', 'Your pots, slow cookers, microwave, freezer and containers — used for sizing, scaling and Batch Day.')}
       ${link('#/prices', 'receipt', 'Prices', 'What you actually pay, per item. Makes cost per serving real.')}
       ${link('#/receipt', 'camera', 'Add a receipt', 'Paste or photograph a receipt; Mess Kit learns your store\'s abbreviations.')}

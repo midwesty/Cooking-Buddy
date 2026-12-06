@@ -43,7 +43,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
         ${low.length ? `<button class="btn small" data-lowshop>${icon('cart')}<span>Low items → shopping list (${low.length})</span></button>` : ''}
         ${zone === 'freezer' || zone === 'leftovers' || zone === 'all' ? `<button class="btn small" data-addmeal>${icon('bowl')}<span>Add a meal / leftovers</span></button>` : ''}
         ${zone === 'preserved' || zone === 'all' ? `<button class="btn small" data-addjar>${icon('jar')}<span>Add something I preserved</span></button>` : ''}
-        ${zone === 'preserved' ? `<a class="btn small" href="#/preserve">${icon('note')}<span>Canning guide</span></a>` : ''}
+        ${zone === 'preserved' ? `<a class="btn small" href="#/preserve">${icon('note')}<span>Canning &amp; pickling</span></a>` : ''}
       </div>
       ${zone === 'freezer' ? scrapCard() : ''}
       ${tiers.length ? `<details class="card" ${S.cabinet.length ? 'open' : ''}><summary>What can I make?</summary>
@@ -74,7 +74,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
   draw();
   if (query.get && query.get('jar')) {
     const id = query.get('jar');
-    fetch('data/preserving.json').then(r => r.json()).then(d => { const e = d.entries.find(x => x.id === id); if (e) editItem({ zone: 'preserved', kind: 'jar', level: 'have', method: 'canned', name: e.name, sourceUrl: e.url }); }).catch(() => {});
+    fetch('data/preserving.json').then(r => r.json()).then(d => { const e = d.entries.find(x => x.id === id); if (e) editItem(e.method === 'fridge' ? { zone: 'fridge', kind: 'jar', level: 'have', method: 'pickled', name: 'Fridge pickles', sourceUrl: e.url, useBy: addDays(today(), e.keepDays || 14) } : { zone: 'preserved', kind: 'jar', level: 'have', method: 'canned', name: e.name, sourceUrl: e.url }); }).catch(() => {});
   }
   const onQuick = async e => {
     e.preventDefault();

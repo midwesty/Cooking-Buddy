@@ -4,7 +4,7 @@
   "source": "USDA Complete Guide to Home Canning (Agriculture Information Bulletin No. 539, revised 2015), as published by the National Center for Home Food Preservation (NCHFP), University of Georgia.",
   "home": "https://nchfp.uga.edu/",
   "howToChoose": "https://nchfp.uga.edu/how/can/general-information/selecting-the-correct-processing-time",
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "rules": [
     "Follow the tested process exactly: the same ingredients, amounts, jar size, headspace, time and pressure. Don't shorten times, use bigger jars, or add thickeners, pasta, rice, dairy or extra low-acid ingredients.",
     "Low-acid foods (meats, beans, most vegetables, soups, stock) must be processed in a pressure canner. A boiling-water bath is not hot enough for them.",
@@ -20,9 +20,44 @@
       "pack": "hot",
       "headspace": "1 inch",
       "url": "https://nchfp.uga.edu/how/can/canning-vegetables/soups",
-      "jars": [{ "size": "pints", "minutes": 60 }, { "size": "quarts", "minutes": 75 }],
-      "dial": [[2000, 11], [4000, 12], [6000, 13], [8000, 14]],
-      "weighted": [[1000, 10], [null, 15]],
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": 60
+        },
+        {
+          "size": "quarts",
+          "minutes": 75
+        }
+      ],
+      "dial": [
+        [
+          2000,
+          11
+        ],
+        [
+          4000,
+          12
+        ],
+        [
+          6000,
+          13
+        ],
+        [
+          8000,
+          14
+        ]
+      ],
+      "weighted": [
+        [
+          1000,
+          10
+        ],
+        [
+          null,
+          15
+        ]
+      ],
       "prep": [
         "Prepare each vegetable, meat or poultry as its own canning directions describe.",
         "Cook meat in water until tender, cool, and remove the bones.",
@@ -30,8 +65,12 @@
         "Combine the solids with meat broth, tomatoes or water to cover, and boil 5 minutes. Salt to taste if you like.",
         "Fill jars halfway with solids, top with the hot liquid, and leave 1-inch headspace."
       ],
-      "cautions": ["Do not add noodles or other pasta, rice, flour, cream, milk or other thickening agents.", "Seafood soups need a longer process (100 minutes); see the source page."],
-      "secondCheck": "Times and pressures read from the NCHFP soups page; pressure columns match the NCHFP stock and dried-bean tables."
+      "cautions": [
+        "Do not add noodles or other pasta, rice, flour, cream, milk or other thickening agents.",
+        "Seafood soups need a longer process (100 minutes); see the source page."
+      ],
+      "secondCheck": "Times and pressures read from the NCHFP soups page; pressure columns match the NCHFP stock and dried-bean tables.",
+      "group": "canning"
     },
     {
       "id": "meat-stock",
@@ -40,17 +79,55 @@
       "pack": "hot",
       "headspace": "1 inch",
       "url": "https://nchfp.uga.edu/how/can/preparing-and-canning-poultry-red-meats-and-seafoods/meat-stock/",
-      "jars": [{ "size": "pints", "minutes": 20 }, { "size": "quarts", "minutes": 25 }],
-      "dial": [[2000, 11], [4000, 12], [6000, 13], [8000, 14]],
-      "weighted": [[1000, 10], [null, 15]],
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": 20
+        },
+        {
+          "size": "quarts",
+          "minutes": 25
+        }
+      ],
+      "dial": [
+        [
+          2000,
+          11
+        ],
+        [
+          4000,
+          12
+        ],
+        [
+          6000,
+          13
+        ],
+        [
+          8000,
+          14
+        ]
+      ],
+      "weighted": [
+        [
+          1000,
+          10
+        ],
+        [
+          null,
+          15
+        ]
+      ],
       "prep": [
         "Beef: cover cracked bones (meat removed) with water and simmer 3 to 4 hours.",
         "Chicken or turkey: cover carcass bones (meat removed) with water and simmer 30 to 45 minutes, until any remaining meat falls off easily.",
         "Remove the bones, cool the broth, and skim off and discard the fat. Return any meat bits if you like.",
         "Reheat to boiling and fill jars, leaving 1-inch headspace."
       ],
-      "cautions": ["This is meat stock only. Scrap-bag vegetable stock is a different process; freeze it instead."],
-      "secondCheck": "NCHFP page; quart time and pressures also confirmed by a Cooperative Extension expert answer (25 min at 11 lb dial / 10 lb weighted)."
+      "cautions": [
+        "This is meat stock only. Scrap-bag vegetable stock is a different process; freeze it instead."
+      ],
+      "secondCheck": "NCHFP page; quart time and pressures also confirmed by a Cooperative Extension expert answer (25 min at 11 lb dial / 10 lb weighted).",
+      "group": "canning"
     },
     {
       "id": "dried-beans",
@@ -59,17 +136,56 @@
       "pack": "hot",
       "headspace": "1 inch",
       "url": "https://nchfp.uga.edu/how/can/canning-vegetables-and-vegetable-products/beans-or-peas-shelled-dried-all-varieties/",
-      "jars": [{ "size": "pints", "minutes": 75 }, { "size": "quarts", "minutes": 90 }],
-      "dial": [[2000, 11], [4000, 12], [6000, 13], [8000, 14]],
-      "weighted": [[1000, 10], [null, 15]],
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": 75
+        },
+        {
+          "size": "quarts",
+          "minutes": 90
+        }
+      ],
+      "dial": [
+        [
+          2000,
+          11
+        ],
+        [
+          4000,
+          12
+        ],
+        [
+          6000,
+          13
+        ],
+        [
+          8000,
+          14
+        ]
+      ],
+      "weighted": [
+        [
+          1000,
+          10
+        ],
+        [
+          null,
+          15
+        ]
+      ],
       "prep": [
         "Sort out discolored seeds.",
         "Soak 12 to 18 hours in a cool place and drain. Quick soak: cover with boiling water, boil 2 minutes, soak 1 hour off the heat, and drain.",
         "Cover with fresh water and boil 30 minutes.",
         "Fill jars with beans and cooking water, leaving 1-inch headspace. Salt is optional: ½ tsp per pint, 1 tsp per quart."
       ],
-      "cautions": ["Don't use the soaking water.", "Beans in sauce (tomato or molasses) and baked beans have their own separate processes."],
-      "secondCheck": "NCHFP page; pint time also matches University of Alaska Fairbanks Extension (75 min)."
+      "cautions": [
+        "Don't use the soaking water.",
+        "Beans in sauce (tomato or molasses) and baked beans have their own separate processes."
+      ],
+      "secondCheck": "NCHFP page; pint time also matches University of Alaska Fairbanks Extension (75 min).",
+      "group": "canning"
     },
     {
       "id": "crushed-tomatoes",
@@ -78,16 +194,401 @@
       "pack": "hot",
       "headspace": "½ inch",
       "url": "https://nchfp.uga.edu/how/can/how-do-i-can-tomatoes/crushed-tomatoes-with-no-added-liquid/",
-      "jars": [{ "size": "pints", "minutes": null }, { "size": "quarts", "minutes": null }],
-      "boiling": { "pints": [[1000, 35], [3000, 40], [6000, 45], [null, 50]], "quarts": [[1000, 45], [3000, 50], [6000, 55], [null, 60]] },
-      "acid": { "pints": "1 tablespoon bottled lemon juice or ¼ teaspoon citric acid", "quarts": "2 tablespoons bottled lemon juice or ½ teaspoon citric acid" },
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": null
+        },
+        {
+          "size": "quarts",
+          "minutes": null
+        }
+      ],
+      "boiling": {
+        "pints": [
+          [
+            1000,
+            35
+          ],
+          [
+            3000,
+            40
+          ],
+          [
+            6000,
+            45
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "quarts": [
+          [
+            1000,
+            45
+          ],
+          [
+            3000,
+            50
+          ],
+          [
+            6000,
+            55
+          ],
+          [
+            null,
+            60
+          ]
+        ]
+      },
+      "acid": {
+        "pints": "1 tablespoon bottled lemon juice or ¼ teaspoon citric acid",
+        "quarts": "2 tablespoons bottled lemon juice or ½ teaspoon citric acid"
+      },
       "prep": [
         "Wash tomatoes, dip in boiling water until skins split, then into cold water. Slip off skins and remove cores. Quarter.",
         "Heat about a sixth of the quarters in a large pot, crushing them as they heat. Keep adding quarters while it boils, stirring. Boil gently 5 minutes.",
         "Add the acid to each jar (amounts below), then fill with the hot tomatoes, leaving ½-inch headspace. Salt is optional."
       ],
-      "cautions": ["The acid is required, even if you use a pressure canner. Use bottled lemon juice, not fresh.", "The source page also lists pressure-canner options; this guide shows only the boiling-water method."],
-      "secondCheck": "Boiling-water times from the NCHFP page match the NCHFP tomato products table; acid amounts match the NCHFP tomato acidification table."
+      "cautions": [
+        "The acid is required, even if you use a pressure canner. Use bottled lemon juice, not fresh.",
+        "The source page also lists pressure-canner options; this guide shows only the boiling-water method."
+      ],
+      "secondCheck": "Boiling-water times from the NCHFP page match the NCHFP tomato products table; acid amounts match the NCHFP tomato acidification table.",
+      "group": "canning"
+    },
+    {
+      "id": "chile-con-carne",
+      "group": "canning",
+      "name": "Chile con carne (the tested recipe)",
+      "method": "pressure",
+      "pack": "hot",
+      "headspace": "1 inch",
+      "url": "https://extension.usu.edu/preserve-the-harvest/research/canning-meats-poultry-seafood.php",
+      "urlLabel": "Source: USU Extension (USDA)",
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": 75
+        }
+      ],
+      "dial": [
+        [
+          2000,
+          11
+        ],
+        [
+          4000,
+          12
+        ],
+        [
+          6000,
+          13
+        ],
+        [
+          8000,
+          14
+        ]
+      ],
+      "weighted": [
+        [
+          1000,
+          10
+        ],
+        [
+          null,
+          15
+        ]
+      ],
+      "fixed": "This is a fixed, tested recipe. Your own chili recipe can't be canned this way — only this one. Don't add more onions or peppers, and don't thicken it.",
+      "yield": "About 9 pints",
+      "ingredients": [
+        "3 cups dried pinto or red kidney beans",
+        "5½ cups water",
+        "5 tsp salt (divided: 2 tsp for the beans, 3 tsp for the chili)",
+        "3 lb ground beef",
+        "1½ cups chopped onions",
+        "1 cup chopped peppers (optional)",
+        "1 tsp black pepper",
+        "3 to 6 tbsp chili powder",
+        "2 quarts crushed or whole tomatoes"
+      ],
+      "prep": [
+        "Soak the beans 12 to 18 hours and drain. Don't use the soaking water.",
+        "Cover with the 5½ cups fresh water and 2 tsp salt, bring to a boil, simmer 30 minutes, and drain.",
+        "Brown the beef with the onions and the peppers if using, then drain off the fat.",
+        "Add the remaining 3 tsp salt, the pepper, chili powder, tomatoes and drained beans. Simmer 5 minutes.",
+        "Fill pint jars, leaving 1-inch headspace, and process."
+      ],
+      "cautions": [
+        "Do not thicken it (no flour, cornstarch, masa or cheese).",
+        "Pints only — there's no tested time for quarts."
+      ],
+      "secondCheck": "Ingredients and steps from Utah State University Extension's copy of the USDA directions; 75 minutes for pints and every pressure match the NCHFP's USDA pressure-canning summary sheet."
+    },
+    {
+      "id": "tomato-sauce",
+      "group": "canning",
+      "name": "Standard tomato sauce",
+      "method": "boiling",
+      "pack": "hot",
+      "headspace": "¼ inch",
+      "url": "https://foodsafety.ces.ncsu.edu/wp-content/uploads/2015/09/Preserving-Tomatoes-Recipes-from-NCHFP.pdf",
+      "urlLabel": "Source: NCHFP (via NC State)",
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": null
+        },
+        {
+          "size": "quarts",
+          "minutes": null
+        }
+      ],
+      "boiling": {
+        "pints": [
+          [
+            1000,
+            35
+          ],
+          [
+            3000,
+            40
+          ],
+          [
+            6000,
+            45
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "quarts": [
+          [
+            1000,
+            40
+          ],
+          [
+            3000,
+            45
+          ],
+          [
+            6000,
+            50
+          ],
+          [
+            null,
+            55
+          ]
+        ]
+      },
+      "acid": {
+        "pints": "1 tablespoon bottled lemon juice or ¼ teaspoon citric acid",
+        "quarts": "2 tablespoons bottled lemon juice or ½ teaspoon citric acid"
+      },
+      "fixed": "A plain sauce: tomatoes, the acid, and salt if you like. Season it when you open the jar — added onions, peppers or herbs need a different tested recipe.",
+      "yield": "About 21 lb tomatoes for 9 pints of thin sauce (28 lb for thick)",
+      "ingredients": [
+        "Tomatoes (about 21 lb for 9 pints of thin sauce; 28 lb for thick)",
+        "Bottled lemon juice or citric acid (amounts below)",
+        "Salt, optional: 1 tsp per quart"
+      ],
+      "prep": [
+        "Prepare and press the tomatoes as for tomato juice (heat, then press through a sieve or food mill to remove skins and seeds).",
+        "Simmer in a wide pot until it cooks down by about a third for thin sauce, or by half for thick.",
+        "Add the acid to each jar, then fill with the hot sauce, leaving ¼-inch headspace. Salt is optional."
+      ],
+      "cautions": [
+        "The acid is required. Use bottled lemon juice, not fresh.",
+        "The source also lists pressure-canner options; this guide shows only the boiling-water method."
+      ],
+      "secondCheck": "Boiling-water times from the NCHFP directions (via NC State Extension) match the NCHFP tomato-products summary sheet; acid amounts are the NCHFP tomato acidification amounts used for crushed tomatoes above."
+    },
+    {
+      "id": "salsa",
+      "group": "canning",
+      "name": "Tomato salsa (with paste tomatoes)",
+      "method": "boiling",
+      "pack": "hot",
+      "headspace": "½ inch",
+      "url": "https://nchfp.uga.edu/how/can/canning-salsa/tomato-salsa-with-paste-tomatoes",
+      "urlLabel": "Source: NCHFP",
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": null
+        }
+      ],
+      "boiling": {
+        "pints": [
+          [
+            1000,
+            15
+          ],
+          [
+            6000,
+            20
+          ],
+          [
+            null,
+            25
+          ]
+        ]
+      },
+      "fixed": "The only safe change is the amount of spices and herbs. Don't change the tomatoes, peppers, onions or lemon juice, and don't swap vinegar for the lemon juice.",
+      "yield": "About 16 to 18 pints",
+      "ingredients": [
+        "7 quarts peeled, cored, chopped paste tomatoes (like Roma)",
+        "4 cups seeded, chopped long green chiles",
+        "5 cups chopped onion",
+        "½ cup seeded, finely chopped jalapeños",
+        "6 cloves garlic, finely chopped",
+        "2 cups bottled lemon or lime juice",
+        "2 tbsp salt",
+        "1 tbsp black pepper",
+        "Optional: 2 tbsp ground cumin, 3 tbsp oregano leaves, 2 tbsp fresh cilantro"
+      ],
+      "prep": [
+        "Wear gloves for the hot peppers. Peeling the chiles is optional.",
+        "Combine everything except the cumin, oregano and cilantro in a large pot and bring to a boil, stirring often.",
+        "Simmer 10 minutes, then add the optional spices and herbs and simmer 20 minutes more.",
+        "Ladle hot into pint jars, leaving ½-inch headspace, and process."
+      ],
+      "cautions": [
+        "Pints only.",
+        "Slicing tomatoes make a watery salsa; paste tomatoes work best."
+      ],
+      "secondCheck": "Ingredients and the 15/20/25-minute times read from the NCHFP page; the same amounts and times appear in South Dakota State and Arkansas Extension copies."
+    },
+    {
+      "id": "dill-pickles",
+      "group": "canning",
+      "name": "Quick fresh-pack dill pickles",
+      "method": "boiling",
+      "pack": "raw",
+      "headspace": "½ inch",
+      "url": "https://ohioline.osu.edu/factsheet/hyg-5345",
+      "urlLabel": "Source: Ohio State Extension (USDA)",
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": null
+        },
+        {
+          "size": "quarts",
+          "minutes": null
+        }
+      ],
+      "boiling": {
+        "pints": [
+          [
+            1000,
+            10
+          ],
+          [
+            6000,
+            15
+          ],
+          [
+            null,
+            20
+          ]
+        ],
+        "quarts": [
+          [
+            1000,
+            15
+          ],
+          [
+            6000,
+            20
+          ],
+          [
+            null,
+            25
+          ]
+        ]
+      },
+      "fixed": "Don't change the proportions of cucumbers, vinegar, salt or water. Use vinegar labeled 5% acidity and canning or pickling salt.",
+      "yield": "7 to 9 pints",
+      "ingredients": [
+        "8 lb pickling cucumbers, 3 to 5 inches",
+        "2 gallons water (for the overnight soak)",
+        "1¼ cups canning or pickling salt (divided: ¾ cup for the soak, ½ cup for the pickling liquid)",
+        "1½ quarts vinegar, 5% acidity",
+        "¼ cup sugar",
+        "2 quarts water (for the pickling liquid)",
+        "2 tbsp whole mixed pickling spice, tied in a cloth",
+        "Per pint: 1 tsp mustard seed and 1½ heads fresh dill (or 1½ tsp dill seed)"
+      ],
+      "prep": [
+        "Wash the cucumbers. Cut 1/16 inch off the blossom end and leave ¼ inch of stem.",
+        "Dissolve ¾ cup salt in 2 gallons water, pour over the cucumbers, and let stand 12 hours. Drain.",
+        "Combine the vinegar, ½ cup salt, sugar and 2 quarts water, add the spice bag, and bring to a boil.",
+        "Pack jars with cucumbers, add the mustard seed and dill, and cover with the boiling liquid, leaving ½-inch headspace.",
+        "Process. For the best flavor, let them sit 4 to 5 weeks before opening."
+      ],
+      "cautions": [
+        "Use plain canning or pickling salt, not flake or iodized salt.",
+        "Never use vinegar of unknown strength."
+      ],
+      "secondCheck": "Recipe from Ohio State Extension's copy of the USDA directions; the 10/15/20 (pints) and 15/20/25 (quarts) minute times match the NCHFP pickled-products summary sheet and Missouri Extension's table."
+    },
+    {
+      "id": "fridge-pickles",
+      "group": "fridge",
+      "name": "Fridge pickles: cucumbers, or a vegetable medley",
+      "method": "fridge",
+      "pack": "cold or hot brine",
+      "headspace": "",
+      "url": "https://door.extension.wisc.edu/files/2010/10/B2267-Homemade-Pickles-Relishes.pdf",
+      "urlLabel": "Source: University of Wisconsin Extension",
+      "jars": [],
+      "keepDays": 14,
+      "fixed": "No canner needed, but these are not shelf-stable: keep them at 40°F or colder and eat them within 2 weeks. Don't cut back the vinegar.",
+      "yield": "About 2 quarts",
+      "ingredients": [
+        "8 cups thinly sliced cucumbers",
+        "1 cup sliced onion — or swap the onion for an equal amount of cauliflower, peppers or carrots",
+        "4 cups vinegar, 5% acidity",
+        "2 cups sugar",
+        "⅓ cup canning or pickling salt",
+        "1½ tsp each celery seed, mustard seed and turmeric"
+      ],
+      "prep": [
+        "Sterilize pint or quart jars by boiling them 10 minutes.",
+        "Stir the vinegar, sugar, salt and spices until the sugar dissolves. Heating it is optional.",
+        "Trim the cucumber blossom ends and slice the vegetables.",
+        "Pack the vegetables into the hot jars and cover with the brine. Cap, label with today's date, and refrigerate.",
+        "Eat within 2 weeks."
+      ],
+      "cautions": [
+        "Never leave them out at room temperature for more than 2 hours.",
+        "A jar lid that 'pops' down from hot brine is not a canning seal — they still need the fridge."
+      ],
+      "secondCheck": "Recipe and the 2-week limit from UW Extension (B2267). Other Extension sources give longer times for other recipes; this guide uses the shortest, safest one."
     }
-  ]
+  ],
+  "pickling": {
+    "intro": "Three ways to pickle. Pick by how long you want them to keep.",
+    "ways": [
+      {
+        "name": "Fridge pickles",
+        "what": "Vegetables in a vinegar brine, kept cold. No canner. Ready in a day or two; eat within 2 weeks.",
+        "id": "fridge-pickles"
+      },
+      {
+        "name": "Canned pickles",
+        "what": "A tested recipe processed in a boiling-water canner. Shelf-stable for about a year.",
+        "id": "dill-pickles"
+      },
+      {
+        "name": "Fermented pickles",
+        "what": "Cucumbers or cabbage cured in salt brine for weeks (like crock dills and sauerkraut). Follow a tested NCHFP recipe exactly; not covered here yet.",
+        "url": "https://nchfp.uga.edu/"
+      }
+    ]
+  }
 }

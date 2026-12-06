@@ -260,7 +260,7 @@ function paint(main, r) {
       ${(cc => `<details><summary class="small"><b>${icon('jar')} Can I can this?</b></summary><div class="small stack-sm" style="margin-top:.4rem">
         <p><b>Freeze it instead.</b> Home canning is only safe with a lab-tested recipe followed exactly, and this recipe hasn't been tested for canning. Low-acid foods like meat, beans and most vegetables also need a pressure canner.</p>
         ${cc.length ? `<p>It also has ${esc(cc.join(', '))}. The USDA says not to add noodles or other pasta, rice, flour, cream, milk or other thickening agents to home-canned soups.</p>` : ''}
-        <p>Want to can? Use a tested process from the <a href="#/preserve">Canning guide</a>, or more at the <a href="https://nchfp.uga.edu/" target="_blank" rel="noopener">National Center for Home Food Preservation</a>.</p></div></details>`)(cannotCan(r))}
+        <p>Want to can? Use a tested process from the <a href="#/preserve">Canning &amp; pickling guide</a>, or more at the <a href="https://nchfp.uga.edu/" target="_blank" rel="noopener">National Center for Home Food Preservation</a>.</p></div></details>`)(cannotCan(r))}
       <details><summary class="small"><b>Food safety basics</b></summary><ul class="small">${S.safety.rules.map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>
     </section>
 
