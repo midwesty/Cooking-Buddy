@@ -26,6 +26,7 @@ const routes = [
   [/^\/stats$/, 'more', () => import('./views/stats.js')],
   [/^\/import$/, 'recipes', () => import('./views/import.js')],
   [/^\/preserve$/, 'cabinet', () => import('./views/preserve.js')],
+  [/^\/ai-recipe$/, 'recipes', () => import('./views/ai-recipe.js')],
   [/^\/print$/, 'more', () => import('./views/print.js')],
   [/^\/labels$/, 'more', () => import('./views/print.js').then(m => ({ render: m.renderLabels }))]
 ];

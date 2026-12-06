@@ -24,17 +24,42 @@ export async function lookup(code) {
   const n = norm(code); if (n.length < 6) return null;
   const m = await memory();
   if (m[n]) return { ...m[n], code: n, remembered: true };
-  // two tries at most: the shared free key only allows about 50 lookups a day
-  const variants = [...new Set([n.padStart(12, '0'), n])];
-  for (const q of variants) {
-    let res;
-    try { res = await fetch(`${FDC}?api_key=${encodeURIComponent(usdaKey())}&dataType=Branded&pageSize=5&query=${q}`); }
-    catch { throw new Error('Couldn\'t reach the USDA product database. Are you online?'); }
-    if (res.status === 429) throw new Error(usdaKey() === 'DEMO_KEY' ? 'The shared free USDA lookup limit is used up for now. Get your own free key in Settings → Barcode lookups, or try again later. You can still pick the item below.' : 'Your USDA key hit its hourly limit. Try again in a bit, or pick the item below.');
+  // 1) USDA (public domain). Two tries at most: the shared free key only allows about 50 lookups a day.
+  let usdaErr = null;
+  try {
+    for (const q of [...new Set([n.padStart(12, '0'), n])]) {
+      const res = await fetch(`${FDC}?api_key=${encodeURIComponent(usdaKey())}&dataType=Branded&pageSize=5&query=${q}`);
+      if (res.status === 429) { usdaErr = usdaKey() === 'DEMO_KEY' ? 'The shared free USDA lookup limit is used up for now (you can add your own free key in Settings → Barcode lookups).' : 'Your USDA key hit its hourly limit.'; break; }
+      if (!res.ok) continue;
+      const j = await res.json().catch(() => ({}));
+      const hit = (j.foods || []).find(f => norm(f.gtinUpc) === n);
+      if (hit) return fromFdc(hit, n);
+    }
+  } catch { usdaErr = 'Couldn\'t reach the USDA product database.'; }
+  // 2) Open Food Facts (ODbL): live lookup only, credited wherever shown, never mixed into the app's own data files.
+  try {
+    const off = await lookupOFF(n);
+    if (off) return off;
+  } catch { /* offline or not found */ }
+  if (usdaErr) throw new Error(usdaErr + ' You can still pick the item below.');
+  return null;
+}
+const OFF = 'https://world.openfoodfacts.org/api/v2/product/';
+export const OFF_CREDIT = { text: 'Data from Open Food Facts contributors (ODbL)', url: 'https://world.openfoodfacts.org/terms-of-use' };
+async function lookupOFF(n) {
+  for (const c of [...new Set([n.padStart(13, '0'), n.padStart(12, '0'), n])]) {
+    const res = await fetch(`${OFF}${c}.json?fields=code,product_name,brands,quantity,categories,nutriments`);
     if (!res.ok) continue;
     const j = await res.json().catch(() => ({}));
-    const hit = (j.foods || []).find(f => norm(f.gtinUpc) === n);
-    if (hit) return fromFdc(hit, n);
+    if (j.status !== 1 || !j.product) continue;
+    const p = j.product, nu = p.nutriments || {};
+    const num = k => (nu[k] != null && !isNaN(+nu[k])) ? +nu[k] : null;
+    return {
+      code: n, name: (p.product_name || '').trim() || 'Unnamed product', brand: (p.brands || '').split(',')[0].trim(), category: (p.categories || '').split(',').pop()?.trim() || '',
+      size: p.quantity || '',
+      per100g: { kcal: num('energy-kcal_100g'), protein: num('proteins_100g'), fat: num('fat_100g'), carbs: num('carbohydrates_100g'), fiber: num('fiber_100g'), sugar: num('sugars_100g'), sodium: num('sodium_100g') != null ? num('sodium_100g') * 1000 : null },
+      source: 'Open Food Facts', sourceUrl: `https://world.openfoodfacts.org/product/${c}`
+    };
   }
   return null;
 }
@@ -172,15 +197,15 @@ export async function scanAndAdd(target = 'cabinet', { zone = null } = {}) {
   toast('Looking it up…');
   let p = null, err = null;
   try { p = await lookup(code); } catch (e) { err = e.message; }
-  const guess = p ? (p.ref || resolveRef(p.name, S.catalog) || resolveRef(`${p.category} ${p.name}`, S.catalog)) : null;
+  const guess = p ? (p.ref || (p.category && resolveRef(`${p.category} ${p.name}`, S.catalog)) || resolveRef(p.name, S.catalog)) : null;
   const items = S.catalog.items.filter(i => i.id !== 'water').sort((a, b) => a.name.localeCompare(b.name));
   const res = await openDialog({
     title: p ? 'Found it' : 'Not found',
     body: `<div class="stack-sm">
       ${p ? `<div class="card"><b>${esc(p.name)}</b>${p.brand ? `<br><span class="small">${esc(p.brand)}</span>` : ''}${p.size ? `<br><span class="small muted">${esc(p.size)}</span>` : ''}
         ${p.per100g?.kcal != null ? `<p class="small" style="margin:.35rem 0 0">Per 100 g: ${Math.round(p.per100g.kcal)} cal${p.per100g.protein != null ? ` · ${Math.round(p.per100g.protein)} g protein` : ''}${p.per100g.sodium != null ? ` · ${Math.round(p.per100g.sodium)} mg sodium` : ''}</p>` : ''}
-        <p class="tiny muted" style="margin:.35rem 0 0">${p.remembered ? 'Remembered from an earlier scan.' : 'Product data: USDA FoodData Central.'}</p></div>`
-      : `<p>${err ? esc(err) : `Barcode ${esc(code)} isn't in the USDA database. Pick what it is and it will be remembered next time.`}</p>`}
+        <p class="tiny muted" style="margin:.35rem 0 0">${p.remembered ? 'Remembered from an earlier scan. ' : ''}${p.source === 'Open Food Facts' ? `<a href="${esc(p.sourceUrl || OFF_CREDIT.url)}" target="_blank" rel="noopener">${esc(OFF_CREDIT.text)}</a>` : p.source === 'USDA FoodData Central' ? 'Product data: USDA FoodData Central.' : ''}</p></div>`
+      : `<p>${err ? esc(err) : `Barcode ${esc(code)} wasn't found in the USDA or Open Food Facts databases. Pick which ingredient it is and it will be remembered next time.`}</p>`}
       <label class="field"><span>Which ingredient is this? <span class="hint">so your recipes know you have it</span></span><select name="ref"><option value="">Something else (type below)</option>${items.map(i => `<option value="${i.id}" ${i.id === guess ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}</select></label>
       <label class="field"><span>Name to show</span><input name="name" value="${esc(p ? p.name : '')}" placeholder="e.g. Black beans"></label>
       <label class="field"><span>How many?</span><input type="number" name="count" min="1" value="1" inputmode="numeric" style="max-width:6rem"></label>
@@ -193,7 +218,7 @@ export async function scanAndAdd(target = 'cabinet', { zone = null } = {}) {
   const cat = ref ? S.catalog.byId.get(ref) : null;
   const name = f.name.value.trim() || cat?.name || p?.name || 'Scanned item';
   const count = Math.max(1, parseInt(f.count.value) || 1);
-  await rememberCode(code, { name: p?.name || name, brand: p?.brand || '', size: p?.size || '', ref, per100g: p?.per100g || null, source: p?.source || 'you' });
+  await rememberCode(code, { name: p?.name || name, brand: p?.brand || '', size: p?.size || '', ref, per100g: p?.per100g || null, source: p?.source || 'you', sourceUrl: p?.sourceUrl || null });
   if (target === 'shop') {
     const ex = S.shopping.find(s => !s.checked && (ref ? s.ref === ref : s.name === name));
     if (ex) await saveShop({ ...ex, amounts: [...(ex.amounts || []), String(count)] });

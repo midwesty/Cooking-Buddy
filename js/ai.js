@@ -96,3 +96,38 @@ export async function testAI(cfg) {
     return true;
   } catch (e) { if (prev) localStorage.setItem(KEY, prev); else localStorage.removeItem(KEY); throw e; }
 }
+
+// ---------- text conversations ----------
+// messages: [{ role: 'user'|'assistant', content: string }]. Returns the reply text.
+export async function aiText({ system = '', messages, maxTokens = 2500 }) {
+  const cfg = aiConfig(); if (!cfg) throw new Error('Add an AI key in Settings first.');
+  const model = cfg.model || PROVIDERS[cfg.provider].model;
+  let res, j;
+  if (cfg.provider === 'anthropic') {
+    res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': cfg.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model, max_tokens: maxTokens, system, messages })
+    });
+    j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(friendly(res.status, j?.error?.message));
+    return (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  }
+  res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + cfg.key },
+    body: JSON.stringify({ model, max_tokens: maxTokens, messages: [...(system ? [{ role: 'system', content: system }] : []), ...messages] })
+  });
+  j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(friendly(res.status, j?.error?.message));
+  return (j.choices?.[0]?.message?.content || '').trim();
+}
+
+// Pull the first JSON object out of a reply that may have text around it
+export function extractJSON(text) {
+  const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  const src = fence ? fence[1] : text;
+  const a = src.indexOf('{'), b = src.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { return JSON.parse(src.slice(a, b + 1)); } catch { return null; }
+}

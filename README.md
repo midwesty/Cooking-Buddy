@@ -16,7 +16,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **How it's going**: meals eaten, money saved compared with takeout, and food tossed.
 - **Print**: a cookbook of your recipes, or freezer and jar labels.
 - **Canning guide**: a few USDA-tested processes (soups, meat stock, dried beans, crushed tomatoes), worked out for your elevation and canner, each linked to its source.
-- **Barcodes**: scan with the camera, a photo, or typed digits. Products are looked up in USDA FoodData Central and remembered on the device.
+- **Barcodes**: scan with the camera, a photo, or typed digits. Products are looked up in USDA FoodData Central, then Open Food Facts, and remembered on the device. Open Food Facts data (© Open Food Facts contributors, ODbL) is live lookup only and is never merged into the app's own data files.
 - **Import**: recipes from photos, screenshots, PDFs, websites (bookmark button or iPhone Shortcut) and pasted text. Optional AI reading with your own key for handwriting and receipts.
 - **Sharing**: back up, share recipes or your cabinet, and import JSON from an AI chat.
 - **Accessibility**: screen reader and keyboard support, high contrast, text size, Atkinson Hyperlegible and OpenDyslexic fonts, reduced motion, larger tap targets, steps read aloud and hands-free voice commands.
@@ -38,7 +38,6 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Builder:** an editor for the ingredient, equipment and recipe JSON files.
 - **Name:** renamed from Cooking Buddy to Mess Kit. Get a trademark attorney's clearance search before a public launch.
 - **Android recipe links:** a small Cloudflare Worker so links can be shared from Android (iPhone and computers already work).
-- **Open Food Facts fallback for barcodes:** for products USDA doesn't have (share-alike license to decide on first).
 - **Brand nutrition from barcodes:** use a scanned product's own nutrition in recipe totals.
 - **Shared household sync:** keep two phones in step without an account, or with an optional one.
 - **More canning processes:** chili con carne, tomato sauce, salsa and pickles, each copied from the USDA/NCHFP source and checked twice.

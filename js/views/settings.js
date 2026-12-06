@@ -81,7 +81,7 @@ export async function render(main) {
     </section>
     ${aiSection()}
     <section class="card stack-sm" aria-labelledby="bc-h"><h2 id="bc-h">${icon('scan')} Barcode lookups</h2>
-      <p class="small">Scanned products are looked up in the USDA's free product database, then remembered on this device. Without a key, the app uses the USDA's shared demo key: about 30 lookups an hour and 50 a day, counted per internet connection. Products you've scanned before don't count. For more, get your own free key (it takes a minute, just an email address) from <a href="https://api.data.gov/signup/" target="_blank" rel="noopener">api.data.gov</a> and paste it here.</p>
+      <p class="small">Scanned products are looked up in the USDA's free product database (and Open Food Facts when USDA doesn't have them), then remembered on this device. Without a key, the app uses the USDA's shared demo key: about 30 lookups an hour and 50 a day, counted per internet connection. Products you've scanned before don't count. For more, get your own free key (it takes a minute, just an email address) from <a href="https://api.data.gov/signup/" target="_blank" rel="noopener">api.data.gov</a> and paste it here.</p>
       <label class="field"><span>Your free USDA key <span class="hint">optional</span></span><input type="text" id="usda-key" spellcheck="false" autocomplete="off" value="${esc((() => { try { const k = localStorage.getItem('cb-usda-key'); return k || ''; } catch { return ''; } })())}" placeholder="Leave blank to use the shared key"></label>
     </section>
     <section class="card stack-sm"><h2>For recipe authors</h2>

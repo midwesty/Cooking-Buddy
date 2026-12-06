@@ -5,6 +5,7 @@ import { needsChecking, fmtNR, counts } from '../calc.js';
 import { fmtRange, unitLabel, displayQty, fmtMoney, normUnit, convert, VOLUME_ML } from '../units.js';
 import { statusChip, hydratePhotos, nutritionTable, nutritionLabel, CATEGORIES, METHODS, label, heatLabel, setTopActions } from './common.js';
 import { go } from '../app.js';
+import { hasAI } from '../ai.js';
 
 const GROUP_LABEL = { protein: 'Protein', base: 'Base', veg: 'Vegetables', liquid: 'Liquid', spice: 'Seasoning', finish: 'To finish', topping: 'Toppings' };
 const GROUP_ORDER = ['protein', 'base', 'veg', 'liquid', 'spice', 'finish', 'topping'];
@@ -21,6 +22,62 @@ export function cannotCan(r) {
     if (NO_CAN.test(i.name) || (item && ((item.allergens || []).includes('milk') || (item.tags || []).includes('thickener') || NO_CAN.test(item.name)))) hits.add(i.name.replace(/\s*\(.*?\)/, ''));
   }
   return [...hits].slice(0, 5);
+}
+
+// ---------- AI: fill in missing details (only with the user's own key) ----------
+const DETAIL_FIELDS = {
+  tagline: 'Tagline', description: 'Description', storage: 'Storing & reheating', remixes: 'Remix ideas',
+  toppings: 'Toppings', serveWith: 'Serve with', flavorTags: 'Flavor tags', variations: 'Variations'
+};
+export function missingDetails(r) {
+  const out = [];
+  if (!r.tagline) out.push('tagline');
+  if (!r.description) out.push('description');
+  const st = r.storage || {};
+  if (!st.reheat || !st.thaw || !st.container) out.push('storage');
+  for (const k of ['remixes', 'toppings', 'serveWith', 'flavorTags', 'variations']) if (!(r[k] || []).length) out.push(k);
+  return out;
+}
+async function aiFill(r) {
+  const { aiText, extractJSON } = await import('../ai.js');
+  const want = missingDetails(r);
+  toast('Asking AI for ideas…');
+  let j;
+  try {
+    const summary = { title: r.title, category: r.category, method: r.method, servingSize: r.servingSize, ingredients: r.ingredients.map(i => [i.qty, i.unit, i.name, i.prep].filter(x => x != null && x !== '').join(' ')), steps: r.steps.map(s => s.text), existing: { tagline: r.tagline, description: r.description, storage: r.storage } };
+    const out = await aiText({
+      system: 'You add helpful details to recipes in Mess Kit, an app for big-batch, freezer-friendly one-pot cooking. Never change ingredients, amounts or steps. Never give canning instructions or say a recipe can be canned. Keep text short and practical.',
+      messages: [{ role: 'user', content: `Recipe:\n${JSON.stringify(summary)}\n\nSuggest ONLY these missing fields: ${want.join(', ')}. Reply with one JSON object using these shapes: {"tagline":"one short line","description":"2-3 sentences","storage":{"fridgeDays":4,"freezerMonths":3,"container":"","thaw":"","reheat":"","portionTip":""},"remixes":[{"name":"","howTo":""}],"toppings":[""],"serveWith":[""],"flavorTags":[""],"variations":[{"name":"","change":""}]}. Use 1-3 items for lists. Output only JSON.` }],
+      maxTokens: 1500
+    });
+    j = extractJSON(out);
+  } catch (e) { toast(e.message); return; }
+  if (!j) { toast('The AI reply wasn\'t readable. Try again.'); return; }
+  const fields = want.filter(k => j[k] != null && !(Array.isArray(j[k]) && !j[k].length));
+  if (!fields.length) { toast('No suggestions came back.'); return; }
+  const show = (k, v) => k === 'storage' ? Object.entries(v).filter(([, x]) => x !== '' && x != null).map(([a, b]) => `${a}: ${b}`).join(' · ')
+    : k === 'remixes' ? v.map(x => `${x.name}: ${x.howTo}`).join(' · ') : k === 'variations' ? v.map(x => `${x.name}: ${x.change}`).join(' · ') : Array.isArray(v) ? v.join(', ') : String(v);
+  const res = await openDialog({
+    title: 'Suggested details', wide: true,
+    body: `<p class="small muted">From your AI. Tick what you want to keep. Ingredients, amounts and steps are never changed.</p>
+      <div class="stack-sm">${fields.map(k => `<label class="check"><input type="checkbox" name="f" value="${k}" checked><span><b>${esc(DETAIL_FIELDS[k])}</b><br><span class="small">${esc(show(k, j[k]))}</span></span></label>`).join('')}</div>`,
+    foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Add to recipe</button>`
+  });
+  if (res.value !== 'ok') return;
+  const picks = new FormData(res.form).getAll('f');
+  if (!picks.length) return;
+  const { saveRecipe } = await import('../state.js');
+  const upd = structuredClone(r);
+  for (const k of picks) {
+    if (k === 'storage') { const st = { ...(upd.storage || {}) }; for (const [a, b] of Object.entries(j.storage || {})) if ((st[a] == null || st[a] === '') && b !== '' && b != null) st[a] = b; upd.storage = st; }
+    else if (k === 'remixes') upd.remixes = j.remixes.filter(x => x?.name).map(x => ({ name: String(x.name), howTo: String(x.howTo || '') }));
+    else if (k === 'variations') upd.variations = j.variations.filter(x => x?.name).map(x => ({ name: String(x.name), change: String(x.change || ''), tested: false }));
+    else if (Array.isArray(j[k])) upd[k] = j[k].map(String).filter(Boolean);
+    else upd[k] = String(j[k]);
+  }
+  upd.aiDetails = [...new Set([...(upd.aiDetails || []), ...picks])];
+  await saveRecipe(upd);
+  toast('Details added');
 }
 
 export function fmtIngAmount(ing, scale = 1, system = S.settings.units) {
@@ -139,6 +196,7 @@ function paint(main, r) {
           <button class="btn" data-act="shop">${icon('cart')}<span>Add to list</span></button>
           <button class="btn" data-act="log">${icon('note')}<span>Log a cook</span></button>
           <a class="btn" href="#/edit/${encodeURIComponent(r.id)}">${icon('edit')}<span>Edit</span></a>
+          ${hasAI() && missingDetails(r).length ? `<button class="btn" data-act="aifill">${icon('sparkle')}<span>Fill in details</span></button>` : ''}
           <button class="btn" data-act="menu" aria-haspopup="dialog">${icon('more')}<span>More</span></button>
         </div>
       </div>
@@ -213,6 +271,7 @@ function paint(main, r) {
 
     ${(r.versions || []).length ? `<details class="card"><summary>Version history</summary><ol class="small">${r.versions.map(v => `<li><b>${esc(v.label)}${v.date ? ' · ' + fmtDate(v.date) : ''}</b> — ${esc(v.change)}${v.why ? ` <span class="muted">(${esc(v.why)})</span>` : ''}</li>`).join('')}</ol></details>` : ''}
 
+    ${(r.aiDetails || []).length ? '<p class="tiny muted">Some details on this page were suggested by AI.</p>' : ''}
     <p class="tiny muted">${featured ? `From ${esc(r.author === 'Mess Kit' ? 'Mess Kit basics' : S.collection?.name || 'the featured collection')}${r.edited ? ' · edited on this device' : ''}. ` : ''}${r.author ? 'By ' + esc(r.author) + '. ' : ''}${r.updated ? 'Updated ' + fmtDate(r.updated) + '.' : ''}</p>
   </article>`;
 
@@ -255,6 +314,7 @@ function wire(main) {
     if (t.dataset.dellog) { if (await confirmDialog('Delete this log?', 'This removes the cook log and its ratings.', { ok: 'Delete', danger: true })) await deleteLog(t.dataset.dellog); return; }
     if (t.dataset.editlog) { logDialog(r, S.logs.find(l => l.id === t.dataset.editlog)); return; }
     const act = t.dataset.act;
+    if (act === 'aifill') { await aiFill(r); return; }
     if (act === 'lighter') {
       const picks = [...main.querySelectorAll('#lighter input[name="idea"]:checked')].map(x => +x.value);
       const ideas = lighterIdeas(r, calcFor(r));

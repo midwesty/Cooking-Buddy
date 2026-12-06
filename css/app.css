@@ -472,3 +472,9 @@ table.calgrid td { padding: 2px; }
 .calday.today { border: 2px solid var(--accent); }
 .calday.past { opacity: .6; }
 .calday .calmarks { font-size: .6rem; line-height: 1; color: var(--accent); min-height: .6rem; }
+
+/* ---------- AI chat ---------- */
+ol.chat { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: .6rem; }
+.msg { padding: .65rem .85rem; border-radius: 14px; max-width: 92%; line-height: 1.45; overflow-wrap: anywhere; }
+.msg.user { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; }
+.msg.assistant { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; }

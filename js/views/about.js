@@ -19,7 +19,7 @@ export async function render(main) {
         <li><b>Built for batch cooks.</b> Freezer-first planning, cost per bowl, and recipes that get more exact every time you cook them.</li>
       </ul></section>
     <section class="card"><h2>Where the numbers come from</h2>
-      <p class="small">Barcode product data: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central (public domain).</p>
+      <p class="small">Barcode product data: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central (public domain); and, when USDA doesn't have a product, <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> — © Open Food Facts contributors, available under the <a href="https://world.openfoodfacts.org/terms-of-use" target="_blank" rel="noopener">Open Database License</a>. Open Food Facts data is only looked up live and remembered on your device; it isn't part of Mess Kit's own data files.</p>
       <ul><li><b>Nutrition</b> is calculated from the ingredients, using rounded values based on typical USDA FoodData Central entries and common US labels. Per-serving numbers need a measured batch size. These are estimates, not medical or dietary advice.</li>
       <li><b>Costs</b> start from rough estimates. Your own prices, typed in or read from receipts, always win.</li>
       <li><b>Allergens</b> are tagged on common ingredients only. Brands differ, so always read the label.</li>

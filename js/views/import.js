@@ -26,6 +26,7 @@ export async function render(main, _m, query = new URLSearchParams()) {
     <h1>Add a recipe</h1>
     <p class="muted">From a photo, a screenshot, a PDF, a website, or text you paste. You'll check what was read before it's saved.</p>
 
+    ${hasAI() ? `<a class="card row" href="#/ai-recipe" style="text-decoration:none;color:inherit;align-items:center">${icon('sparkle')}<span><b>Create a recipe with AI</b><br><span class="small muted">Talk it through with your AI; it knows your cabinet and goals.</span></span></a>` : ''}
     <section class="card stack-sm" aria-labelledby="im-photo-h">
       <h2 id="im-photo-h">${icon('camera')} Photo or screenshot</h2>
       <p class="small muted">Cookbook pages, printed cards and screenshots read right on your device. Pick several photos for a recipe that spans pages.</p>
