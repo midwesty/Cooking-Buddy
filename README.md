@@ -33,9 +33,6 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 ## Roadmap
 
 - **Seasonal & new recipes:** featured recipes and suggestions that change with the time of year ("Soup season" at the first cold snap), plus a "new this month" shelf, as a reason to come back.
-- **Camp journal:** a scrapbook timeline of your cooks — photos, notes and ratings.
-- **"What's for dinner?" picker:** picks from what's in your fridge and freezer. Give it our own name (e.g. "Pot Luck" or "Draw from the Pot") — do NOT use "Dinner Spinner" (an Allrecipes brand) or copy its slot-machine look.
-- **Shareable recipe card:** a pretty picture of a recipe for texting, always sent along with the plain-text recipe (for screen readers and copying).
 
 - **Social (needs a server):** share recipes, browse and rate other households' recipes, maybe show off Kitchen Badges.
 
@@ -47,9 +44,9 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Builder:** an editor for the ingredient, equipment and recipe JSON files.
 - **Name:** renamed from Cooking Buddy to Mess Kit. Get a trademark attorney's clearance search before a public launch.
 - **Android recipe links:** a small Cloudflare Worker so links can be shared from Android (iPhone and computers already work).
-- **Per-serving ingredients:** mark toppings like "1 slice bread per bowl" so calories and shopping scale with servings (French Onion Soup needs this).
 - **Shared household sync:** keep two phones in step without an account, or with an optional one.
-- **More canning processes:** chili con carne, tomato sauce, salsa and pickles, each copied from the USDA/NCHFP source and checked twice.
+- **Dry beans & lentils (scoping):** cook from dry instead of cans — soak/cook guide, "use dry beans" on recipes, freeze-in-can-size portions, savings.
+- **More preserving:** fermented pickles and sauerkraut, more tested canning recipes.
 - **Farm Buddy link:** send harvests and preserved jars from Farm Buddy into the cabinet.
 
 Nutrition and prices are estimates. This app isn't medical or dietary advice. Fonts are licensed under the SIL Open Font License 1.1.
