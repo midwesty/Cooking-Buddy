@@ -84,7 +84,7 @@ export function convertIngredient(i, idx, n) {
 }
 
 export function convertV1Recipe(r, idx) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date());
   const ingredients = (r.ingredients || []).map((i, n) => convertIngredient(i, idx, n));
   const servingSize = parseServing(r.servingSize);
   return {

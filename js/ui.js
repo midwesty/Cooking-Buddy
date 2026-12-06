@@ -159,8 +159,11 @@ export async function resizeImage(file, max = 1600, quality = 0.85) {
   } finally { URL.revokeObjectURL(url); }
 }
 
-export const today = () => new Date().toISOString().slice(0, 10);
-export function addDays(dateStr, n) { const d = new Date(dateStr + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+// Dates are local calendar days (YYYY-MM-DD). Never use toISOString() here: that's UTC,
+// which turns evenings in the Americas into tomorrow.
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const today = () => ymd(new Date());
+export function addDays(dateStr, n) { const d = new Date(dateStr + 'T12:00:00'); d.setDate(d.getDate() + n); return ymd(d); }
 export function daysUntil(dateStr) { if (!dateStr) return null; return Math.round((new Date(dateStr + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 86400000); }
 export function fmtDate(s) { if (!s) return ''; const d = new Date(s.length <= 10 ? s + 'T12:00:00' : s); return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }); }
 export function relDays(s) {

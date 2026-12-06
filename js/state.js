@@ -304,6 +304,6 @@ export async function saveMealPlan(plan = S.mealPlan) {
   for (const d of Object.keys(plan)) if (d < cut || !plan[d].length) delete plan[d];
   S.mealPlan = plan; await db.setKV('mealPlan', plan); emit('mealPlan');
 }
-function addDaysISO(d, n) { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }
+function addDaysISO(d, n) { return addDays(d, n); }
 export async function deleteWaste(id) { await db.del('waste', id); S.waste = S.waste.filter(w => w.id !== id); emit('waste'); }
 export { newId };
