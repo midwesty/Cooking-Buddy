@@ -62,6 +62,7 @@ export function convertIngredient(i, idx, n) {
     prep: '',
     group: i.group || 'base',
     optional: !!i.optional,
+    ...(i.perServing ? { perServing: true } : {}),
     maybe: false,
     confidence: 'confirmed',
     note: '',

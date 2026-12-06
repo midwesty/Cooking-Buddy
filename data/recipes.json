@@ -7044,7 +7044,8 @@
      "maybe": false,
      "confidence": "approx",
      "note": "",
-     "substitutes": []
+     "substitutes": [],
+     "perServing": true
     },
     {
      "id": "i11",
@@ -7062,7 +7063,8 @@
      "substitutes": [
       "Gruyère cheese",
       "mozzarella cheese"
-     ]
+     ],
+     "perServing": true
     }
    ],
    "steps": [

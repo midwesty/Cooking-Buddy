@@ -80,13 +80,15 @@ export async function renderLabels(main) {
     for (const c of items) {
       const r = c.recipeId && getRecipe(c.recipeId);
       const cc = r && calcFor(r);
-      const kc = cc?.perServing ? fmtNR(cc.perServing.lo.kcal, cc.perServing.hi.kcal, 'kcal') : '';
+      // the frozen portion is just the pot; toppings get added fresh
+      const tp = cc?.perServingExtra;
+      const kc = cc?.perServing ? fmtNR(cc.perServing.lo.kcal - (tp ? tp.lo.kcal : 0), cc.perServing.hi.kcal - (tp ? tp.hi.kcal : 0), 'kcal') : '';
       const made = c.addedOn || today();
       const useBy = c.useBy || (c.zone === 'freezer' ? addDays(made, (r?.storage?.freezerMonths || 3) * 30) : '');
       const reheat = r?.storage?.reheat || '';
       for (let i = 0; i < copies; i++) out += `<div class="pr-label"><b>${esc(c.name || r?.title || '')}</b>
         <span>Made ${esc(fmtDate(made))}${useBy ? ` · best by ${esc(fmtDate(useBy))}` : ''}</span>
-        ${kc ? `<span>${esc(kc)} cal per serving${r?.servingSize?.qty ? ` (${r.servingSize.qty} ${esc(r.servingSize.unit)})` : ''}</span>` : ''}
+        ${kc ? `<span>${esc(kc)} cal per serving${r?.servingSize?.qty ? ` (${r.servingSize.qty} ${esc(r.servingSize.unit)})` : ''}${tp ? ', before toppings' : ''}</span>` : ''}
         ${reheat ? `<span class="pr-small">${esc(reheat)}</span>` : ''}
         ${c.zone === 'preserved' ? `<span class="pr-small">Check the seal before opening. Lid should not flex.</span>` : ''}</div>`;
     }

@@ -15,7 +15,7 @@ export const NUTRIENTS = [
 const zero = () => Object.fromEntries(NUTRIENTS.map(n => [n.key, 0]));
 
 // Which ingredients count toward the pot (not toppings, optional or unconfirmed extras)
-export const counts = ing => !ing.optional && !ing.maybe && ing.group !== 'topping';
+export const counts = ing => !ing.optional && !ing.maybe && (ing.group !== 'topping' || ing.perServing); // per-bowl toppings count, other toppings don't
 
 export function pricePerGram(ref, ctx) {
   const item = ctx.catalog.byId.get(ref);
@@ -31,6 +31,7 @@ export function pricePerGram(ref, ctx) {
 export function calcRecipe(recipe, ctx, { scale = 1 } = {}) {
   const lo = zero(), hi = zero();
   const missing = [], costMissing = [], brands = [];
+  const psLo = zero(), psHi = zero(); let psCostLo = 0, psCostHi = 0, hasPS = false; // per-serving items (toppings added to each bowl)
   let costLo = 0, costHi = 0, costSources = { estimate: 0, typed: 0, receipt: 0 }, counted = 0, measurable = 0;
   for (const ing of recipe.ingredients || []) {
     if (!counts(ing)) continue;
@@ -39,7 +40,8 @@ export function calcRecipe(recipe, ctx, { scale = 1 } = {}) {
     measurable++;
     const qLo = ing.qty ?? ing.qtyMax, qHi = ing.qtyMax ?? ing.qty;
     if (qLo == null || !item) { missing.push(ing); costMissing.push(ing); continue; }
-    const gLo = toGrams(qLo * scale, ing.unit, item), gHi = toGrams(qHi * scale, ing.unit, item);
+    const k = ing.perServing ? 1 : scale; // per-bowl amounts don't change with batch size
+    const gLo = toGrams(qLo * k, ing.unit, item), gHi = toGrams(qHi * k, ing.unit, item);
     if (gLo == null) { missing.push(ing); costMissing.push(ing); continue; }
     counted++;
     // your scanned brand's label beats the generic estimate, nutrient by nutrient
@@ -49,13 +51,18 @@ export function calcRecipe(recipe, ctx, { scale = 1 } = {}) {
       n = { ...n }; for (const k in brand.per100g) if (brand.per100g[k] != null && k in lo) n[k] = brand.per100g[k];
       if (!brands.some(x => x.ref === ing.ref)) brands.push({ ref: ing.ref, ingredient: ing.name || item.name, product: [brand.brand, brand.name].filter(Boolean).join(' ') });
     }
-    for (const k in lo) { lo[k] += (n[k] || 0) * gLo / 100; hi[k] += (n[k] || 0) * gHi / 100; }
+    const tLo = ing.perServing ? psLo : lo, tHi = ing.perServing ? psHi : hi;
+    if (ing.perServing) hasPS = true;
+    for (const key in lo) { tLo[key] += (n[key] || 0) * gLo / 100; tHi[key] += (n[key] || 0) * gHi / 100; }
     const pp = pricePerGram(ing.ref, ctx);
-    if (pp) { costLo += pp.perGram * gLo; costHi += pp.perGram * gHi; costSources[pp.source] = (costSources[pp.source] || 0) + 1; }
+    if (pp && ing.perServing) { psCostLo += pp.perGram * gLo; psCostHi += pp.perGram * gHi; costSources[pp.source] = (costSources[pp.source] || 0) + 1; }
+    else if (pp) { costLo += pp.perGram * gLo; costHi += pp.perGram * gHi; costSources[pp.source] = (costSources[pp.source] || 0) + 1; }
     else costMissing.push(ing);
   }
   const servings = servingsFor(recipe, ctx, scale);
   const per = servings ? perServing(lo, hi, servings) : null;
+  if (per && hasPS) for (const key in lo) { per.lo[key] += psLo[key]; per.hi[key] += psHi[key]; }
+  if (servings && hasPS) { for (const key in lo) { lo[key] += psLo[key] * servings.min; hi[key] += psHi[key] * servings.max; } costLo += psCostLo * servings.min; costHi += psCostHi * servings.max; }
   return {
     batch: { lo, hi },
     perServing: per,
@@ -63,7 +70,8 @@ export function calcRecipe(recipe, ctx, { scale = 1 } = {}) {
     missing,
     brands,
     completeness: measurable ? counted / measurable : 1,
-    cost: { lo: costLo, hi: costHi, perServing: servings ? { lo: costLo / servings.max, hi: costHi / servings.min } : null, sources: costSources, missing: costMissing }
+    perServingExtra: hasPS ? { lo: psLo, hi: psHi } : null,
+    cost: { lo: costLo, hi: costHi, perServing: servings ? { lo: (costLo - psCostLo * servings.min) / servings.max + psCostLo, hi: (costHi - psCostHi * servings.max) / servings.min + psCostHi } : null, sources: costSources, missing: costMissing }
   };
 }
 

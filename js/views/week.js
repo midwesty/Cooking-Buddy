@@ -4,7 +4,7 @@ import { S, on, getRecipe, saveMealPlan, saveDayNote, eatPortion, logEat, saveSh
 import { esc, icon, $, openDialog, toast, today, addDays, fmtDate, daysUntil, announce, confirmDialog } from '../ui.js';
 import { calcFor, needToBuy } from '../logic.js';
 import { counts } from '../calc.js';
-import { fmtIngAmount } from './recipe.js';
+import { fmtIngAmount, shopAmount } from './recipe.js';
 import { setTopActions } from './common.js';
 import { go } from '../app.js';
 
@@ -204,7 +204,7 @@ export async function render(main) {
       const r = getRecipe(id); if (!r) continue;
       for (const ing of r.ingredients) {
         if (!counts(ing) || ing.ref === 'water' || !needToBuy(ing)) continue;
-        const amt = fmtIngAmount(ing);
+        const amt = shopAmount(r, ing);
         const ex = S.shopping.find(s => s.ref && s.ref === ing.ref && !s.checked);
         if (ex) { if ((ex.by || []).some(y => y.recipeId === r.id && y.ingId === ing.id)) continue; if (!ex.by) ex.manual = true; ex.by = [...(ex.by || []), { recipeId: r.id, ingId: ing.id, title: r.title, amt }]; ex.from = [...new Set([...(ex.from || []), r.title])]; ex.amounts = [...(ex.amounts || []), amt].filter(Boolean); await saveShop(ex); }
         else { await saveShop({ name: S.catalog.byId.get(ing.ref)?.name || ing.name, ref: ing.ref, from: [r.title], amounts: amt ? [amt] : [], by: [{ recipeId: r.id, ingId: ing.id, title: r.title, amt }], checked: false, added: today() }); n++; }

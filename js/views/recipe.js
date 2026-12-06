@@ -82,6 +82,17 @@ async function aiFill(r) {
 }
 
 export function fmtIngAmount(ing, scale = 1, system = S.settings.units) {
+  if (ing.perServing) { const a = fmtPlain(ing, 1, system); return a ? a + ' per serving' : 'per serving'; } // a topping for each bowl
+  return fmtPlain(ing, scale, system);
+}
+// For shopping: a per-serving item is bought for every serving the batch makes.
+export function shopAmount(r, ing, scale = 1) {
+  if (!ing.perServing) return fmtIngAmount(ing, scale);
+  const s = calcFor(r, scale).servings;
+  const n = s ? Math.round((s.min + s.max) / 2) : null;
+  return n ? `${fmtPlain(ing, n)} (${n} servings)` : fmtIngAmount(ing);
+}
+function fmtPlain(ing, scale = 1, system = S.settings.units) {
   if (ing.qty == null && ing.qtyMax == null) return '';
   const item = S.catalog.byId.get(ing.ref);
   const a = displayQty(ing.qty != null ? ing.qty * scale : null, ing.unit, system);
@@ -225,6 +236,7 @@ function paint(main, r) {
       <div class="row between"><h2 id="nut-h">Nutrition</h2>
       ${c.perServing ? `<div class="seg" role="group" aria-label="Show nutrition"><button type="button" data-per="1" aria-pressed="${view.perServing}">Per serving</button><button type="button" data-per="0" aria-pressed="${!view.perServing}">Whole batch</button></div>` : ''}</div>
       ${nutritionLabel(c, { perServing: view.perServing, level: nutr, servingText: ss })}
+      ${c.perServingExtra ? `<p class="small muted" style="margin:.4rem 0 0">${icon('bowl')} Includes about ${Math.round(c.perServingExtra.lo.kcal)} cal per serving from ${esc((r.ingredients || []).filter(i => i.perServing).map(i => i.name).join(' and '))}, added to each bowl${c.perServing ? '' : ' (pot calories show once you know how many servings a batch makes)'}.</p>` : ''}
       ${(c.brands || []).length ? `<p class="small muted" style="margin:.4rem 0 0">${icon('scan')} Using your scanned label for ${c.brands.map(b => `${esc(b.ingredient)} (${esc(b.product || 'scanned product')})`).join(', ')}.</p>` : ''}
       ${(() => { const ideas = c.perServing && (c.perServing.lo.kcal + c.perServing.hi.kcal) / 2 > target ? lighterIdeas(r, c1) : []; return ideas.length ? `<details class="no-print" style="margin-top:.75rem"><summary><b>${icon('leaf')} Make it lighter</b> <span class="small muted">— over your ${target}-calorie target</span></summary><form id="lighter" class="stack-sm" style="margin-top:.5rem">${ideas.map((x, i) => `<label class="check"><input type="checkbox" name="idea" value="${i}"><span>${esc(x.text)} <span class="chip ok">−${Math.round(x.save)} cal</span></span></label>`).join('')}<p class="small muted">Estimates per serving. Saves as your own copy so the original stays put.</p><button type="button" class="btn small" data-act="lighter">${icon('copy')}<span>Save a lighter copy</span></button></form></details>` : ''; })()}
       <p class="tiny muted" style="margin-top:.5rem">${c.completeness < 1 ? `${Math.round(c.completeness * 100)}% of ingredients have amounts, so this is a partial estimate. ` : ''}${!c.perServing ? 'Count your bowls next cook to see per-serving numbers. ' : ''}${r.estimates?.kcalPerServing ? `Earlier chat estimate: ${r.estimates.kcalPerServing.min}${r.estimates.kcalPerServing.max !== r.estimates.kcalPerServing.min ? '–' + r.estimates.kcalPerServing.max : ''} cal per serving. ` : ''}Estimates from typical ingredient data — not medical or dietary advice.</p>
@@ -356,7 +368,7 @@ export async function addToShopping(r, scale = 1) {
   let n = 0;
   for (const i of r.ingredients.filter(x => ids.includes(x.id))) {
     const existing = S.shopping.find(s => s.ref && s.ref === i.ref && !s.checked);
-    const amt = fmtIngAmount(i, scale);
+    const amt = shopAmount(r, i, scale);
     if (existing) { existing.from = [...new Set([...(existing.from || []), r.title])]; existing.amounts = [...(existing.amounts || []), amt].filter(Boolean); await saveShop(existing); }
     else await saveShop({ name: S.catalog.byId.get(i.ref)?.name || i.name, ref: i.ref, amounts: amt ? [amt] : [], from: [r.title], checked: false, added: today() });
     n++;
@@ -370,7 +382,8 @@ async function moreMenu(r) {
     title: r.title,
     body: `<div class="stack-sm">
       <button class="btn block" value="copy">${icon('copy')}<span>Make my own copy</span></button>
-      <button class="btn block" value="share">${icon('share')}<span>Share or export this recipe</span></button>
+      <button class="btn block" value="card">${icon('camera')}<span>Share as a picture card</span></button>
+      <button class="btn block" value="share">${icon('share')}<span>Share or export this recipe (Mess Kit file)</span></button>
       <button class="btn block" value="print">${icon('note')}<span>Print</span></button>
       <button class="btn block" value="plan">${icon('plan')}<span>Add to Batch Day plan</span></button>
       ${featured && r.edited ? `<button class="btn block" value="reset">${icon('refresh')}<span>Undo my edits (back to original)</span></button>` : ''}
@@ -379,6 +392,7 @@ async function moreMenu(r) {
   const v = res.value;
   if (v === 'copy') { const n = await copyRecipe(r.id); toast('Copy made'); go('/edit/' + encodeURIComponent(n.id)); }
   if (v === 'share') { const out = { app: 'cooking-buddy', schema: 2, type: 'recipes', exported: new Date().toISOString(), recipes: [r] }; const how = await shareFile(`${r.id}.cookingbuddy.json`, JSON.stringify(out, null, 1)); if (how === 'downloaded') toast('Recipe file saved'); }
+  if (v === 'card') { toast('Making your card…'); (await import('../sharecard.js')).shareCard(r).catch(() => toast('Couldn\'t make the card on this device.')); }
   if (v === 'print') setTimeout(() => print(), 200);
   if (v === 'plan') { const plan = JSON.parse(localStorage.getItem('cb-plan') || '[]'); if (!plan.some(p => p.id === r.id)) plan.push({ id: r.id, scale: view.scale }); localStorage.setItem('cb-plan', JSON.stringify(plan)); toast('Added to your Batch Day plan', { action: 'Open', onAction: () => go('/plan') }); }
   if (v === 'reset') { if (await confirmDialog('Undo your edits?', 'This puts the recipe back the way it shipped. Your cook logs stay.', { ok: 'Undo edits', danger: true })) { await resetRecipe(r.id); toast('Back to the original'); } }

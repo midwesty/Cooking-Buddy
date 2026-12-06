@@ -33,7 +33,7 @@ SHAPE (one object per recipe)
 "times":{"prepMin":null,"cookMin":null,"totalMin":null},
 "gooMeter":3,"heat":0,"tableHeat":["hot sauce"],
 "flavorTags":[],"dietTags":[],
-"ingredients":[{"item":"","qty":null,"unit":"","prep":"","group":"base","optional":false,"measured":false,"substitutes":[]}],
+"ingredients":[{"item":"","qty":null,"unit":"","prep":"","group":"base","optional":false,"perServing":false,"measured":false,"substitutes":[]}],
 "steps":[{"n":1,"text":"","timerMin":null}],
 "storage":{"fridgeDays":4,"freezable":true,"freezerMonths":3,"portionTip":"","container":"","thaw":"","reheat":""},
 "serveWith":[],"toppings":[],
@@ -47,6 +47,7 @@ FIELD NOTES
 - gooMeter: 1 = brothy, 3 = stew, 5 = thick goo. heat: 0–5.
 - tableHeat: what people add at the table for more heat.
 - timerMin: minutes for steps that need a timer, otherwise null.
+- perServing: true for toppings added to each bowl (e.g. 1 slice bread per bowl); the amount is for ONE serving.
 - remixes: 1–3 ideas for using leftovers differently (e.g. over rice, as a pot pie).`;
 
 export async function render(main) {

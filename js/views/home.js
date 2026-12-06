@@ -35,6 +35,7 @@ export async function render(main) {
         <a class="btn" href="#/receipt">${icon('receipt')}<span>Add a receipt</span></a>
         <a class="btn" href="#/new">${icon('plus')}<span>New recipe</span></a>
       </div>
+      <button type="button" class="btn block lid-btn" data-lid style="margin:-.25rem 0 1rem">${icon('pot')}<span>What's for dinner? <b>Lift the Lid</b></span></button>
       ${await weeklyRecap()}
       ${installTip()}
       ${staleBackup ? `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('alert')} Your recipes and cabinet live on this device. Save a backup now and then.</span><a class="btn small" href="#/data">Back up</a></div>` : ''}
@@ -65,6 +66,7 @@ export async function render(main) {
   };
   await draw();
   main.addEventListener('click', async e => {
+    if (e.target.closest('[data-lid]')) { (await import('../lid.js')).liftTheLid(); return; }
     if (e.target.closest('[data-recapno]')) { try { localStorage.setItem('mk-recap', e.target.closest('[data-recapno]').dataset.recapno); } catch (x) { } e.target.closest('.recap').remove(); return; }
     if (e.target.closest('[data-installno]')) { try { localStorage.setItem('mk-install-tip', 'no'); } catch (x) { } e.target.closest('.install-tip').remove(); return; }
     if (e.target.closest('[data-installgo]')) { const p = window.__mkInstall; if (p) { p.prompt(); const r = await p.userChoice; window.__mkInstall = null; if (r.outcome === 'accepted') { try { localStorage.setItem('mk-install-tip', 'no'); } catch (x) { } } draw(); } return; }

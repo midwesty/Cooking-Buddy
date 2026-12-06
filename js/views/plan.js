@@ -4,7 +4,7 @@ import { getSession, setSession } from '../cooking.js';
 import { esc, icon, $, openDialog, toast, today, confirmDialog } from '../ui.js';
 import { calcFor, hasCabinet, makeability, needToBuy, haveFor } from '../logic.js';
 import { counts } from '../calc.js';
-import { fmtIngAmount } from './recipe.js';
+import { fmtIngAmount, shopAmount } from './recipe.js';
 import { convert, fmtNum, normUnit, VOLUME_ML, toGrams, fmtMoney } from '../units.js';
 import { emptyState, setTopActions } from './common.js';
 import { go } from '../app.js';
@@ -45,8 +45,8 @@ export async function render(main) {
       const key = ing.ref || ing.name.toLowerCase();
       if (!agg.has(key)) agg.set(key, { ing, ref: ing.ref, name: S.catalog.byId.get(ing.ref)?.name || ing.name, uses: [], grams: 0, gramsKnown: true });
       const a = agg.get(key);
-      a.uses.push({ title: r.title, amt: fmtIngAmount(ing, p.scale) });
-      const g = toGrams((ing.qtyMax ?? ing.qty) * p.scale, ing.unit, S.catalog.byId.get(ing.ref));
+      a.uses.push({ title: r.title, amt: shopAmount(r, ing, p.scale) });
+      const g = ing.perServing ? 0 : toGrams((ing.qtyMax ?? ing.qty) * p.scale, ing.unit, S.catalog.byId.get(ing.ref)); // toppings don't go in the pot
       if (g == null) a.gramsKnown = false; else a.grams += g;
     }
     const shared = [...agg.values()].filter(a => a.uses.length > 1 && S.catalog.byId.get(a.ref)?.category !== 'spices & seasonings');
@@ -130,7 +130,7 @@ export async function render(main) {
         for (const ing of r.ingredients) {
           if (!counts(ing) || ing.ref === 'water') continue;
           if (!needToBuy(ing)) continue;
-          const amt = fmtIngAmount(ing, scale);
+          const amt = shopAmount(r, ing, scale);
           const ex = S.shopping.find(s => s.ref && s.ref === ing.ref && !s.checked);
           if (ex) {
             const by = ex.by || [];
