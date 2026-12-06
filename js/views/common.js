@@ -6,7 +6,7 @@ import { potArt, gooGauge, emptyArt } from '../art.js';
 import { NUTRIENTS, fmtNR, needsChecking } from '../calc.js';
 import { fmtMoney } from '../units.js';
 
-export const CATEGORIES = [['soup', 'Soup'], ['stew', 'Stew'], ['chili', 'Chili'], ['curry', 'Curry'], ['goo', 'Goo'], ['sauce', 'Sauce'], ['stock', 'Stock'], ['side', 'Side'], ['snack', 'Snack'], ['main', 'Main dish'], ['base', 'Meal-prep base'], ['other', 'Other']];
+export const CATEGORIES = [['soup', 'Soup'], ['stew', 'Stew'], ['chili', 'Chili'], ['curry', 'Curry'], ['goo', 'Goo'], ['sauce', 'Sauce'], ['stock', 'Stock'], ['side', 'Side'], ['snack', 'Snack'], ['main', 'Main dish'], ['dessert', 'Dessert'], ['drink', 'Drink'], ['base', 'Meal-prep base'], ['other', 'Other']];
 export const METHODS = [['stovetop', 'Stovetop'], ['slow cooker', 'Slow cooker'], ['pressure cooker', 'Pressure cooker'], ['oven', 'Oven'], ['air fryer', 'Air fryer'], ['microwave', 'Microwave'], ['other', 'Other']];
 export const STATUSES = [['staple', 'Tried & true'], ['testing', 'Still tweaking'], ['idea', 'Idea box']];
 export const label = (list, v) => (list.find(x => x[0] === v) || [v, v])[1];
@@ -40,7 +40,7 @@ export function recipeCard(r, { mk } = {}) {
   if (nutr && p && nutr !== 'basic') chips.push(`<span class="chip">${fmtNR(p.lo.protein, p.hi.protein, 'protein')}g protein</span>`);
   if (nutr && p && nutr === 'full') chips.push(`<span class="chip">${fmtNR(p.lo.fiber, p.hi.fiber, 'fiber')}g fiber</span>`);
   if (feature('cost') && c.cost.perServing && c.cost.lo > 0) chips.push(`<span class="chip">${fmtMoney((c.cost.perServing.lo + c.cost.perServing.hi) / 2)}/serving</span>`);
-  if (mk) chips.push(`<span class="chip ${mk.tier === 'now' || mk.tier === 'swap' ? 'ok' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span>`);
+  if (mk) chips.push(`<span class="chip ${mk.tier === 'now' || mk.tier === 'swap' ? 'ok' : mk.tier === 'ahead' ? 'info' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span>`);
   return `<a class="card rcard" href="#/recipe/${encodeURIComponent(r.id)}">
     <div class="ph">${(r.photos || []).length ? `<img alt="" data-photo="${esc(r.photos[0])}" loading="lazy">` : potArt(r)}</div>
     ${isFav(r) ? `<span class="fav chip accent">${icon('heart')}<span class="sr-only">House favorite</span></span>` : ''}

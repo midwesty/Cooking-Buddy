@@ -350,9 +350,10 @@
    "note": "Soak overnight, then simmer about 1–1½ hours.",
    "form": {
     "family": "black-beans",
-    "qty": 0.5,
+    "qty": 0.67,
     "unit": "cup",
-    "how": "soak and cook first"
+    "how": "soak and cook first",
+    "prep": "soak"
    }
   },
   {
@@ -392,9 +393,10 @@
    "note": "Soak overnight, then simmer about 1½–2 hours.",
    "form": {
     "family": "chickpeas",
-    "qty": 0.5,
+    "qty": 0.67,
     "unit": "cup",
-    "how": "soak and cook first"
+    "how": "soak and cook first",
+    "prep": "soak"
    }
   },
   {
@@ -434,9 +436,10 @@
    "note": "Soak overnight, then boil hard 10 minutes before simmering — raw kidney beans are unsafe in a slow cooker.",
    "form": {
     "family": "kidney-beans",
-    "qty": 0.5,
+    "qty": 0.67,
     "unit": "cup",
-    "how": "soak, boil 10 min, then cook"
+    "how": "soak, boil 10 min, then cook",
+    "prep": "soak"
    }
   },
   {
@@ -478,9 +481,10 @@
    "note": "Soak overnight, then simmer about 1–1½ hours.",
    "form": {
     "family": "white-beans",
-    "qty": 0.5,
+    "qty": 0.67,
     "unit": "cup",
-    "how": "soak and cook first"
+    "how": "soak and cook first",
+    "prep": "soak"
    }
   },
   {
@@ -520,9 +524,10 @@
    "note": "Soak overnight, then simmer about 1½–2 hours.",
    "form": {
     "family": "pinto-beans",
-    "qty": 0.5,
+    "qty": 0.67,
     "unit": "cup",
-    "how": "soak and cook first"
+    "how": "soak and cook first",
+    "prep": "soak"
    }
   },
   {

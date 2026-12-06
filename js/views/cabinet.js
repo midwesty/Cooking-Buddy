@@ -47,7 +47,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
       </div>
       ${zone === 'freezer' ? scrapCard() : ''}
       ${tiers.length ? `<details class="card" ${S.cabinet.length ? 'open' : ''}><summary>What can I make?</summary>
-        ${['now', 'swap', 'one', 'two'].map(t => { const list = tiers.filter(x => x.mk && x.mk.tier === t); return list.length ? `<div class="tier"><h3 class="group-h">${TIER_LABEL[t]} (${list.length})</h3><ul class="list">${list.map(x => `<li><a href="#/recipe/${encodeURIComponent(x.r.id)}"><b>${esc(x.r.title)}</b></a>${x.mk.missing.length ? `<br><span class="small muted">Need: ${esc(x.mk.missing.map(i => i.name).join(', '))}</span>` : ''}${x.mk.forms.length ? `<br><span class="small muted">Using what you have: ${esc(x.mk.forms.map(f => `${f.item.name}${f.amount ? ' (' + f.amount + ')' : ''} for ${f.ing.name}`).join('; '))}</span>` : ''}${x.mk.subs.length ? `<br><span class="small muted">Swap: ${esc(x.mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}${x.mk.minorMissing.length ? `<br><span class="small muted">Check seasonings: ${esc(x.mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}</li>`).join('')}</ul></div>` : ''; }).join('') || '<p class="muted">Nothing is close yet — add a few more staples.</p>'}
+        ${['now', 'swap', 'ahead', 'one', 'two'].map(t => { const list = tiers.filter(x => x.mk && x.mk.tier === t); return list.length ? `<div class="tier"><h3 class="group-h">${TIER_LABEL[t]} (${list.length})</h3><ul class="list">${list.map(x => `<li><a href="#/recipe/${encodeURIComponent(x.r.id)}"><b>${esc(x.r.title)}</b></a>${x.mk.missing.length ? `<br><span class="small muted">Need: ${esc(x.mk.missing.map(i => i.name).join(', '))}</span>` : ''}${x.mk.forms.length ? `<br><span class="small muted">Using what you have: ${esc(x.mk.forms.map(f => `${f.item.name}${f.amount ? ' (' + f.amount + ')' : ''} for ${f.ing.name}`).join('; '))}</span>` : ''}${x.mk.subs.length ? `<br><span class="small muted">Swap: ${esc(x.mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}${x.mk.minorMissing.length ? `<br><span class="small muted">Check seasonings: ${esc(x.mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}</li>`).join('')}</ul></div>` : ''; }).join('') || '<p class="muted">Nothing is close yet — add a few more staples.</p>'}
       </details>` : ''}
       ${meals.length ? `<section class="card" style="margin-top:1rem" aria-labelledby="meals-h"><h2 id="meals-h">${icon('bowl')} Ready-made meals</h2>
         ${meals.sort((a, b) => (a.useBy || 'z').localeCompare(b.useBy || 'z')).map(c => mealRow(c)).join('')}</section>` : ''}
@@ -149,8 +149,9 @@ function scrapCard() {
 
 async function moveDialog(c) {
   if (!c) return;
-  const to = c.zone === 'freezer' ? 'fridge' : 'freezer';
+  let to = c.zone === 'freezer' ? 'fridge' : 'freezer';
   const many = (c.portions || 0) > 1;
+  const canFD = c.zone !== 'preserved';
   const res = await openDialog({
     title: to === 'fridge' ? `Thaw ${c.name}` : `Freeze ${c.name}`,
     body: `<div class="stack-sm">
@@ -159,14 +160,19 @@ async function moveDialog(c) {
         ? `It counts as thawing for its first day in the fridge. After that, the fridge clock picks up where it left off${c.fridgeDaysUsed ? ` (it already had ${c.fridgeDaysUsed} day${c.fridgeDaysUsed > 1 ? 's' : ''} in the fridge before freezing)` : ''}.`
         : `Freezing pauses the fridge clock. ${c.frozenCount ? 'This has been frozen before, so quality drops a little more each time. ' : ''}Best quality for a few months.`}</p>
       ${to === 'freezer' && c.thawedOn && c.zone === 'fridge' ? '<p class="tiny muted">USDA: food thawed in the fridge can be refrozen within its 3–4 days.</p>' : ''}
+      ${canFD ? `<details><summary class="small"><b>Freeze-dried it instead?</b></summary><div class="stack-sm small" style="margin-top:.4rem">
+        <label class="check"><input type="checkbox" name="fd"><span>I ran this through a freeze dryer — move it to Preserved</span></label>
+        <ul style="margin:0"><li>Freeze-drying doesn't kill germs, so only freeze-dry food that's still fresh and safe.</li><li>Store it airtight (mylar bag or jar) with an oxygen absorber, somewhere cool and dark.</li><li>Rehydrate, then heat it until steaming hot before eating.</li></ul>
+        <p class="tiny muted" style="margin:0">From Utah State, Iowa State and Minnesota Extension. Not great for very fatty or sugary foods.</p></div></details>` : ''}
     </div>`,
     foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">${to === 'fridge' ? 'Move to fridge' : 'Move to freezer'}</button>`
   });
   if (res.value !== 'ok') return;
+  if (canFD && res.form.elements.fd?.checked) to = 'preserved';
   const n = many ? Math.max(1, Math.min(c.portions, parseInt(res.form.elements.n.value) || 1)) : null;
   const m = await moveMeal(c, to, n);
-  toast(to === 'fridge' ? `Thawing in the fridge — use by ${fmtDate(m.useBy)}` : 'Moved to the freezer');
-  announce(to === 'fridge' ? 'Moved to fridge' : 'Moved to freezer');
+  const msg = to === 'fridge' ? `Thawing in the fridge — use by ${fmtDate(m.useBy)}` : to === 'preserved' ? `Moved to Preserved as freeze-dried — check quality by ${fmtDate(m.useBy)}` : 'Moved to the freezer';
+  toast(msg); announce(msg);
 }
 
 async function editItem(c) {

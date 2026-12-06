@@ -45,7 +45,6 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Name:** renamed from Cooking Buddy to Mess Kit. Get a trademark attorney's clearance search before a public launch.
 - **Android recipe links:** a small Cloudflare Worker so links can be shared from Android (iPhone and computers already work).
 - **Shared household sync:** keep two phones in step without an account, or with an optional one.
-- **Dry beans & lentils (scoping):** cook from dry instead of cans — soak/cook guide, "use dry beans" on recipes, freeze-in-can-size portions, savings.
 - **More preserving:** fermented pickles and sauerkraut, more tested canning recipes.
 - **Farm Buddy link:** send harvests and preserved jars from Farm Buddy into the cabinet.
 

@@ -4,7 +4,8 @@
 const STEW = {
   soup: ['#e08a3a', '#c0641f'], stew: ['#8a5530', '#6b3f22'], chili: ['#b5361f', '#8c2614'], curry: ['#e0a52a', '#c4801a'],
   goo: ['#e7caa0', '#cfa774'], sauce: ['#c63b26', '#9e2b1a'], stock: ['#d7a64f', '#b98632'], main: ['#9a5b33', '#7a4524'],
-  base: ['#c9a25a', '#a8823f'], side: ['#d9c07a', '#bba35c'], snack: ['#c79a52', '#a67b3a'], other: ['#c8763c', '#a65a26']
+  base: ['#c9a25a', '#a8823f'], side: ['#d9c07a', '#bba35c'], snack: ['#c79a52', '#a67b3a'], other: ['#c8763c', '#a65a26'],
+  dessert: ['#d98fa8', '#b0607e'], drink: ['#b5733a', '#7a4a22']
 };
 const BITS = ['#5f8a3a', '#e8833a', '#3d2a1e', '#f3e2b8', '#c23b22', '#7aa64a'];
 

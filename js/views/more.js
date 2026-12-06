@@ -5,6 +5,7 @@ export async function render(main) {
   const link = (href, ic, title, text) => `<a class="card row" href="${href}" style="text-decoration:none;color:inherit;align-items:flex-start">${icon(ic)}<span><b>${title}</b><br><span class="small muted">${text}</span></span></a>`;
   main.innerHTML = `<h1>More</h1>
     <div class="grid">
+      ${link('#/beans', 'bowl', 'Beans & lentils from dry', 'Soak, cook, swap for cans, and keep a stash in the freezer.')}
       ${link('#/journal', 'book', 'Camp Journal', 'A scrapbook of your cooks — notes, photos, ratings and firsts.')}
       ${S.settings.badges !== false ? link('#/badges', 'star', 'Kitchen Badges', 'Patches you earn for cooking, saving and stocking up.') : ''}
       ${link('#/stats', 'chart', 'How it\'s going', 'Meals eaten, money saved compared with takeout, and what got tossed.')}

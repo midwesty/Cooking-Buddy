@@ -21,6 +21,7 @@
     { "id": "week-planner", "name": "Week Planner", "metric": "plannedWeeks", "tiers": [1, 4], "glyph": "calendar", "color": "#6a4e2a", "how": "Plan meals for 7 days in a row.", "unit": "week" },
     { "id": "clean-plate", "name": "Clean Plate", "metric": "noWasteDays", "tiers": [30, 90], "glyph": "leaf", "color": "#4f7a3a", "how": "Go without tossing food (counts once you've eaten a home meal).", "unit": "day" },
     { "id": "jar-starter", "name": "Jar Starter", "metric": "jars", "tiers": [1, 6, 12], "glyph": "jar", "color": "#a0522d", "how": "Put up jars and add them to your cabinet.", "unit": "jar" },
+    { "id": "from-the-bag", "name": "From the Bag", "metric": "fromDry", "tiers": [1, 5], "glyph": "bowl", "color": "#8a5a2a", "how": "Cook beans or lentils from dry instead of opening cans.", "unit": "batch" },
     { "id": "scrap-hound", "name": "Scrap Hound", "metric": "scrapStock", "tiers": [1, 3], "glyph": "pot", "color": "#7a6a3a", "how": "Make stock from your scrap bag.", "unit": "batch" },
     { "id": "explorer", "name": "Explorer", "metric": "categories", "tiers": [3, 5, 8], "glyph": "search", "color": "#2f6b5a", "how": "Cook different kinds of dishes (soups, chili, curry...).", "unit": "kind" },
     { "id": "heat-seeker", "name": "Heat Seeker", "metric": "hottest", "tiers": [4, 5], "glyph": "flame", "color": "#b5361f", "how": "Cook a recipe with this much heat (out of 5).", "unit": "level" },

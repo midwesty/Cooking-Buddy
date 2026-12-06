@@ -239,6 +239,9 @@ export async function moveMeal(item, to, portions = null) {
   let moved = { ...item, zone: to, history: hist, portions: n };
   if (to === 'freezer') {
     moved = { ...moved, fridgeDaysUsed: used, frozenCount: (item.frozenCount || 0) + 1, frozenOn: today(), useBy: freezerUseBy(item), thawingUntil: null, fridgeClockFrom: null };
+  } else if (to === 'preserved') {
+    // freeze-dried at home: shelf-stable if dried and packed right; the date is a quality reminder you can change
+    moved = { ...moved, method: 'freeze-dried', freezeDriedOn: today(), fridgeDaysUsed: used, thawingUntil: null, fridgeClockFrom: null, useBy: addDays(today(), 730) };
   } else if (to === 'fridge') {
     const wasFrozen = item.zone === 'freezer';
     const clockFrom = wasFrozen ? addDays(today(), THAW_DAYS) : today();

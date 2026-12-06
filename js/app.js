@@ -27,6 +27,7 @@ const routes = [
   [/^\/stats$/, 'more', () => import('./views/stats.js')],
   [/^\/badges$/, 'more', () => import('./views/badges.js')],
   [/^\/journal$/, 'more', () => import('./views/journal.js')],
+  [/^\/beans$/, 'more', () => import('./views/beans.js')],
   [/^\/import$/, 'recipes', () => import('./views/import.js')],
   [/^\/preserve$/, 'cabinet', () => import('./views/preserve.js')],
   [/^\/ai-recipe$/, 'recipes', () => import('./views/ai-recipe.js')],

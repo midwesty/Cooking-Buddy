@@ -61,7 +61,7 @@
      "optional": false,
      "maybe": false,
      "confidence": "approx",
-     "note": "About one gallon bag, packed. Skip cabbage, broccoli and potato peels \u2014 they get bitter or cloudy.",
+     "note": "About one gallon bag, packed. Skip cabbage, broccoli and potato peels — they get bitter or cloudy.",
      "substitutes": []
     },
     {
@@ -188,7 +188,7 @@
    "variations": [
     {
      "name": "Roasted",
-     "change": "Roast the bones and onion ends at 425\u00b0F for 30 minutes first for a darker, richer stock."
+     "change": "Roast the bones and onion ends at 425°F for 30 minutes first for a darker, richer stock."
     }
    ],
    "versions": [
@@ -209,6 +209,560 @@
    "created": "2026-12-05",
    "updated": "2026-12-05",
    "needsScrapBag": true
+  },
+  {
+   "schema": 2,
+   "author": "Mess Kit",
+   "source": "featured",
+   "status": "testing",
+   "servings": null,
+   "tableHeat": [],
+   "dietTags": [],
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "history": [],
+   "unknowns": [],
+   "photos": [],
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "versions": [
+    {
+     "label": "v1",
+     "date": "2026-12-06",
+     "change": "Starter recipe from Mess Kit.",
+     "why": ""
+    }
+   ],
+   "estimates": {},
+   "id": "pot-of-beans",
+   "title": "A Basic Pot of Beans",
+   "tagline": "One bag of dry beans, about four cans' worth, for a fraction of the price.",
+   "description": "Plain cooked beans to use anywhere a recipe calls for canned. Works for black, pinto, navy or chickpeas. For red kidney beans, do the 10-minute hard boil.",
+   "category": "base",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "large pot",
+     "sizeQt": 6
+    }
+   ],
+   "servingSize": {
+    "qty": 1.75,
+    "unit": "cup"
+   },
+   "times": {
+    "prepMin": 10,
+    "cookMin": 90,
+    "totalMin": 100
+   },
+   "gooMeter": 0,
+   "heat": 0,
+   "flavorTags": [
+    "thrifty",
+    "plain"
+   ],
+   "logBeans": true,
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "dried-pinto-beans",
+     "name": "dry beans (pinto, black, navy or chickpeas)",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "About 2 cups. Pick out stones and shriveled beans, then rinse.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water for soaking and cooking",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "qt",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Fresh water for cooking — don't cook in the soaking water.",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "salt",
+     "name": "salt",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Add near the end.",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "bay-leaf",
+     "name": "bay leaf",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "canola-oil",
+     "name": "oil",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "finish",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Helps keep the foam down.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Soak: cover the beans with cold water by about 2 inches and soak 8 to 12 hours (in the fridge if longer). Or quick-soak: boil 2 minutes, cover, and let stand 1 hour.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Drain and rinse. Put the beans in the pot with fresh water covering them by about 2 inches, plus the bay leaf and oil.",
+     "timerMin": null
+    },
+    {
+     "id": "s3",
+     "text": "Red kidney beans only: boil hard for at least 10 minutes first.",
+     "timerMin": 10
+    },
+    {
+     "id": "s4",
+     "text": "Simmer gently, partly covered, until tender all the way through: usually 1 to 2 hours. Add hot water if they peek out. Salt near the end.",
+     "timerMin": 90
+    },
+    {
+     "id": "s5",
+     "text": "Drain (save some cooking liquid for freezing). Use like canned beans: about 1¾ cups per can. Log them from Beans & lentils so the app counts them.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": 3,
+    "portionTip": "Freeze in can-size portions (about 1¾ cups) with a little cooking liquid. Log them from Beans & lentils so recipes count them as cans.",
+    "container": "Freezer bags laid flat or small containers",
+    "thaw": "Fridge overnight, or straight into a soup or chili frozen.",
+    "reheat": "Heat until steaming hot (165°F).",
+    "notes": ""
+   },
+   "variations": [
+    {
+     "name": "Pressure cooker",
+     "change": "Follow your cooker's bean chart (NDSU gives 20 to 30 minutes at high pressure for soaked black beans)."
+    }
+   ],
+   "notes": "A Mess Kit basic. Times from Extension sources (see Beans & lentils).",
+   "yield": {
+    "qty": 6,
+    "qtyMax": null,
+    "unit": "cup",
+    "confidence": "approx",
+    "method": "estimate"
+   }
+  },
+  {
+   "schema": 2,
+   "author": "Mess Kit",
+   "source": "featured",
+   "status": "testing",
+   "servings": null,
+   "tableHeat": [],
+   "dietTags": [],
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "history": [],
+   "unknowns": [],
+   "photos": [],
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "versions": [
+    {
+     "label": "v1",
+     "date": "2026-12-06",
+     "change": "Starter recipe from Mess Kit.",
+     "why": ""
+    }
+   ],
+   "estimates": {},
+   "id": "refried-beans-from-dry",
+   "title": "Refried Beans from Dry",
+   "tagline": "The Lazy Tacos staple, from a bag instead of a can.",
+   "description": "Cooked pinto beans mashed with a little of their liquid and some oil. One pound makes about four cans' worth.",
+   "category": "base",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "large pot",
+     "sizeQt": 6
+    },
+    {
+     "name": "skillet or potato masher"
+    }
+   ],
+   "servingSize": {
+    "qty": 1.75,
+    "unit": "cup"
+   },
+   "times": {
+    "prepMin": 10,
+    "cookMin": 110,
+    "totalMin": 120
+   },
+   "gooMeter": 5,
+   "heat": 0,
+   "flavorTags": [
+    "savory",
+    "thrifty"
+   ],
+   "logBeans": true,
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "dried-pinto-beans",
+     "name": "dry pinto beans",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "lb",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "About 2 cups. Pick over and rinse.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water for soaking and cooking",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "qt",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "yellow-onion",
+     "name": "onion",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "chopped",
+     "group": "veg",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "garlic",
+     "name": "garlic cloves",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "clove",
+     "prep": "minced",
+     "group": "veg",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i5",
+     "ref": "canola-oil",
+     "name": "oil",
+     "qty": 3,
+     "qtyMax": null,
+     "unit": "tbsp",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Or lard or bacon grease.",
+     "substitutes": []
+    },
+    {
+     "id": "i6",
+     "ref": "cumin",
+     "name": "ground cumin",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i7",
+     "ref": "salt",
+     "name": "salt",
+     "qty": 1.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "To taste.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Soak the beans 8 to 12 hours, or quick-soak (boil 2 minutes, rest 1 hour). Drain and rinse.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Cover with fresh water by about 2 inches and simmer until very soft, 1½ to 2 hours.",
+     "timerMin": 100
+    },
+    {
+     "id": "s3",
+     "text": "Drain, saving about 2 cups of the cooking liquid.",
+     "timerMin": null
+    },
+    {
+     "id": "s4",
+     "text": "Warm the oil in a skillet and cook the onion until soft, about 5 minutes. Add the garlic and cumin for 30 seconds.",
+     "timerMin": 5
+    },
+    {
+     "id": "s5",
+     "text": "Add the beans and mash them right in the pan, adding cooking liquid a little at a time until it's as smooth and loose as you like. Salt to taste.",
+     "timerMin": null
+    },
+    {
+     "id": "s6",
+     "text": "Use like canned refried beans, about 1¾ cups per can. Log extra from Beans & lentils.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": 3,
+    "portionTip": "Freeze in can-size portions (about 1¾ cups) with a little cooking liquid. Log them from Beans & lentils so recipes count them as cans.",
+    "container": "Freezer bags laid flat or small containers",
+    "thaw": "Fridge overnight, or straight into a soup or chili frozen.",
+    "reheat": "Heat until steaming hot (165°F).",
+    "notes": ""
+   },
+   "variations": [],
+   "notes": "A Mess Kit basic.",
+   "yield": {
+    "qty": 6,
+    "qtyMax": null,
+    "unit": "cup",
+    "confidence": "approx",
+    "method": "estimate"
+   }
+  },
+  {
+   "schema": 2,
+   "author": "Mess Kit",
+   "source": "featured",
+   "status": "testing",
+   "servings": null,
+   "tableHeat": [],
+   "dietTags": [],
+   "serveWith": [],
+   "toppings": [],
+   "remixes": [],
+   "history": [],
+   "unknowns": [],
+   "photos": [],
+   "created": "2026-12-06",
+   "updated": "2026-12-06",
+   "versions": [
+    {
+     "label": "v1",
+     "date": "2026-12-06",
+     "change": "Starter recipe from Mess Kit.",
+     "why": ""
+    }
+   ],
+   "estimates": {},
+   "id": "lentil-base",
+   "title": "Simple Lentils",
+   "tagline": "No soaking, done in about 20 minutes.",
+   "description": "Plain brown or green lentils for soups, bowls and anywhere a recipe uses canned lentils. 1 cup dry makes about 2½ to 3 cups.",
+   "category": "base",
+   "method": "stovetop",
+   "equipment": [
+    {
+     "name": "medium pot",
+     "sizeQt": 3
+    }
+   ],
+   "servingSize": {
+    "qty": 1.5,
+    "unit": "cup"
+   },
+   "times": {
+    "prepMin": 5,
+    "cookMin": 20,
+    "totalMin": 25
+   },
+   "gooMeter": 1,
+   "heat": 0,
+   "flavorTags": [
+    "thrifty",
+    "quick"
+   ],
+   "logBeans": true,
+   "ingredients": [
+    {
+     "id": "i1",
+     "ref": "brown-lentils",
+     "name": "brown or green lentils",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "base",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Rinse and pick out any stones. No soaking.",
+     "substitutes": []
+    },
+    {
+     "id": "i2",
+     "ref": "water",
+     "name": "water",
+     "qty": 2.5,
+     "qtyMax": null,
+     "unit": "cup",
+     "prep": "",
+     "group": "liquid",
+     "optional": false,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i3",
+     "ref": "bay-leaf",
+     "name": "bay leaf",
+     "qty": 1,
+     "qtyMax": null,
+     "unit": "whole",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "",
+     "substitutes": []
+    },
+    {
+     "id": "i4",
+     "ref": "salt",
+     "name": "salt",
+     "qty": 0.5,
+     "qtyMax": null,
+     "unit": "tsp",
+     "prep": "",
+     "group": "spice",
+     "optional": true,
+     "maybe": false,
+     "confidence": "approx",
+     "note": "Add at the end.",
+     "substitutes": []
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Rinse the lentils. Bring them and the water to a boil, then turn down to a simmer.",
+     "timerMin": null
+    },
+    {
+     "id": "s2",
+     "text": "Simmer until tender but not mushy, 15 to 20 minutes. Check the water every 5 minutes or so and add a little if needed.",
+     "timerMin": 18
+    },
+    {
+     "id": "s3",
+     "text": "Drain if needed, salt to taste, and use or freeze.",
+     "timerMin": null
+    }
+   ],
+   "storage": {
+    "fridgeDays": 4,
+    "freezable": true,
+    "freezerMonths": 3,
+    "portionTip": "Freeze in can-size portions (about 1¾ cups) with a little cooking liquid. Log them from Beans & lentils so recipes count them as cans.",
+    "container": "Freezer bags laid flat or small containers",
+    "thaw": "Fridge overnight, or straight into a soup or chili frozen.",
+    "reheat": "Heat until steaming hot (165°F).",
+    "notes": ""
+   },
+   "variations": [
+    {
+     "name": "Red lentils",
+     "change": "Same method; they cook a little faster and fall apart into a creamy base."
+    }
+   ],
+   "notes": "A Mess Kit basic. Times from Texas A&M and NDSU Extension.",
+   "yield": {
+    "qty": 2.5,
+    "qtyMax": 3,
+    "unit": "cup",
+    "confidence": "approx",
+    "method": "estimate"
+   }
   }
  ]
 }

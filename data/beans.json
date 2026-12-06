@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "title": "Beans & lentils from dry",
+  "checked": "2026-12-06",
+  "note": "Cooking dry beans, peas and lentils. Times are ranges; older beans take longer, and so does high elevation. Sources are listed with each fact.",
+  "sources": [
+    {
+      "label": "NDSU Extension: Pressure cook dry beans",
+      "url": "https://ndsu.edu/agriculture/sites/default/files/2024-08/fn1939.pdf"
+    },
+    {
+      "label": "Texas A&M AgriLife: Legumes",
+      "url": "https://dinnertonight.tamu.edu/legumes"
+    },
+    {
+      "label": "USU Extension: Killer kidney beans",
+      "url": "https://extension.usu.edu/nutrition/research/killer-kidney-beans.php"
+    },
+    {
+      "label": "UC Master Food Preservers: Cook red kidney beans safely",
+      "url": "https://ucanr.edu/site/uc-master-food-preservers-central-sierra/article/preserve-it-series-cook-red-kidney-beans"
+    },
+    {
+      "label": "Colorado State Extension: Beans and pulses",
+      "url": "https://extension.colostate.edu/resource/how-to-prepare-store-and-enjoy-beans-and-pulses"
+    },
+    {
+      "label": "Univ. of Nebraska Extension: Cook dry beans from scratch",
+      "url": "https://food.unl.edu/article/how-cook-dry-beans-scratch"
+    }
+  ],
+  "yield": {
+    "dryCupsPerLb": 2,
+    "cookedCupsPerLb": 6,
+    "cookedCupsPerCan": 1.75,
+    "text": "1 pound of dry beans (about 2 cups) makes about 6 cups cooked. One 15-ounce can is about 1¾ cups drained. So about ⅔ cup of dry beans replaces one can.",
+    "source": "NDSU Extension; University of Idaho Extension agrees (1 lb = 2 cups dry = 5–6 cups cooked)."
+  },
+  "soak": {
+    "overnight": "Cover with cold water by about 2 inches and soak 8–12 hours. If soaking longer, put them in the fridge. Drain, rinse, and cook in fresh water.",
+    "quick": "Bring the beans and water to a boil, boil 2 minutes, cover, take off the heat and let stand 1 hour. Drain, rinse, and cook in fresh water.",
+    "none": "Lentils, split peas and black-eyed peas don't need soaking.",
+    "source": "Colorado State Extension (8–12 hours; refrigerate if longer); USU Extension (2-minute boil, 1-hour soak); Nebraska and Maine Extension (no soak for lentils, split peas, black-eyed peas)."
+  },
+  "kidney": {
+    "text": "Red kidney beans (and, to a lesser degree, other beans) contain a natural toxin that a slow cooker may not destroy. Soak them, drain, then boil them hard for at least 10 minutes before they go in a slow cooker or anything else. Eating just a few undercooked kidney beans can make you very sick.",
+    "source": "USU Extension (boil 10 minutes); UC Master Food Preservers and Ohio State Extension (don't use a slow cooker for dried red kidney beans); FDA Bad Bug Book via K-State."
+  },
+  "slowCooker": "Slow cookers are fine for finishing beans that have already been soaked and boiled hard. For red kidney beans, always do the 10-minute hard boil first.",
+  "pressure": "A pressure cooker cuts the cooking time a lot. Follow your cooker's bean chart; for example NDSU gives 20–30 minutes at high pressure for soaked black beans. Add time at high elevation.",
+  "storage": "Cooked beans keep like leftovers: about 4 days in the fridge, or freeze them in can-size portions (about 1¾ cups with a little cooking liquid).",
+  "types": [
+    {
+      "id": "black",
+      "name": "Black beans",
+      "dry": "dried-black-beans",
+      "canned": "black-beans",
+      "soak": true,
+      "stoveMin": [
+        60,
+        90
+      ],
+      "stoveSource": "NDSU (60–90 min)"
+    },
+    {
+      "id": "pinto",
+      "name": "Pinto beans",
+      "dry": "dried-pinto-beans",
+      "canned": "pinto-beans",
+      "soak": true,
+      "stoveMin": [
+        60,
+        120
+      ],
+      "stoveSource": "Texas A&M (beans 1–2 hours)"
+    },
+    {
+      "id": "kidney",
+      "name": "Red kidney beans",
+      "dry": "dried-kidney-beans",
+      "canned": "kidney-beans",
+      "soak": true,
+      "kidney": true,
+      "stoveMin": [
+        60,
+        120
+      ],
+      "stoveSource": "Texas A&M (beans 1–2 hours), after the 10-minute hard boil"
+    },
+    {
+      "id": "navy",
+      "name": "Navy / white beans",
+      "dry": "dried-navy-beans",
+      "canned": "great-northern-beans",
+      "soak": true,
+      "stoveMin": [
+        60,
+        120
+      ],
+      "stoveSource": "Texas A&M (beans 1–2 hours)"
+    },
+    {
+      "id": "chickpea",
+      "name": "Chickpeas",
+      "dry": "dried-chickpeas",
+      "canned": "chickpeas",
+      "soak": true,
+      "stoveMin": [
+        60,
+        120
+      ],
+      "stoveSource": "Texas A&M (beans and chickpeas 1–2 hours)"
+    },
+    {
+      "id": "lentil",
+      "name": "Brown or green lentils",
+      "dry": "brown-lentils",
+      "canned": "lentils-canned",
+      "soak": false,
+      "stoveMin": [
+        15,
+        20
+      ],
+      "stoveSource": "Texas A&M and NDSU (15–20 min); 1 cup dry makes 2½–3 cups (Colorado State)"
+    },
+    {
+      "id": "redlentil",
+      "name": "Red lentils",
+      "dry": "red-lentils",
+      "canned": null,
+      "soak": false,
+      "stoveMin": [
+        15,
+        20
+      ],
+      "stoveSource": "Texas A&M (lentils 15–20 min); red lentils cook fastest (Colorado State)"
+    },
+    {
+      "id": "splitpea",
+      "name": "Split peas",
+      "dry": "split-peas",
+      "canned": null,
+      "soak": false,
+      "stoveMin": [
+        35,
+        40
+      ],
+      "stoveSource": "Texas A&M and NDSU (35–40 min)"
+    }
+  ]
+}

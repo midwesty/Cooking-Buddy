@@ -201,9 +201,9 @@ function paint(main, r) {
         ${dietInfo(r).length ? `<div class="row" aria-label="Diet (worked out from the ingredients — check labels)">${dietInfo(r).map(d => `<span class="chip info">${icon('leaf')} ${esc(dietLabel(d.key))}${d.skip.length ? ` <span class="small">if you skip the ${esc(d.skip.join(' & '))}</span>` : ''}</span>`).join('')}</div>` : ''}
         ${rating ? `<div class="row small">${starsDisplay(rating.avg)}<span>${rating.avg.toFixed(1)} from ${rating.n} rating${rating.n > 1 ? 's' : ''}${hhRating && hhRating.n !== rating.n ? ` · household ${hhRating.avg.toFixed(1)}` : ''}</span></div>` : ''}
         <div class="statgrid">${stats}</div>
-        ${mk ? `<p class="small"><span class="chip ${mk.tier === 'now' || mk.tier === 'swap' ? 'ok' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span> ${mk.missing.length ? 'Need: ' + esc(mk.missing.map(i => i.name).join(', ')) : ''}${mk.minorMissing.length ? `<br><span class="muted">Seasonings to check: ${esc(mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}${mk.forms.length ? `<br><span class="muted">Using what you have: ${esc(mk.forms.map(f => `${f.item.name}${f.amount ? ' (' + f.amount + ')' : ''} for ${f.ing.name}`).join('; '))}</span>` : ''}${mk.subs.length ? `<br><span class="muted">Using swaps: ${esc(mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}</p>` : ''}
+        ${mk ? `<p class="small"><span class="chip ${mk.tier === 'now' || mk.tier === 'swap' ? 'ok' : mk.tier === 'ahead' ? 'info' : mk.tier === 'one' ? 'warn' : ''}">${TIER_LABEL[mk.tier]}</span> ${mk.missing.length ? 'Need: ' + esc(mk.missing.map(i => i.name).join(', ')) : ''}${mk.minorMissing.length ? `<br><span class="muted">Seasonings to check: ${esc(mk.minorMissing.map(i => i.name).join(', '))}</span>` : ''}${mk.forms.length ? `<br><span class="muted">Using what you have: ${esc(mk.forms.map(f => `${f.item.name}${f.amount ? ' (' + f.amount + ')' : ''} for ${f.ing.name}`).join('; '))}</span>` : ''}${mk.subs.length ? `<br><span class="muted">Using swaps: ${esc(mk.subs.map(s => `${s.sub.name} for ${s.ing.name}`).join('; '))}</span>` : ''}</p>${(mk.ahead || []).length ? aheadHTML(mk.ahead, scale) : ''}` : ''}
         <div class="row no-print">
-          <a class="btn primary" href="#/cook/${encodeURIComponent(r.id)}${scale !== 1 ? '?scale=' + scale : ''}">${icon('pot')}<span>Start cooking</span></a>
+          <a class="btn primary" href="#/cook/${encodeURIComponent(r.id)}${scale !== 1 ? '?scale=' + scale : ''}">${icon('pot')}<span>Start cooking</span></a>${r.logBeans ? `<a class="btn" href="#/beans">${icon('plus')}<span>Log cooked beans</span></a>` : ''}
           <button class="btn" data-act="fav" aria-pressed="${fav}">${icon('heart')}<span>${fav ? 'Favorited' : 'Favorite'}</span></button>
           <button class="btn" data-act="shop">${icon('cart')}<span>Add to list</span></button>
           <button class="btn" data-act="log">${icon('note')}<span>Log a cook</span></button>
@@ -469,4 +469,13 @@ function earnedStamp(r, main) {
   const left = pendingStamp.until - Date.now();
   setTimeout(() => st.classList.add('fade'), Math.max(0, left));
   setTimeout(() => st.remove(), Math.max(0, left) + 1000);
+}
+
+// You have dry beans instead of cans: say plainly it's a plan-ahead meal, and how to get there.
+function aheadHTML(list, scale) {
+  const lines = list.map(a => `<li><b>${esc(a.item.name)}</b>${a.amount ? ` — about ${esc(a.amount)}` : ''} for the ${esc(a.ing.name)}</li>`).join('');
+  const kid = list.some(a => /kidney/.test(a.item.id));
+  return `<div class="callout info small stack-sm" style="margin-top:.5rem"><p style="margin:0"><b>${icon('timer')} Not tonight — these beans need soaking first.</b> You have dry beans instead of cans:</p><ul style="margin:0">${lines}</ul>
+    <p style="margin:0">Soak them tonight (8–12 hours) and cook them tomorrow, or quick-soak (boil 2 minutes, rest 1 hour) and cook them today — about 1–2 hours on the stove, less in a pressure cooker.${kid ? ' <b>Kidney beans: boil hard 10 minutes before any slow cooking.</b>' : ''}</p>
+    <div class="row"><a class="btn small" href="#/beans?for=${encodeURIComponent(list.map(a => a.item.id).join(','))}&cans=${encodeURIComponent(list.map(a => a.ing.qty != null ? a.ing.qty * scale : 1).join(','))}">${icon('book')}<span>How to cook them from dry</span></a></div></div>`;
 }

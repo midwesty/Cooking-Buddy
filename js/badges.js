@@ -68,7 +68,8 @@ export function metrics() {
     measuredCooks: logs.filter(l => l.measured || l.potWeight || l.yieldMeasured).length,
     prices: S.prices.length,
     cabinet: S.cabinet.length,
-    people: S.people.length
+    people: S.people.length,
+    fromDry: logs.filter(l => ['pot-of-beans', 'refried-beans-from-dry', 'lentil-base'].includes(l.recipeId)).length + (S.settings.beanBatches || 0)
   };
 }
 

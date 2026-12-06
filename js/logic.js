@@ -60,11 +60,13 @@ export const isSpice = item => item?.category === 'spices & seasonings';
 // ---------- what can I make ----------
 const MINOR_GROUPS = new Set(['spice', 'finish', 'topping']);
 export function makeability(r) {
-  const missing = [], minorMissing = [], subs = [], forms = [], low = [];
+  const missing = [], minorMissing = [], subs = [], forms = [], low = [], ahead = [];
   for (const ing of r.ingredients || []) {
     if (ing.optional || ing.maybe || !ing.ref || ing.ref === 'water') continue;
     const h = haveFor(ing);
     if (h.kind === 'have') { if (h.status === 'low') low.push(ing); continue; }
+    // dry beans for canned: you have them, but they need soaking first — not tonight
+    if (h.kind === 'form' && h.item?.form?.prep === 'soak') { ahead.push({ ing, item: h.item, amount: h.amount, how: h.how }); continue; }
     if (h.kind === 'form') { forms.push({ ing, item: h.item, amount: h.amount, how: h.how }); continue; }
     if (h.kind === 'swap') { subs.push({ ing, sub: h.item }); continue; }
     const item = S.catalog.byId.get(ing.ref);
@@ -73,11 +75,11 @@ export function makeability(r) {
   }
   if (r.needsScrapBag && !((S.settings.scrapBag?.veg || 0) >= 4)) missing.push({ id: 'scrapbag', name: 'a fuller scrap bag (about 8 cups)', ref: null });
   const n = missing.length;
-  const tier = n === 0 ? (subs.length ? 'swap' : 'now') : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
-  return { tier, missing, minorMissing, subs, forms, low };
+  const tier = n === 0 ? (ahead.length ? 'ahead' : subs.length ? 'swap' : 'now') : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
+  return { tier, missing, minorMissing, subs, forms, low, ahead };
 }
-export const TIER_LABEL = { now: 'Make it now', swap: 'Make it now with a swap', one: 'Missing 1 thing', two: 'Missing 2 things', more: 'Need a shopping trip' };
-export const TIER_ORDER = ['now', 'swap', 'one', 'two', 'more'];
+export const TIER_LABEL = { now: 'Make it now', swap: 'Make it now with a swap', ahead: 'Plan ahead: soak beans', one: 'Missing 1 thing', two: 'Missing 2 things', more: 'Need a shopping trip' };
+export const TIER_ORDER = ['now', 'swap', 'ahead', 'one', 'two', 'more'];
 // Does the shopping list need this ingredient? (respects forms; swaps still listed)
 export function needToBuy(ing) {
   if (!ing.ref || ing.ref === 'water' || S.catalog.byId.get(ing.ref)?.staple) return false;
@@ -195,7 +197,7 @@ const nz = (v, d = 1e9) => v == null || isNaN(v) ? (d === -1 ? -1e9 : d) : v;
 export function isFav(r) { return !!(r.favorite || (S.settings.favorites || []).includes(r.id)); }
 const fav = r => (isFav(r) ? 2 : 0) + (r.status === 'staple' ? 1 : 0);
 const statusRank = r => r.inProgress ? 3 : ({ staple: 0, testing: 1, idea: 2 }[r.status] ?? 1);
-const tierRank = mk => mk ? ({ now: 0, swap: 1, one: 2, two: 3, more: 4 }[mk.tier]) : 5;
+const tierRank = mk => mk ? ({ now: 0, swap: 1, ahead: 2, one: 3, two: 4, more: 5 }[mk.tier]) : 6;
 export function lastCook(r) { const l = logsFor(r.id)[0]; return l ? l.date || '' : ''; }
 
 // ---------- freezer/fridge meals ----------

@@ -23,7 +23,7 @@ RULES
 
 SHAPE (one object per recipe)
 {"id":"kebab-case-title","title":"","tagline":"one short line","description":"2–3 sentences","author":"",
-"category":"soup|stew|chili|curry|goo|sauce|stock|main|base|side|snack|other",
+"category":"soup|stew|chili|curry|goo|sauce|stock|main|base|side|snack|dessert|drink|other",
 "method":"stovetop|slow cooker|pressure cooker|oven|air fryer|microwave|other",
 "microwaveWatts":null,
 "vessel":{"name":"","minSizeQt":null},

@@ -2,7 +2,7 @@ import { remixFor } from '../logic.js';
 import { S, on, getRecipe, saveCabinetItem, deleteCabinetItem, ctx, saveSettings, eatPortion, tossItem, moveMeal } from '../state.js';
 import { getSession } from '../cooking.js';
 import { esc, icon, toast, relDays, daysUntil, fmtDate, today, addDays } from '../ui.js';
-import { searchRecipes, DEFAULT_FILTERS, hasCabinet, eatSoon, mealsIn, isFav, useItUp } from '../logic.js';
+import { searchRecipes, DEFAULT_FILTERS, hasCabinet, eatSoon, mealsIn, isFav, useItUp, makeability } from '../logic.js';
 import { needsChecking } from '../calc.js';
 import { recipeCard, hydratePhotos } from './common.js';
 
@@ -42,6 +42,10 @@ export async function render(main) {
       ${S.cabinet.filter(c => c.zone === 'preserved' && c.sealChecked === false && c.addedOn < today()).map(c => `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('jar')} <b>Check the seals</b> on ${esc(c.name)}${c.portions ? ` (${c.portions} jar${c.portions > 1 ? 's' : ''})` : ''}. Press the middle of each lid: it shouldn't pop or flex.</span><span class="row" style="gap:.25rem"><button class="btn small" data-sealok="${esc(c.id)}">All sealed</button><button class="btn small ghost" data-sealbad="${esc(c.id)}">Some didn't</button></span></div>`).join('')}
       ${(() => { const tm = addDays(today(), 1); const need = (S.mealPlan[tm] || []).filter(e => !e.eaten && e.cabinetId).map(e => ({ e, c: S.cabinet.find(x => x.id === e.cabinetId) })).filter(x => x.c && x.c.zone === 'freezer' && !S.cabinet.some(y => y.zone === 'fridge' && y.recipeId === x.c.recipeId));
         return need.length ? `<div class="callout row between" style="margin-bottom:1rem"><span>${icon('snow')} <b>Thaw for tomorrow:</b> move ${esc(need.map(x => `${x.e.name} (${x.e.slot.toLowerCase()})`).join(', '))} to the fridge tonight.</span><button class="btn small" data-thawall="${esc(need.map(x => x.c.id).join(','))}">${icon('fridge')}<span>Move ${need.length > 1 ? 'them' : 'it'}</span></button></div>` : ''; })()}
+      ${(() => { const tm = addDays(today(), 1); const need = (S.mealPlan[tm] || []).filter(e => !e.eaten && e.kind === 'recipe' && e.recipeId).map(e => ({ e, r: getRecipe(e.recipeId) })).filter(x => x.r && makeability(x.r).tier === 'ahead');
+        if (!need.length) return '';
+        const beans = [...new Set(need.flatMap(x => makeability(x.r).ahead.map(a => a.item.name)))];
+        return `<div class="callout info row between" style="margin-bottom:1rem"><span>${icon('timer')} <b>Soak tonight:</b> ${esc(beans.join(' and '))} for ${esc(need.map(x => x.e.name).join(', '))} tomorrow.</span><a class="btn small" href="#/beans?for=${encodeURIComponent(need.flatMap(x => makeability(x.r).ahead.map(a => a.item.id)).join(','))}&cans=${encodeURIComponent(need.flatMap(x => makeability(x.r).ahead.map(a => a.ing.qty || 1)).join(','))}">How</a></div>`; })()}
       ${(S.mealPlan[today()] || []).length ? `<section class="card" aria-labelledby="today-h" style="margin-bottom:1rem"><div class="row between"><h2 id="today-h" style="margin:0">${icon('calendar')} Today's meals</h2><a class="btn small ghost" href="#/week">Whole week</a></div>
         <ul class="list">${S.mealPlan[today()].map(e => `<li class="row between ${e.eaten ? 'done' : ''}"><span><span class="small muted">${esc(e.slot)}</span><br><b>${esc(e.name)}</b></span>${e.eaten ? `<span class="chip ok">${icon('check')} Eaten</span>` : `<button class="btn small" data-planeat="${esc(e.id)}">${icon('bowl')}<span>Ate it</span></button>`}</li>`).join('')}</ul></section>` : ''}
       ${(() => { const u = useItUp(); return u.length ? `<section class="card" aria-labelledby="use-h" style="margin-bottom:1rem"><h2 id="use-h">${icon('leaf')} Use it up</h2>
