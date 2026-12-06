@@ -6,19 +6,48 @@ import { parseRecipeText } from '../parse.js';
 import { setTopActions } from './common.js';
 import { go } from '../app.js';
 
-export const AI_PROMPT = `I'm moving my recipes into an app called Mess Kit. Please export EVERY recipe we've made or refined in this chat as JSON.
+export const AI_PROMPT = `I'm putting my recipes into an app called Mess Kit. Please export every recipe we've made or worked on in this chat as JSON, using the shape below. (Prompt version 2.)
 
 RULES
-- Output ONE JSON object: {"recipes": [...]}.
-- Use only what we actually discussed. Don't invent details. If something is unknown, use null and add the field name to that recipe's "unknowns" list.
-- If a recipe changed while we cooked, export the FINAL version and log earlier versions in "versions".
-- Write amounts as numbers. If it was a range, put the range in "prep" (e.g. "about 1–1½ cups").
-- Use simple, consistent ingredient names (e.g. always "yellow onion").
-- Units: cup, tbsp, tsp, oz, lb, qt, l, can, clove, whole, pinch.
+- Output ONE JSON object: {"recipes": [...]}. No other text inside the JSON.
+- Use what we actually discussed. Don't invent ingredients or amounts. If something is unknown, use null and add the field name to that recipe's "unknowns" list.
+- Helpful extras (tagline, storage, reheat tips, remixes, toppings, serve-with) can be your suggestions, as long as they fit the recipe.
+- If the recipe changed while we cooked, export the FINAL version and list earlier versions in "versions".
+- Amounts are numbers. A range goes in "prep" (e.g. "about 1–1½ cups").
+- "measured": true only if the amount was actually measured; false if it was eyeballed or guessed.
+- Use simple, consistent ingredient names (always "yellow onion", "garlic powder", "canned black beans").
+- Units: cup, tbsp, tsp, oz, lb, qt, l, fl oz, can, clove, whole, pinch.
+- Groups: protein, base, veg, liquid, spice, finish, topping.
+- Never include canning times. Mess Kit only uses tested canning processes from the USDA.
 - After the JSON, list any recipes that were only ideas and never cooked.
 
 SHAPE (one object per recipe)
-{"id":"kebab-case","title":"","tagline":"","description":"","category":"soup|stew|chili|curry|goo|side|snack|other","method":"stovetop|slow cooker|pressure cooker|oven|microwave|other","vessel":{"name":"","minSizeQt":null},"status":"staple|testing|idea","servings":null,"servingSize":"e.g. 15 fl oz","totalYield":"e.g. 7 qt","times":{"prepMin":null,"cookMin":null,"totalMin":null},"gooMeter":3,"heat":0,"flavorTags":[],"dietTags":[],"ingredients":[{"item":"","qty":null,"unit":"","prep":"","group":"protein|base|veg|liquid|spice|finish|topping","optional":false,"substitutes":[]}],"steps":[{"n":1,"text":"","timerMin":null}],"storage":{"fridgeDays":null,"freezable":true,"freezerMonths":null,"container":"","thaw":"","reheat":""},"serveWith":[],"toppings":[],"remixes":[{"name":"","howTo":""}],"variations":[{"name":"","change":""}],"versions":[{"label":"v1","change":"","why":""}],"notes":"","unknowns":[]}`;
+{"id":"kebab-case-title","title":"","tagline":"one short line","description":"2–3 sentences","author":"",
+"category":"soup|stew|chili|curry|goo|sauce|stock|main|base|side|snack|other",
+"method":"stovetop|slow cooker|pressure cooker|oven|air fryer|microwave|other",
+"microwaveWatts":null,
+"vessel":{"name":"","minSizeQt":null},
+"status":"staple|testing|idea",
+"servings":null,"servingSize":"e.g. 15 fl oz","totalYield":"e.g. 7 qt",
+"kcalPerServing":{"min":null,"max":null},
+"times":{"prepMin":null,"cookMin":null,"totalMin":null},
+"gooMeter":3,"heat":0,"tableHeat":["hot sauce"],
+"flavorTags":[],"dietTags":[],
+"ingredients":[{"item":"","qty":null,"unit":"","prep":"","group":"base","optional":false,"measured":false,"substitutes":[]}],
+"steps":[{"n":1,"text":"","timerMin":null}],
+"storage":{"fridgeDays":4,"freezable":true,"freezerMonths":3,"portionTip":"","container":"","thaw":"","reheat":""},
+"serveWith":[],"toppings":[],
+"remixes":[{"name":"","howTo":"a way to change it up when you're tired of it"}],
+"variations":[{"name":"","change":""}],
+"versions":[{"label":"v1","change":"","why":""}],
+"cost":{"total":null,"priceNotes":""},
+"notes":"","unknowns":[]}
+
+FIELD NOTES
+- gooMeter: 1 = brothy, 3 = stew, 5 = thick goo. heat: 0–5.
+- tableHeat: what people add at the table for more heat.
+- timerMin: minutes for steps that need a timer, otherwise null.
+- remixes: 1–3 ideas for using leftovers differently (e.g. over rice, as a pot pie).`;
 
 export async function render(main) {
   setTopActions('');

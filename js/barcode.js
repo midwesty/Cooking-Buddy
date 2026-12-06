@@ -58,14 +58,55 @@ async function loadZXing() {
   return window.ZXing;
 }
 const FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e'];
-async function decodeImageFile(file) {
-  if ('BarcodeDetector' in window) {
-    try { const bd = new window.BarcodeDetector({ formats: FORMATS }); const r = await bd.detect(await createImageBitmap(file)); if (r[0]) return r[0].rawValue; } catch { /* fall through */ }
-  }
+let zx = null; // { Z, reader }
+async function zxReader() {
+  if (zx) return zx;
   const Z = await loadZXing();
+  const hints = new Map();
+  hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+  hints.set(Z.DecodeHintType.TRY_HARDER, true);
+  const reader = new Z.MultiFormatReader(); reader.setHints(hints);
+  zx = { Z, reader };
+  return zx;
+}
+const work = document.createElement('canvas');
+// Copy a region of a source (video/image/canvas) into the work canvas, optionally rotated 90°, scaled so the long side is ≤ max.
+function grab(src, sx, sy, sw, sh, rotate = false, max = 1200) {
+  const k = Math.min(1, max / Math.max(sw, sh));
+  const w = Math.round(sw * k), h = Math.round(sh * k);
+  work.width = rotate ? h : w; work.height = rotate ? w : h;
+  const x = work.getContext('2d', { willReadFrequently: true });
+  x.save();
+  if (rotate) { x.translate(work.width / 2, work.height / 2); x.rotate(Math.PI / 2); x.drawImage(src, sx, sy, sw, sh, -w / 2, -h / 2, w, h); }
+  else x.drawImage(src, sx, sy, sw, sh, 0, 0, w, h);
+  x.restore();
+  return work;
+}
+async function decodeCanvas(c) {
+  if ('BarcodeDetector' in window) {
+    try { const r = await new window.BarcodeDetector({ formats: FORMATS }).detect(c); if (r[0]) return r[0].rawValue; } catch { /* fall back */ }
+  }
+  const { Z, reader } = await zxReader();
+  try { return reader.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText(); }
+  catch { return null; } finally { reader.reset(); }
+}
+// Try a frame or photo several ways: the band around the guide line, wider bands, the whole thing, and turned sideways.
+async function decodeSource(src, w, h, { quick = false } = {}) {
+  const tries = quick
+    ? [[0.05, 0.36, 0.9, 0.28, false], [0.36, 0.05, 0.28, 0.9, true]]
+    : [[0.05, 0.36, 0.9, 0.28, false], [0, 0.25, 1, 0.5, false], [0, 0, 1, 1, false], [0.36, 0.05, 0.28, 0.9, true], [0, 0, 1, 1, true], [0, 0.1, 1, 0.3, false], [0, 0.6, 1, 0.3, false]];
+  for (const [fx, fy, fw, fh, rot] of tries) {
+    const code = await decodeCanvas(grab(src, w * fx, h * fy, w * fw, h * fh, rot));
+    if (code) return code;
+  }
+  return null;
+}
+async function decodeImageFile(file) {
   const url = URL.createObjectURL(file);
-  try { const r = await new Z.BrowserMultiFormatReader().decodeFromImageUrl(url); return r.getText(); }
-  catch { return null; }
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('bad image')); i.src = url; });
+    return await decodeSource(img, img.naturalWidth, img.naturalHeight);
+  } catch { return null; }
   finally { URL.revokeObjectURL(url); }
 }
 
@@ -90,34 +131,32 @@ export function scanDialog() {
         dlg.querySelector('#bc-go').addEventListener('click', typed);
         dlg.querySelector('#bc-digits').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); typed(); } });
         dlg.querySelector('#bc-photo').addEventListener('change', async e => {
-          const f = e.target.files[0]; if (!f) return; st.textContent = 'Reading the photo…';
+          const f = e.target.files[0]; if (!f) return; st.textContent = 'Reading the photo…'; announce('Reading the photo');
           const code = await decodeImageFile(f);
-          if (code) { finish(code); dlg.close(); } else st.textContent = 'Couldn\'t find a barcode in that photo. Try closer, with the lines straight and in focus, or type the numbers.';
+          e.target.value = '';
+          if (code) { finish(code); dlg.close(); } else { st.textContent = 'Couldn\'t find a barcode in that photo. Fill most of the photo with the barcode, keep it in focus and well lit, or type the numbers below it.'; announce(st.textContent); }
         });
         const video = dlg.querySelector('#bc-video');
         if (!navigator.mediaDevices?.getUserMedia) { st.textContent = 'This browser can\'t open the camera here. Use a photo or type the numbers.'; dlg.querySelector('.scanbox').hidden = true; return; }
         try {
-          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
           let running = true;
           stop = () => { running = false; stream.getTracks().forEach(t => t.stop()); };
           if (done) { stop(); return; }
           video.srcObject = stream; await video.play();
-          st.textContent = 'Point the camera at the barcode.';
-          if ('BarcodeDetector' in window) {
-            const bd = new window.BarcodeDetector({ formats: FORMATS });
-            const tick = async () => { if (!running) return; try { const r = await bd.detect(video); if (r[0]) { navigator.vibrate?.(60); finish(r[0].rawValue); dlg.close(); return; } } catch { } setTimeout(tick, 250); };
-            tick();
-          } else {
-            const Z = await loadZXing();
-            const reader = new Z.BrowserMultiFormatReader();
-            const loop = async () => {
-              if (!running) return;
-              try { const r = await reader.decodeOnceFromVideoElement(video); if (running && r) { navigator.vibrate?.(60); finish(r.getText()); dlg.close(); } }
-              catch { if (running) setTimeout(loop, 200); }
-            };
-            loop();
-            const prevStop = stop; stop = () => { prevStop(); try { reader.reset(); } catch { } };
-          }
+          st.textContent = 'Hold the barcode about 6 inches away, across the red line. It reads by itself, no button needed.';
+          await zxReader().catch(() => {});
+          let misses = 0;
+          const tick = async () => {
+            if (!running) return;
+            if (video.videoWidth) {
+              const code = await decodeSource(video, video.videoWidth, video.videoHeight, { quick: true });
+              if (code && running) { navigator.vibrate?.(60); finish(code); dlg.close(); return; }
+              if (++misses === 40) st.textContent = 'Still looking… Try more light, hold steady, or move a little closer or farther. You can also take a photo or type the numbers.';
+            }
+            setTimeout(tick, 120);
+          };
+          tick();
         } catch (err) {
           st.textContent = err.name === 'NotAllowedError' ? 'Camera permission is off. Use a photo or type the numbers.' : 'Couldn\'t open the camera. Use a photo or type the numbers.';
           dlg.querySelector('.scanbox').hidden = true;
@@ -142,7 +181,7 @@ export async function scanAndAdd(target = 'cabinet', { zone = null } = {}) {
         ${p.per100g?.kcal != null ? `<p class="small" style="margin:.35rem 0 0">Per 100 g: ${Math.round(p.per100g.kcal)} cal${p.per100g.protein != null ? ` · ${Math.round(p.per100g.protein)} g protein` : ''}${p.per100g.sodium != null ? ` · ${Math.round(p.per100g.sodium)} mg sodium` : ''}</p>` : ''}
         <p class="tiny muted" style="margin:.35rem 0 0">${p.remembered ? 'Remembered from an earlier scan.' : 'Product data: USDA FoodData Central.'}</p></div>`
       : `<p>${err ? esc(err) : `Barcode ${esc(code)} isn't in the USDA database. Pick what it is and it will be remembered next time.`}</p>`}
-      <label class="field"><span>What is it, in your recipes?</span><select name="ref"><option value="">Something else (type below)</option>${items.map(i => `<option value="${i.id}" ${i.id === guess ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}</select></label>
+      <label class="field"><span>Which ingredient is this? <span class="hint">so your recipes know you have it</span></span><select name="ref"><option value="">Something else (type below)</option>${items.map(i => `<option value="${i.id}" ${i.id === guess ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}</select></label>
       <label class="field"><span>Name to show</span><input name="name" value="${esc(p ? p.name : '')}" placeholder="e.g. Black beans"></label>
       <label class="field"><span>How many?</span><input type="number" name="count" min="1" value="1" inputmode="numeric" style="max-width:6rem"></label>
     </div>`,

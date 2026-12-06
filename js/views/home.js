@@ -1,5 +1,5 @@
 import { remixFor } from '../logic.js';
-import { S, on, getRecipe, saveCabinetItem, deleteCabinetItem, ctx, saveSettings, eatPortion, tossItem } from '../state.js';
+import { S, on, getRecipe, saveCabinetItem, deleteCabinetItem, ctx, saveSettings, eatPortion, tossItem, moveMeal } from '../state.js';
 import { getSession } from '../cooking.js';
 import { esc, icon, toast, relDays, daysUntil, fmtDate, today, addDays } from '../ui.js';
 import { searchRecipes, DEFAULT_FILTERS, hasCabinet, eatSoon, mealsIn, isFav } from '../logic.js';
@@ -36,6 +36,8 @@ export async function render(main) {
       </div>
       ${staleBackup ? `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('alert')} Your recipes and cabinet live on this device. Save a backup now and then.</span><a class="btn small" href="#/data">Back up</a></div>` : ''}
       ${S.cabinet.filter(c => c.zone === 'preserved' && c.sealChecked === false && c.addedOn < today()).map(c => `<div class="callout warn row between" style="margin-bottom:1rem"><span>${icon('jar')} <b>Check the seals</b> on ${esc(c.name)}${c.portions ? ` (${c.portions} jar${c.portions > 1 ? 's' : ''})` : ''}. Press the middle of each lid: it shouldn't pop or flex.</span><span class="row" style="gap:.25rem"><button class="btn small" data-sealok="${esc(c.id)}">All sealed</button><button class="btn small ghost" data-sealbad="${esc(c.id)}">Some didn't</button></span></div>`).join('')}
+      ${(() => { const tm = addDays(today(), 1); const need = (S.mealPlan[tm] || []).filter(e => !e.eaten && e.cabinetId).map(e => ({ e, c: S.cabinet.find(x => x.id === e.cabinetId) })).filter(x => x.c && x.c.zone === 'freezer' && !S.cabinet.some(y => y.zone === 'fridge' && y.recipeId === x.c.recipeId));
+        return need.length ? `<div class="callout row between" style="margin-bottom:1rem"><span>${icon('snow')} <b>Thaw for tomorrow:</b> move ${esc(need.map(x => `${x.e.name} (${x.e.slot.toLowerCase()})`).join(', '))} to the fridge tonight.</span><button class="btn small" data-thawall="${esc(need.map(x => x.c.id).join(','))}">${icon('fridge')}<span>Move ${need.length > 1 ? 'them' : 'it'}</span></button></div>` : ''; })()}
       ${(S.mealPlan[today()] || []).length ? `<section class="card" aria-labelledby="today-h" style="margin-bottom:1rem"><div class="row between"><h2 id="today-h" style="margin:0">${icon('calendar')} Today's meals</h2><a class="btn small ghost" href="#/week">Whole week</a></div>
         <ul class="list">${S.mealPlan[today()].map(e => `<li class="row between ${e.eaten ? 'done' : ''}"><span><span class="small muted">${esc(e.slot)}</span><br><b>${esc(e.name)}</b></span>${e.eaten ? `<span class="chip ok">${icon('check')} Eaten</span>` : `<button class="btn small" data-planeat="${esc(e.id)}">${icon('bowl')}<span>Ate it</span></button>`}</li>`).join('')}</ul></section>` : ''}
       <div class="grid-2">
@@ -78,10 +80,12 @@ export async function render(main) {
       await saveCabinetItem({ name: `${c.name} (unsealed jar${n > 1 ? 's' : ''})`, ref: c.ref || null, zone: 'fridge', level: 'have', qty: n, unit: 'jar', addedOn: today(), useBy: addDays(today(), 4), note: 'Did not seal — keep cold, use soon.' });
       toast(`${n} moved to the fridge`); return;
     }
+    const th = e.target.closest('[data-thawall]');
+    if (th) { for (const id of th.dataset.thawall.split(',')) { const c = S.cabinet.find(x => x.id === id); if (c) await moveMeal(c, 'fridge', 1); } toast('Moved to the fridge to thaw'); return; }
     const pe = e.target.closest('[data-planeat]');
     if (pe) { const { markEaten } = await import('./week.js'); await markEaten(today(), pe.dataset.planeat); return; }
     const fz = e.target.closest('[data-freeze]');
-    if (fz) { const c = S.cabinet.find(x => x.id === fz.dataset.freeze); const r = c.recipeId && getRecipe(c.recipeId); const months = r?.storage?.freezerMonths || S.safety.freezerQualityMonths[r?.category || 'other'] || 3; await saveCabinetItem({ ...c, zone: 'freezer', addedOn: today(), useBy: addDays(today(), months * 30) }); toast(`Moved ${c.name} to the freezer`); return; }
+    if (fz) { const c = S.cabinet.find(x => x.id === fz.dataset.freeze); await moveMeal(c, 'freezer'); toast(`Moved ${c.name} to the freezer — its fridge clock is paused`); return; }
     const ts = e.target.closest('[data-toss]');
     if (ts) { const c = S.cabinet.find(x => x.id === ts.dataset.toss); await tossItem(c, { reason: 'past use-by' }); toast('Logged as tossed. It happens!'); return; }
     if (e.target.closest('[data-needs]')) { e.preventDefault(); const f = JSON.parse(localStorage.getItem('cb-filters') || '{}'); f.needsCheck = true; localStorage.setItem('cb-filters', JSON.stringify(f)); location.hash = '#/recipes'; }

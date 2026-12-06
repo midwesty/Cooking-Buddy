@@ -1,6 +1,6 @@
 // This week: what you'll eat each day. Fills from the fridge and freezer first,
 // tracks what got eaten, and totals calories and protein per day.
-import { S, on, getRecipe, saveMealPlan, eatPortion, logEat, saveShop, newId } from '../state.js';
+import { S, on, getRecipe, saveMealPlan, saveDayNote, eatPortion, logEat, saveShop, newId } from '../state.js';
 import { esc, icon, $, openDialog, toast, today, addDays, fmtDate, daysUntil, announce, confirmDialog } from '../ui.js';
 import { calcFor, needToBuy } from '../logic.js';
 import { counts } from '../calc.js';
@@ -48,10 +48,50 @@ export function autoFill(days, slots) {
   return filled;
 }
 
+// Month calendar: dots for planned meals, a mark for notes. Returns the picked date or null.
+function calendarDialog(fromDate) {
+  let cur = fromDate.slice(0, 7) + '-01';
+  const grid = () => {
+    const first = new Date(cur + 'T12:00:00');
+    const lead = first.getDay(); // Sunday first
+    const daysIn = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push('<td></td>');
+    for (let n = 1; n <= daysIn; n++) {
+      const d = cur.slice(0, 8) + String(n).padStart(2, '0');
+      const meals = (S.mealPlan[d] || []).length, note = S.dayNotes[d];
+      const label = `${new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}${meals ? `, ${meals} meal${meals > 1 ? 's' : ''} planned` : ''}${note ? `, note: ${note}` : ''}${d === today() ? ', today' : ''}`;
+      cells.push(`<td><button type="button" class="calday ${d === today() ? 'today' : ''} ${d < today() ? 'past' : ''}" data-day="${d}" aria-label="${esc(label)}"><span>${n}</span><span class="calmarks" aria-hidden="true">${meals ? '●'.repeat(Math.min(meals, 3)) : ''}${note ? '✎' : ''}</span></button></td>`);
+    }
+    while (cells.length % 7) cells.push('<td></td>');
+    const rows = []; for (let i = 0; i < cells.length; i += 7) rows.push(`<tr>${cells.slice(i, i + 7).join('')}</tr>`);
+    const title = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+    return `<div class="row between" style="margin-bottom:.5rem"><button type="button" class="btn small icon" data-mon="-1" aria-label="Previous month">${icon('left')}</button><b aria-live="polite">${esc(title)}</b><button type="button" class="btn small icon" data-mon="1" aria-label="Next month" style="transform:scaleX(-1)">${icon('left')}</button></div>
+      <table class="calgrid"><caption class="sr-only">${esc(title)}</caption><thead><tr>${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>
+      <p class="tiny muted" style="margin-top:.5rem">● planned meals · ✎ note</p>`;
+  };
+  return new Promise(resolve => {
+    let picked = null;
+    openDialog({
+      title: 'Jump to a date', body: `<div id="calwrap">${grid()}</div>`,
+      foot: `<button class="btn" value="cancel" formnovalidate>Close</button><button class="btn" value="today" formnovalidate>Today</button>`,
+      onOpen: dlg => {
+        dlg.addEventListener('click', ev => {
+          const m = ev.target.closest('[data-mon]');
+          if (m) { const d = new Date(cur + 'T12:00:00'); d.setMonth(d.getMonth() + +m.dataset.mon); cur = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`; dlg.querySelector('#calwrap').innerHTML = grid(); dlg.querySelector(`[data-mon="${m.dataset.mon}"]`)?.focus(); return; }
+          const b = ev.target.closest('[data-day]'); if (b) { picked = b.dataset.day; dlg.close(); }
+        });
+      }
+    }).then(res => resolve(res.value === 'today' ? today() : picked));
+  });
+}
+
 export async function markEaten(d, id) {
   const e = (S.mealPlan[d] || []).find(x => x.id === id); if (!e || e.eaten) return;
-  const cab = e.cabinetId && S.cabinet.find(c => c.id === e.cabinetId);
-  if (cab) { const snap = { ...cab }; const left = await eatPortion(cab); if (left <= 0) e.snap = snap; e.eatId = S.eats[S.eats.length - 1]?.id; toast(left > 0 ? `Enjoy! ${left} left` : `That was the last ${cab.name}`); }
+  let cab = e.cabinetId && S.cabinet.find(c => c.id === e.cabinetId);
+  // if a portion was moved to the fridge to thaw, eat that one
+  if (cab && cab.zone === 'freezer') { const thawed = S.cabinet.find(c => c.zone === 'fridge' && c.recipeId && c.recipeId === cab.recipeId && (c.portions || 0) > 0); if (thawed) cab = thawed; }
+  if (cab) { const snap = { ...cab }; e.ateFrom = cab.id; const left = await eatPortion(cab); if (left <= 0) e.snap = snap; e.eatId = S.eats[S.eats.length - 1]?.id; toast(left > 0 ? `Enjoy! ${left} left` : `That was the last ${cab.name}`); }
   else { const x = await logEat({ recipeId: e.recipeId, name: e.name, date: d, source: e.kind }); e.eatId = x.id; toast('Enjoy!'); }
   e.eaten = true; await saveMealPlan();
 }
@@ -76,7 +116,7 @@ export async function render(main) {
       <div class="row between no-print" style="margin-bottom:.5rem">
         <button class="btn small" data-shift="-7" ${start <= addDays(today(), -56) ? 'disabled' : ''}>${icon('left')}<span>Earlier</span></button>
         <span class="small"><b>${esc(fmtDate(start))} – ${esc(fmtDate(addDays(start, 6)))}</b></span>
-        <button class="btn small" data-shift="7">${start === today() ? 'Next week' : 'Later'} →</button>
+        <span class="row" style="gap:.35rem"><button class="btn small icon" data-cal aria-label="Pick a date from a calendar">${icon('calendar')}</button><button class="btn small" data-shift="7">${start === today() ? 'Next week' : 'Later'} →</button></span>
       </div>
       ${toCook.length ? `<div class="callout small stack-sm"><b>${icon('pot')} To cook this week:</b> ${toCook.map(id => esc(getRecipe(id)?.title || '')).join(', ')}<div class="row"><button class="btn small" data-tolist>${icon('cart')}<span>Add what I need to the list</span></button></div></div>` : ''}
       <div class="stack">${days().map(d => {
@@ -86,7 +126,9 @@ export async function render(main) {
         const past = d < today();
         return `<section class="card day ${d === today() ? 'today' : ''}" aria-labelledby="d-${d}">
           <div class="row between"><h2 id="d-${d}" style="margin:0">${esc(dayName(d))} <span class="small muted">${esc(fmtDate(d))}</span></h2>
+            <button class="btn small ghost" data-note="${d}" aria-label="${S.dayNotes[d] ? 'Edit' : 'Add a'} note for ${esc(dayName(d))}">${icon('note')}<span class="sr-only">Note</span></button>
             ${list.length && kcal > 0 ? `<span class="small" aria-label="Planned for the day">${known ? '' : '~'}${Math.round(kcal)} cal · ${Math.round(prot)} g protein</span>` : ''}</div>
+          ${S.dayNotes[d] ? `<p class="callout small" style="margin:.4rem 0">${icon('note')} ${esc(S.dayNotes[d])}</p>` : ''}
           <ul class="list">${slots().map(slot => {
             const e = list.find(x => x.slot === slot);
             if (!e) return `<li class="row between"><span class="muted">${esc(slot)}</span>${past ? '' : `<button class="btn small" data-pick="${d}|${esc(slot)}">${icon('plus')}<span>Add</span></button>`}</li>`;
@@ -129,6 +171,13 @@ export async function render(main) {
   main.addEventListener('click', async ev => {
     const b = ev.target.closest('button'); if (!b) return;
     const ds = b.dataset;
+    if (ds.cal != null) { const picked = await calendarDialog(start); if (picked) { start = picked; draw(); announce(`Showing ${fmtDate(start)} to ${fmtDate(addDays(start, 6))}`); } return; }
+    if (ds.note) {
+      const { promptDialog } = await import('../ui.js');
+      const v = await promptDialog(`Note for ${dayName(ds.note)}, ${fmtDate(ds.note)}`, 'Note', S.dayNotes[ds.note] || '', { hint: 'e.g. Party, 12 people — make a double batch. Leave empty to remove.' });
+      if (v === null || v === undefined) return;
+      await saveDayNote(ds.note, v); toast(v.trim() ? 'Note saved' : 'Note removed'); return;
+    }
     if (ds.shift) { start = addDays(start, +ds.shift); if (start > addDays(today(), 56)) start = addDays(today(), 56); draw(); announce(`Showing ${fmtDate(start)} to ${fmtDate(addDays(start, 6))}`); return; }
     if (ds.fill != null) {
       const n = autoFill(days().filter(d => d >= today()), slots());
@@ -143,7 +192,7 @@ export async function render(main) {
     if (ds.ate) { await markEaten(d, id); return; }
     if (ds.uneat) {
       if (e.eatId) { const { deleteEat, saveCabinetItem } = await import('../state.js'); const eat = S.eats.find(x => x.id === e.eatId); await deleteEat(e.eatId);
-        if (eat && e.cabinetId) { const cab = S.cabinet.find(c => c.id === e.cabinetId); if (cab) await saveCabinetItem({ ...cab, portions: (cab.portions || 0) + 1 }); else if (e.snap) await saveCabinetItem({ ...e.snap, portions: 1 }); } }
+        if (eat && e.cabinetId) { const cab = S.cabinet.find(c => c.id === (e.ateFrom || e.cabinetId)); if (cab) await saveCabinetItem({ ...cab, portions: (cab.portions || 0) + 1 }); else if (e.snap) await saveCabinetItem({ ...e.snap, portions: 1 }); } }
       delete e.snap;
       e.eaten = false; delete e.eatId; await saveMealPlan(); return;
     }

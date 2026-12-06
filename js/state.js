@@ -22,7 +22,7 @@ const listeners = new Set();
 export const S = {
   aisles: [], catalog: null, equipmentCatalog: [], safety: null, collection: null,
   featured: [], userRecipes: [], recipes: new Map(),
-  logs: [], cabinet: [], prices: [], people: [], kitchen: [], shopping: [], receiptDict: [], eats: [], waste: [], mealPlan: {},
+  logs: [], cabinet: [], prices: [], people: [], kitchen: [], shopping: [], receiptDict: [], eats: [], waste: [], mealPlan: {}, dayNotes: {},
   settings: { ...DEFAULT_SETTINGS },
   photoURLs: new Map()
 };
@@ -41,10 +41,10 @@ export async function load() {
   S.safety = safety;
   S.collection = rec.collection;
   S.featured = [...rec.recipes, ...(basics.recipes || [])];
-  const [userRecipes, logs, cabinet, prices, people, kitchen, shopping, dict, settings, eats, waste, mealPlan] = await Promise.all([
-    db.all('recipes'), db.all('logs'), db.all('cabinet'), db.all('prices'), db.all('people'), db.all('equipment'), db.all('shopping'), db.all('receiptDict'), db.getKV('settings'), db.all('eats'), db.all('waste'), db.getKV('mealPlan')
+  const [userRecipes, logs, cabinet, prices, people, kitchen, shopping, dict, settings, eats, waste, mealPlan, dayNotes] = await Promise.all([
+    db.all('recipes'), db.all('logs'), db.all('cabinet'), db.all('prices'), db.all('people'), db.all('equipment'), db.all('shopping'), db.all('receiptDict'), db.getKV('settings'), db.all('eats'), db.all('waste'), db.getKV('mealPlan'), db.getKV('dayNotes')
   ]);
-  Object.assign(S, { userRecipes, logs, cabinet, prices, people, kitchen, shopping, receiptDict: dict, eats, waste, mealPlan: mealPlan || {} });
+  Object.assign(S, { userRecipes, logs, cabinet, prices, people, kitchen, shopping, receiptDict: dict, eats, waste, mealPlan: mealPlan || {}, dayNotes: dayNotes || {} });
   S.settings = { ...DEFAULT_SETTINGS, ...(settings || {}), features: { ...DEFAULT_SETTINGS.features, ...((settings || {}).features || {}) } };
   rebuildRecipes();
   applySettings();
@@ -196,6 +196,80 @@ export async function saveCabinetItem(it) {
   emit('cabinet');
   return it;
 }
+// ---------- moving meals between freezer and fridge ----------
+// The fridge clock pauses while frozen and picks up where it left off after thawing.
+// USDA: fridge-thawed leftovers stay safe while thawing; use within 3–4 days after thawing.
+const THAW_DAYS = 1; // a frozen portion is treated as thawing for its first day in the fridge
+export function fridgeLimit(item) {
+  const r = item.recipeId && getRecipe(item.recipeId);
+  return r?.storage?.fridgeDays || S.safety?.fridgeLeftoverDays || 4;
+}
+export function freezerUseBy(item, from = today()) {
+  const r = item.recipeId && getRecipe(item.recipeId);
+  const months = r?.storage?.freezerMonths || S.safety?.freezerQualityMonths?.[r?.category || 'other'] || 3;
+  return addDays(from, months * 30);
+}
+const daysBetween = (a, b) => Math.max(0, Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000));
+// Days already used in the fridge before this move (only counts after thawing ended)
+function fridgeDaysUsedNow(item) {
+  if (item.zone !== 'fridge') return item.fridgeDaysUsed || 0;
+  const start = item.fridgeClockFrom || item.addedOn || today();
+  return (item.fridgeDaysUsed || 0) + (today() > start ? daysBetween(start, today()) : 0);
+}
+export function thawStatus(item) {
+  if (item.zone !== 'fridge' || !item.thawingUntil) return null;
+  return today() < item.thawingUntil ? 'thawing' : null;
+}
+export async function moveMeal(item, to, portions = null) {
+  if (to === item.zone) return item;
+  const n = portions && item.portions ? Math.min(portions, item.portions) : item.portions;
+  const used = fridgeDaysUsedNow(item);
+  const hist = [...(item.history || []), { zone: to, on: today() }];
+  let moved = { ...item, zone: to, history: hist, portions: n };
+  if (to === 'freezer') {
+    moved = { ...moved, fridgeDaysUsed: used, frozenCount: (item.frozenCount || 0) + 1, frozenOn: today(), useBy: freezerUseBy(item), thawingUntil: null, fridgeClockFrom: null };
+  } else if (to === 'fridge') {
+    const wasFrozen = item.zone === 'freezer';
+    const clockFrom = wasFrozen ? addDays(today(), THAW_DAYS) : today();
+    const left = Math.max(1, fridgeLimit(item) - used);
+    moved = { ...moved, fridgeDaysUsed: used, fridgeClockFrom: clockFrom, thawingUntil: wasFrozen ? clockFrom : null, thawedOn: wasFrozen ? today() : item.thawedOn, useBy: addDays(clockFrom, left) };
+  }
+  if (item.portions && n < item.portions) {
+    // split: the rest stays where it was
+    await saveCabinetItem({ ...item, portions: item.portions - n });
+    delete moved.id;
+  }
+  return saveCabinetItem(moved);
+}
+
+// ---------- combine duplicate lines ----------
+export function duplicateGroups() {
+  const groups = new Map();
+  for (const c of S.cabinet) {
+    const key = c.recipeId ? `m|${c.recipeId}|${c.zone}|${c.useBy || ''}|${c.frozenCount || 0}` : `i|${c.ref || c.name.toLowerCase().trim()}|${c.zone}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(c);
+  }
+  return [...groups.values()].filter(g => g.length > 1);
+}
+export async function combineDuplicates() {
+  let merged = 0;
+  for (const g of duplicateGroups()) {
+    const [keep, ...rest] = g.sort((a, b) => (a.addedOn || '').localeCompare(b.addedOn || ''));
+    const out = { ...keep };
+    if (keep.recipeId) out.portions = g.reduce((a, c) => a + (c.portions || 0), 0);
+    else {
+      const q = g.filter(c => c.qty != null); if (q.length && q.every(c => (c.unit || '') === (q[0].unit || ''))) out.qty = q.reduce((a, c) => a + c.qty, 0);
+      out.level = g.some(c => c.level === 'have') ? 'have' : g.some(c => c.level === 'low') ? 'low' : 'out';
+      const dates = g.map(c => c.useBy).filter(Boolean).sort(); if (dates.length) out.useBy = dates[0]; // keep the soonest date
+    }
+    await saveCabinetItem(out);
+    for (const c of rest) await deleteCabinetItem(c.id);
+    merged += rest.length;
+  }
+  return merged;
+}
+
 export async function deleteCabinetItem(id) { await db.del('cabinet', id); S.cabinet = S.cabinet.filter(x => x.id !== id); emit('cabinet'); }
 // Do we have this catalog item? 'have' | 'low' | null
 export function stockOf(ref) {
@@ -255,7 +329,7 @@ export async function loadStarterKitchen() {
 
 // ---------- backup ----------
 export async function exportAll({ photos = false } = {}) {
-  const out = { app: 'cooking-buddy', schema: 2, type: 'backup', exported: new Date().toISOString(), settings: S.settings, recipes: S.userRecipes, logs: S.logs, cabinet: S.cabinet, prices: S.prices, people: S.people, equipment: S.kitchen, shopping: S.shopping, receiptDict: S.receiptDict, eats: S.eats, waste: S.waste, mealPlan: S.mealPlan, barcodes: (await db.getKV('barcodes')) || {} };
+  const out = { app: 'cooking-buddy', schema: 2, type: 'backup', exported: new Date().toISOString(), settings: S.settings, recipes: S.userRecipes, logs: S.logs, cabinet: S.cabinet, prices: S.prices, people: S.people, equipment: S.kitchen, shopping: S.shopping, receiptDict: S.receiptDict, eats: S.eats, waste: S.waste, mealPlan: S.mealPlan, dayNotes: S.dayNotes, barcodes: (await db.getKV('barcodes')) || {} };
   if (photos) {
     const all = await db.all('photos');
     out.photos = await Promise.all(all.map(async p => ({ id: p.id, data: await blobToDataURL(p.blob) })));
@@ -271,6 +345,7 @@ export async function importBackup(data, { merge = true } = {}) {
   }
   if (Array.isArray(data.photos)) for (const p of data.photos) { const blob = await (await fetch(p.data)).blob(); await db.put('photos', { id: p.id, blob, type: blob.type }); }
   if (data.settings && !merge) await db.setKV('settings', data.settings);
+  if (data.dayNotes && typeof data.dayNotes === 'object') { S.dayNotes = { ...data.dayNotes, ...S.dayNotes }; await db.setKV('dayNotes', S.dayNotes); }
   if (data.barcodes) { const { importBarcodes } = await import('./barcode.js'); await importBarcodes(data.barcodes); }
   if (data.mealPlan && typeof data.mealPlan === 'object') { S.mealPlan = merge ? { ...data.mealPlan, ...S.mealPlan } : data.mealPlan; await db.setKV('mealPlan', S.mealPlan); }
   await load();
@@ -298,6 +373,7 @@ export async function tossItem(item, { portions = null, reason = '', cost = null
   emit('waste'); return w;
 }
 // ---------- meal plan: { 'YYYY-MM-DD': [{ id, slot, kind: 'cabinet'|'recipe', cabinetId, recipeId, name, eaten }] } ----------
+export async function saveDayNote(date, text) { const t = String(text || '').trim().slice(0, 200); if (t) S.dayNotes[date] = t; else delete S.dayNotes[date]; await db.setKV('dayNotes', S.dayNotes); emit('mealPlan'); }
 export async function saveMealPlan(plan = S.mealPlan) {
   // keep only the last 60 days
   const cut = addDaysISO(today(), -60);

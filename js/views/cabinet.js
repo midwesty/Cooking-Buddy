@@ -1,4 +1,4 @@
-import { S, on, feature, getRecipe, saveCabinetItem, deleteCabinetItem, saveShop, stockOf, eatPortion, tossItem, saveSettings } from '../state.js';
+import { S, on, feature, getRecipe, saveCabinetItem, deleteCabinetItem, saveShop, stockOf, eatPortion, tossItem, saveSettings, moveMeal, thawStatus, duplicateGroups, combineDuplicates } from '../state.js';
 import { esc, icon, $, openDialog, confirmDialog, toast, today, addDays, daysUntil, relDays, fmtDate, announce } from '../ui.js';
 import { searchRecipes, DEFAULT_FILTERS, TIER_LABEL, hasCabinet } from '../logic.js';
 import { resolveRef } from '../convert.js';
@@ -39,6 +39,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
       <div class="row" style="margin-bottom:1rem">
         <button class="btn small" data-scan>${icon('scan')}<span>Scan a barcode</span></button>
         <button class="btn small" data-stock>${icon('list')}<span>Stock up from a checklist</span></button>
+        ${duplicateGroups().length ? `<button class="btn small" data-dupes>${icon('copy')}<span>Combine duplicates (${duplicateGroups().reduce((a, g) => a + g.length - 1, 0)})</span></button>` : ''}
         ${low.length ? `<button class="btn small" data-lowshop>${icon('cart')}<span>Low items → shopping list (${low.length})</span></button>` : ''}
         ${zone === 'freezer' || zone === 'leftovers' || zone === 'all' ? `<button class="btn small" data-addmeal>${icon('bowl')}<span>Add a meal / leftovers</span></button>` : ''}
         ${zone === 'preserved' || zone === 'all' ? `<button class="btn small" data-addjar>${icon('jar')}<span>Add something I preserved</span></button>` : ''}
@@ -58,8 +59,9 @@ export async function render(main, [zone], query = new URLSearchParams()) {
     const r = c.recipeId ? getRecipe(c.recipeId) : null;
     return `<div class="citem"><div class="name"><b>${r ? `<a href="#/recipe/${encodeURIComponent(r.id)}">${esc(c.name || r.title)}</a>` : esc(c.name)}</b>
       <small>${esc(zoneName(c.zone))}${c.portionSize ? ' · ' + esc(c.portionSize) + ' each' : ''} · added ${fmtDate(c.addedOn)}${c.useBy ? ` · ${c.zone === 'freezer' ? 'best' : 'use'} ${relDays(c.useBy)}` : ''}</small>
-      ${d != null && d < 0 && c.zone !== 'freezer' ? `<span class="chip danger">past use-by — when in doubt, throw it out</span>` : d != null && d <= 1 && c.zone !== 'freezer' ? `<span class="chip warn">eat soon</span>` : ''}</div>
+      ${thawStatus(c) === 'thawing' ? `<span class="chip info">${icon('snow')} thawing — ready ${relDays(c.thawingUntil)}</span>` : d != null && d < 0 && c.zone !== 'freezer' ? `<span class="chip danger">past use-by — when in doubt, throw it out</span>` : d != null && d <= 1 && c.zone !== 'freezer' ? `<span class="chip warn">eat soon</span>` : ''}${c.frozenCount ? ` <span class="chip">${c.frozenCount > 1 ? `frozen ${c.frozenCount}×` : 'frozen once'}${c.thawedOn && c.zone === 'fridge' ? ` · thawed ${esc(fmtDate(c.thawedOn))}` : ''}</span>` : ''}</div>
       <div class="qtybtns" role="group" aria-label="Portions of ${esc(c.name)}"><button class="btn small icon" data-dec="${esc(c.id)}" aria-label="Ate one ${esc(c.name)}" title="Ate one">${icon('minus')}</button><output aria-live="polite">${c.portions ?? '—'}</output><button class="btn small icon" data-inc="${esc(c.id)}" aria-label="One more">${icon('plus')}</button></div>
+      ${c.zone === 'freezer' || c.zone === 'fridge' ? `<button class="btn small ghost" data-move="${esc(c.id)}" aria-label="Move ${esc(c.name)} to the ${c.zone === 'freezer' ? 'fridge' : 'freezer'}">${icon(c.zone === 'freezer' ? 'fridge' : 'snow')}<span>${c.zone === 'freezer' ? 'To fridge' : 'Freeze'}</span></button>` : ''}
       <button class="btn small ghost icon" data-edit="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button></div>`;
   };
   const itemRow = (c, precise) => {
@@ -99,6 +101,12 @@ export async function render(main, [zone], query = new URLSearchParams()) {
     if (!b) return;
     const ds = b.dataset;
     if (ds.level) { const c = S.cabinet.find(x => x.id === ds.id); await saveCabinetItem({ ...c, level: ds.level }); announce(`${c.name}: ${ds.level}`); return; }
+    if (ds.move) { await moveDialog(S.cabinet.find(x => x.id === ds.move)); return; }
+    if (ds.dupes != null) {
+      const groups = duplicateGroups();
+      if (!(await confirmDialog('Combine duplicates?', `${groups.map(g => `${g[0].name} (${g.length} lines)`).slice(0, 8).join(', ')}${groups.length > 8 ? '…' : ''} will each become one line. Amounts and portions are added together, and the soonest use-by date is kept.`, { ok: 'Combine' }))) return;
+      const n = await combineDuplicates(); toast(`Combined ${n} duplicate line${n === 1 ? '' : 's'}`); return;
+    }
     if (ds.scan != null) { const { scanAndAdd } = await import('../barcode.js'); await scanAndAdd('cabinet', { zone }); return; }
     if (ds.inc) { const c = S.cabinet.find(x => x.id === ds.inc); await saveCabinetItem({ ...c, portions: (c.portions || 0) + 1 }); return; }
     if (ds.dec) { const c = S.cabinet.find(x => x.id === ds.dec); const left = await eatPortion(c); toast(left <= 0 ? `That was the last ${c.name}` : `Enjoy! ${left} left`); return; }
@@ -137,6 +145,28 @@ function scrapCard() {
     ${bag.veg ? `<div class="meter" role="meter" aria-label="Scrap bag fullness" aria-valuemin="0" aria-valuemax="8" aria-valuenow="${Math.min(8, bag.veg)}"><i style="width:${Math.min(100, bag.veg / 8 * 100)}%"></i></div>` : ''}
     <div class="row" style="margin-top:.5rem"><button class="btn small" data-scrap="veg">${icon('plus')}<span>Handful of scraps</span></button><button class="btn small" data-scrap="bones">${icon('plus')}<span>Bones</span></button>
     ${bag.veg || bag.bones ? `<a class="btn small ${full ? 'primary' : ''}" href="#/recipe/scrap-bag-stock">${icon('pot')}<span>Make stock</span></a><button class="btn small ghost" data-scrap="empty">Empty</button>` : ''}</div></section>`;
+}
+
+async function moveDialog(c) {
+  if (!c) return;
+  const to = c.zone === 'freezer' ? 'fridge' : 'freezer';
+  const many = (c.portions || 0) > 1;
+  const res = await openDialog({
+    title: to === 'fridge' ? `Thaw ${c.name}` : `Freeze ${c.name}`,
+    body: `<div class="stack-sm">
+      ${many ? `<label class="field"><span>How many portions?</span><input type="number" name="n" min="1" max="${c.portions}" value="${to === 'fridge' ? 1 : c.portions}" inputmode="numeric" style="max-width:6rem"></label>` : ''}
+      <p class="small">${to === 'fridge'
+        ? `It counts as thawing for its first day in the fridge. After that, the fridge clock picks up where it left off${c.fridgeDaysUsed ? ` (it already had ${c.fridgeDaysUsed} day${c.fridgeDaysUsed > 1 ? 's' : ''} in the fridge before freezing)` : ''}.`
+        : `Freezing pauses the fridge clock. ${c.frozenCount ? 'This has been frozen before, so quality drops a little more each time. ' : ''}Best quality for a few months.`}</p>
+      ${to === 'freezer' && c.thawedOn && c.zone === 'fridge' ? '<p class="tiny muted">USDA: food thawed in the fridge can be refrozen within its 3–4 days.</p>' : ''}
+    </div>`,
+    foot: `<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">${to === 'fridge' ? 'Move to fridge' : 'Move to freezer'}</button>`
+  });
+  if (res.value !== 'ok') return;
+  const n = many ? Math.max(1, Math.min(c.portions, parseInt(res.form.elements.n.value) || 1)) : null;
+  const m = await moveMeal(c, to, n);
+  toast(to === 'fridge' ? `Thawing in the fridge — use by ${fmtDate(m.useBy)}` : 'Moved to the freezer');
+  announce(to === 'fridge' ? 'Moved to fridge' : 'Moved to freezer');
 }
 
 async function editItem(c) {

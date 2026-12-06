@@ -77,6 +77,7 @@ export function convertIngredient(i, idx, n) {
     }
     out.confidence = out.qty == null ? 'unknown' : 'approx';
   } else if (APPROX.test(prep)) out.confidence = 'approx';
+  if (i.measured === false && out.qty != null && out.confidence === 'confirmed') out.confidence = 'approx';
   if (MAYBE.test(prep)) { out.maybe = /not confirmed|unconfirmed|held off|not (?:sure|certain) (?:if|whether)/i.test(prep); if (out.confidence === 'confirmed') out.confidence = 'approx'; }
   // keep prep words, move uncertainty talk to note
   if (APPROX.test(prep) || MAYBE.test(prep) || /\d/.test(prep)) out.note = prep; else out.prep = prep;
@@ -105,7 +106,7 @@ export function convertV1Recipe(r, idx) {
     times: { prepMin: r.times?.prepMin ?? null, cookMin: r.times?.cookMin ?? null, totalMin: r.times?.totalMin ?? null },
     gooMeter: clamp(r.gooMeter, 1, 5, 3),
     heat: clamp(r.heat, 0, 5, 0),
-    tableHeat: [],
+    tableHeat: Array.isArray(r.tableHeat) ? r.tableHeat : [],
     flavorTags: r.flavorTags || [],
     dietTags: r.dietTags || [],
     ingredients,
@@ -116,7 +117,8 @@ export function convertV1Recipe(r, idx) {
     remixes: r.remixes || [],
     variations: (r.variations || []).map(v => ({ name: v.name, change: v.change, tested: false })),
     versions: (r.versions || []).map(v => ({ label: v.label, change: v.change, why: v.why || '' })),
-    estimates: { costTotal: r.cost?.total ?? null, costNote: r.cost?.priceNotes || '', note: '' },
+    estimates: { costTotal: r.cost?.total ?? null, costNote: r.cost?.priceNotes || '', note: '', ...(r.kcalPerServing ? { kcalPerServing: { min: r.kcalPerServing.min ?? r.kcalPerServing, max: r.kcalPerServing.max ?? r.kcalPerServing.min ?? r.kcalPerServing } } : {}) },
+    ...(r.microwaveWatts ? { microwaveWatts: Number(r.microwaveWatts) || null } : {}),
     history: [],
     notes: r.notes || '',
     unknowns: r.unknowns || [],
