@@ -195,6 +195,7 @@ function paint(main, r) {
       </div>
       <div class="stack-sm">
         <div class="row">${statusChip(r)}${fav ? `<span class="chip accent">${icon('heart')} Favorite</span>` : ''}${r.edited ? `<span class="chip info">Edited</span>` : ''}<span class="chip">${esc(label(CATEGORIES, r.category))}</span><span class="chip">${esc(label(METHODS, r.method))}</span></div>
+        ${r.draft ? `<div class="callout row between no-print"><span>${icon('leaf')} A Wing It meal. It isn't in your recipes yet.</span><button class="btn small primary" data-act="keepwing">${icon('check')}<span>Save as a recipe</span></button></div>` : ''}
         <h1>${esc(r.title)}</h1>
         ${r.tagline ? `<p class="label" style="font-size:1.05rem">${esc(r.tagline)}</p>` : ''}
         ${r.description ? `<p>${esc(r.description)}</p>` : ''}
@@ -336,6 +337,14 @@ function wire(main) {
     if (t.dataset.editlog) { logDialog(r, S.logs.find(l => l.id === t.dataset.editlog)); return; }
     const act = t.dataset.act;
     if (act === 'aifill') { await aiFill(r); return; }
+    if (act === 'keepwing') {
+      const { promptDialog } = await import('../ui.js');
+      const t = await promptDialog('Save as a recipe', 'Name it', r.title);
+      if (t == null) return;
+      const { saveRecipe } = await import('../state.js');
+      await saveRecipe({ ...r, draft: false, status: 'testing', title: String(t).trim() || r.title });
+      toast('Saved to your recipes'); return;
+    }
     if (act === 'lighter') {
       const picks = [...main.querySelectorAll('#lighter input[name="idea"]:checked')].map(x => +x.value);
       const ideas = lighterIdeas(r, calcFor(r));

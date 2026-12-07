@@ -621,3 +621,16 @@ ol.chat { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-dire
 .chip-radio input:checked + span { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .chip-radio input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 600px) { .citem.meal .name { flex-basis: 100%; } }
+
+/* Wing It */
+.home-picks { gap: .5rem; }
+.wi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .25rem .75rem; margin: .25rem 0; }
+.wi-pick { min-height: 44px; align-items: center; }
+.wi-fit > summary { cursor: pointer; list-style-position: inside; }
+.wi-sum { display: flex; flex-direction: column; gap: .15rem; flex: 1; min-width: 0; }
+.wi-sum b { font-size: 1.05rem; }
+.wi-steps { padding-left: 1.4rem; margin: .25rem 0; }
+.wi-steps li { margin: .35rem 0; line-height: 1.45; }
+.cab-select .citem { cursor: pointer; }
+.cab-select .citem.sel { outline: 3px solid var(--accent, currentColor); outline-offset: -3px; }
+.selbar { position: sticky; bottom: calc(var(--tabbar-h, 64px) + .5rem); z-index: 5; }

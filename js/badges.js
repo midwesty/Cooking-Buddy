@@ -26,8 +26,8 @@ const userLogs = () => S.logs.filter(l => !l.seed);
 function weekStart(d) { const k = (new Date(d + 'T12:00:00').getDay() + 6) % 7; return addDays(d, -k); } // Monday, local dates
 export function metrics() {
   const logs = userLogs();
-  const user = S.userRecipes;
-  const recipeOf = id => S.recipes.get(id);
+  const user = S.userRecipes.filter(r => !r.deleted && !r.draft);
+  const recipeOf = id => S.recipes.get(id) || S.drafts?.get(id);
   const byDay = {}; for (const l of logs) (byDay[l.date] ||= new Set()).add(l.recipeId);
   const byWeek = {}; for (const e of S.eats) { const w = weekStart(e.date); byWeek[w] = (byWeek[w] || 0) + (e.portions || 1); }
   // planned weeks: runs of 7 days in a row with something planned

@@ -43,7 +43,7 @@ How to help:
 About their kitchen:
 ${kitchenContext()}`;
 
-export async function render(main) {
+export async function render(main, params, query) {
   setTopActions('');
   if (!hasAI()) {
     main.innerHTML = `<h1>Create a recipe with AI</h1><p>This needs your own AI key. Add one in <a href="#/settings#ai">Settings → AI reading</a>.</p>`;
@@ -71,6 +71,9 @@ export async function render(main) {
   };
   const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
   draw();
+  // from Wing It: start the message for them (nothing is sent until they tap Send)
+  const withItems = query?.get?.('with');
+  if (withItems && $('#ai-in', main)) { const box = $('#ai-in', main); box.value = `I want to cook with ${withItems.slice(0, 300)}. Give me something a little creative.`; box.focus(); }
 
   async function send(text) {
     if (!text.trim() || busy) return;

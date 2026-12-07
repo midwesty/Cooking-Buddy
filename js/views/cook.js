@@ -402,7 +402,9 @@ async function wrapUp(main) {
   const pots = myPots();
   const servingFlOz = r.servingSize && normUnit(r.servingSize.unit) === 'fl oz' ? r.servingSize.qty : (S.settings.servingFlOz || 15);
   const estServ = c.servings ? Math.round((c.servings.min + c.servings.max) / 2) : '';
-  const matchedCab = (r.ingredients || []).filter(i => !d.skipped[i.id] && i.ref && i.ref !== 'water').map(i => ({ i, items: S.cabinet.filter(x => x.ref === i.ref && !x.recipeId && x.level !== 'out') })).filter(x => x.items.length);
+  // Wing It: amounts weren't known up front, so ask how much of each pick went in
+  const wingIngs = (r.ingredients || []).filter(i => i.wingPick && !d.skipped[i.id] && i.qty == null);
+  const matchedCab = (r.ingredients || []).filter(i => !d.skipped[i.id] && i.ref && i.ref !== 'water' && !i.wingPick).map(i => ({ i, items: S.cabinet.filter(x => x.ref === i.ref && !x.recipeId && x.level !== 'out') })).filter(x => x.items.length);
   const changes = d.changes.filter(x => ['amount', 'skip', 'sub', 'add', 'used'].includes(x.kind));
   const yieldPrompt = S.settings.detail !== 'easy';
   const people = S.people;
@@ -428,6 +430,15 @@ async function wrapUp(main) {
         ${r.storage?.freezable === false ? '<p class="small muted">This one doesn\'t freeze well.</p>' : ''}
         <p class="tiny muted">${esc(S.safety.rules[0].text)} ${esc(S.safety.rules[1].text)}</p>
       </fieldset>
+      ${wingIngs.length ? `<fieldset class="stack-sm"><legend>How much did you use?</legend>
+        <p class="small muted" style="margin:0">This fills in the recipe's calories and updates your cabinet. Skip any you're not sure about.</p>
+        ${wingIngs.map(i => { const it = S.cabinet.find(x => x.id === i.wingPick); return `<div class="stack-sm wi-used" role="group" aria-label="How much ${esc(i.name)}"><b>${esc(i.name)}</b>${it?.qty != null ? ` <span class="small muted">you had ${fmtNum(it.qty)} ${esc(it.unit || '')}</span>` : ''}
+          <div class="row" style="gap:.25rem">${[['some', 'Some of it'], ['half', 'About half'], ['all', 'All of it']].map(([v, l]) => `<label class="chip-radio"><input type="radio" name="used-${esc(i.id)}" value="${v}"><span>${l}</span></label>`).join('')}</div>
+          <div class="row" style="gap:.5rem"><label class="field" style="flex:1;min-width:7rem"><span class="small">Amount <span class="hint">optional</span></span><input type="number" inputmode="decimal" step="any" min="0" name="amt-${esc(i.id)}"></label>
+          <label class="field" style="flex:1;min-width:7rem"><span class="small">Unit</span><select name="unit-${esc(i.id)}">${['', 'whole', 'oz', 'lb', 'cup', 'tbsp', 'tsp', 'g', 'can', 'package'].map(u => `<option value="${u}" ${(it?.unit || '') === u ? 'selected' : ''}>${u || '—'}</option>`).join('')}</select></label></div></div>`; }).join('')}
+      </fieldset>` : ''}
+      ${r.draft ? `<fieldset class="stack-sm"><legend>Keep it?</legend><label class="check"><input type="checkbox" name="wingsave"><span>Save this as a recipe</span></label>
+        <label class="field"><span>Name</span><input name="wingtitle" value="${esc(r.title)}"></label></fieldset>` : ''}
       ${matchedCab.length ? `<fieldset class="stack-sm"><legend>Update your cabinet</legend>${matchedCab.map(({ i, items }) => `<div class="row between"><span>${esc(i.name)}</span><select name="cab-${esc(items[0].id)}" style="width:auto"><option value="keep">still have plenty</option><option value="low">running low</option><option value="out">used it up</option></select></div>`).join('')}</fieldset>` : ''}
       <fieldset class="stack-sm"><legend>How was it?</legend>
         <div id="wr-ratings" class="stack-sm">${ratingRow(people, 0)}</div>
@@ -503,6 +514,7 @@ async function wrapUp(main) {
     if (apply === 'new') { const { copyRecipe } = await import('../state.js'); const copy = await copyRecipe(r.id, `${r.title} (new version)`); Object.assign(upd, { id: copy.id, title: copy.title, source: 'user', parentId: r.id }); }
     target = await saveRecipe(upd);
   }
+  if (wingIngs.length || fd.get('wingsave')) target = await applyWingIt(target, wingIngs, fd);
   log.recipeId = target.id;
   await saveLog(log);
   // portions
@@ -528,6 +540,25 @@ async function wrapUp(main) {
     if (await confirmDialog(`Add ${gearLabel(t).toLowerCase()} to your kitchen?`, `You just cooked with one. Adding it means Make it now and Lift the Lid can count on it.`, { ok: 'Add it', cancel: 'Not mine' })) await setGear(t, 'have');
   }, 900);
   go(session && session.recipes.length ? '/cook' : '/recipe/' + encodeURIComponent(target.id));
+}
+// Wing It wrap-up: fill in amounts (for calories), update the cabinet, maybe keep it as a recipe.
+async function applyWingIt(r, wingIngs, fd) {
+  const upd = structuredClone(r);
+  for (const ing of wingIngs) {
+    const used = fd.get('used-' + ing.id), amt = parseFloat(fd.get('amt-' + ing.id)), unit = fd.get('unit-' + ing.id) || '';
+    const it = S.cabinet.find(x => x.id === ing.wingPick);
+    const u = upd.ingredients.find(x => x.id === ing.id);
+    const sameUnit = it?.qty != null && (it.unit || '') === unit;
+    if (amt > 0) Object.assign(u, { qty: amt, unit, confidence: 'confirmed' });
+    else if (it?.qty != null && (used === 'all' || used === 'half')) Object.assign(u, { qty: used === 'all' ? it.qty : Math.round(it.qty / 2 * 100) / 100, unit: it.unit || '', confidence: 'approx' });
+    if (!it) continue;
+    // cabinet: all of it → out; about half → low; an exact amount comes off what you had
+    if (used === 'all') await saveCabinetItem({ ...it, level: 'out', ...(it.qty != null ? { qty: 0 } : {}) });
+    else if (amt > 0 && sameUnit) { const left = Math.round((it.qty - amt) * 100) / 100; await saveCabinetItem({ ...it, qty: Math.max(0, left), level: left <= 0 ? 'out' : used === 'half' ? 'low' : (it.level || 'have') }); }
+    else if (used === 'half') await saveCabinetItem({ ...it, level: 'low', ...(it.qty != null ? { qty: Math.round(it.qty / 2 * 100) / 100 } : {}) });
+  }
+  if (fd.get('wingsave')) Object.assign(upd, { draft: false, status: 'testing', title: String(fd.get('wingtitle') || '').trim() || upd.title });
+  return saveRecipe(upd);
 }
 // gear this recipe needs that we haven't learned about yet
 const askedThisCook = new Set();

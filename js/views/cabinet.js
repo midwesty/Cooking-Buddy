@@ -13,6 +13,7 @@ const zoneName = z => (ZONES.find(x => x[0] === z) || [z, z])[1];
 
 export async function render(main, [zone], query = new URLSearchParams()) {
   zone = zone || 'all';
+  let selecting = null; // Wing It select mode: a Set of picked cabinet ids
   setTopActions(`<button class="btn primary small" data-add>${icon('plus')}<span>Add</span></button>`);
   const draw = () => {
     const precise = S.settings.detail === 'precise';
@@ -40,6 +41,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
       <div class="row" style="margin-bottom:1rem">
         <button class="btn small" data-scan>${icon('scan')}<span>Scan a barcode</span></button>
         <button class="btn small" data-stock>${icon('list')}<span>Stock up from a checklist</span></button>
+        ${stock.some(c => c.ref && c.level !== 'out') ? `<button class="btn small" data-selmode aria-pressed="${!!selecting}">${icon('leaf')}<span>${selecting ? 'Done picking' : 'Pick some to cook with'}</span></button>` : ''}
         ${duplicateGroups().length ? `<button class="btn small" data-dupes>${icon('copy')}<span>Combine duplicates (${duplicateGroups().reduce((a, g) => a + g.length - 1, 0)})</span></button>` : ''}
         ${low.length ? `<button class="btn small" data-lowshop>${icon('cart')}<span>Low items → shopping list (${low.length})</span></button>` : ''}
         ${zone === 'freezer' || zone === 'leftovers' || zone === 'all' ? `<button class="btn small" data-addmeal>${icon('bowl')}<span>Add a meal / leftovers</span></button>` : ''}
@@ -53,6 +55,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
       ${meals.length ? `<section class="card" style="margin-top:1rem" aria-labelledby="meals-h"><h2 id="meals-h">${icon('bowl')} Ready-made meals</h2>
         ${meals.sort((a, b) => (a.useBy || 'z').localeCompare(b.useBy || 'z')).map(c => mealRow(c)).join('')}</section>` : ''}
       ${stock.length ? aisles().filter(a => byAisle[a]).map(a => `<section class="card" style="margin-top:1rem" aria-labelledby="a-${a.replace(/\W/g, '')}"><h2 id="a-${a.replace(/\W/g, '')}" style="text-transform:capitalize">${esc(a)}</h2>${byAisle[a].sort((x, y) => x.name.localeCompare(y.name)).map(c => itemRow(c, precise)).join('')}</section>`).join('') : ''}
+      ${selecting ? `<div class="callout selbar row between" role="region" aria-label="Wing It picks"><span aria-live="polite"><b>${selecting.size}</b> picked</span><span class="row" style="gap:.25rem"><button class="btn small ghost" data-selcancel>Cancel</button><button class="btn small primary" data-selgo ${selecting.size ? '' : 'disabled'}>${icon('leaf')}<span>Wing it with these</span></button></span></div>` : ''}
       ${!items.length ? emptyState('cabinet', zone === 'all' ? 'Your cabinet is empty' : `Nothing in the ${zoneName(zone).toLowerCase()}`, 'Quick-add items above, or stock up from a checklist of common ingredients.') : ''}`;
   };
   const mealRow = c => {
@@ -68,7 +71,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
   const itemRow = (c, precise) => {
     const d = daysUntil(c.useBy);
     const lvl = c.level || 'have';
-    return `<div class="citem"><div class="name"><b>${esc(c.name)}${c.cooked ? ' <span class="chip info" style="font-size:.72rem">cooked</span>' : ''}</b><small>${zone === 'all' ? esc(zoneName(c.zone)) : ''}${c.qty != null ? `${zone === 'all' ? ' · ' : ''}${fmtNum(c.qty)} ${esc(c.unit && c.unit !== 'whole' ? c.unit : '')}` : ''}${c.useBy ? ` · use ${relDays(c.useBy)}` : ''}${c.note ? ' · ' + esc(c.note) : ''}</small>${d != null && d < 0 ? ' <span class="chip danger">expired</span>' : ''}${c.sealChecked === false ? ' <span class="chip warn">check seals</span>' : ''}${c.jarSize ? ` <span class="small muted">${esc(c.jarSize)}</span>` : ''}</div>
+    return `<div class="citem">${selecting && c.ref && lvl !== 'out' ? `<label class="check" style="min-height:44px"><input type="checkbox" data-sel="${esc(c.id)}" ${selecting.has(c.id) ? 'checked' : ''}><span class="sr-only">Pick ${esc(c.name)}</span></label>` : ''}<div class="name"><b>${esc(c.name)}${c.cooked ? ' <span class="chip info" style="font-size:.72rem">cooked</span>' : ''}</b><small>${zone === 'all' ? esc(zoneName(c.zone)) : ''}${c.qty != null ? `${zone === 'all' ? ' · ' : ''}${fmtNum(c.qty)} ${esc(c.unit && c.unit !== 'whole' ? c.unit : '')}` : ''}${c.useBy ? ` · use ${relDays(c.useBy)}` : ''}${c.note ? ' · ' + esc(c.note) : ''}</small>${d != null && d < 0 ? ' <span class="chip danger">expired</span>' : ''}${c.sealChecked === false ? ' <span class="chip warn">check seals</span>' : ''}${c.jarSize ? ` <span class="small muted">${esc(c.jarSize)}</span>` : ''}</div>
       ${`<div class="level" role="group" aria-label="How much ${esc(c.name)}">${['have', 'low', 'out'].map(l => `<button class="${l}" aria-pressed="${lvl === l}" data-level="${l}" data-id="${esc(c.id)}">${l === 'have' ? 'Have' : l === 'low' ? 'Low' : 'Out'}</button>`).join('')}</div>`}
       ${c.ref && [...S.recipes.values()].some(r => (r.ingredients || []).some(x => x.ref === c.ref)) ? `<a class="btn small ghost icon" href="#/recipes?uses=${encodeURIComponent(c.ref)}" aria-label="Recipes that use ${esc(c.name)}" title="Recipes with this">${icon('book')}</a>` : ''}<button class="btn small ghost icon" data-edit="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button></div>`;
   };
@@ -97,10 +100,18 @@ export async function render(main, [zone], query = new URLSearchParams()) {
     inp.value = ''; $('#qa', main).focus();
   };
   main.addEventListener('submit', e => { if (e.target.id === 'quick') onQuick(e); });
+  main.addEventListener('change', e => {
+    const cb = e.target.closest('[data-sel]'); if (!cb || !selecting) return;
+    cb.checked ? selecting.add(cb.dataset.sel) : selecting.delete(cb.dataset.sel);
+    const bar = main.querySelector('.selbar'); if (bar) { bar.querySelector('b').textContent = selecting.size; bar.querySelector('[data-selgo]').disabled = !selecting.size; }
+  });
   main.addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
     const ds = b.dataset;
+    if (ds.selmode != null) { selecting = selecting ? null : new Set(); draw(); announce(selecting ? 'Pick the things you want to cook with' : 'Done picking'); return; }
+    if (ds.selcancel != null) { selecting = null; draw(); return; }
+    if (ds.selgo != null) { go('/wingit?items=' + [...selecting].join(',')); return; }
     if (ds.level) { const c = S.cabinet.find(x => x.id === ds.id); await saveCabinetItem({ ...c, level: ds.level }); announce(`${c.name}: ${ds.level}`); return; }
     if (ds.move) { await moveDialog(S.cabinet.find(x => x.id === ds.move)); return; }
     if (ds.dupes != null) {

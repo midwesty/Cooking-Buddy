@@ -56,8 +56,9 @@ export async function load() {
 export function rebuildRecipes() {
   const m = new Map();
   for (const r of S.featured) m.set(r.id, r);
-  for (const r of S.userRecipes) if (!r.deleted) m.set(r.id, r); else m.delete(r.id);
-  S.recipes = m;
+  const drafts = new Map(); // Wing It meals not saved as recipes: cookable and loggable, but kept out of lists
+  for (const r of S.userRecipes) if (r.deleted) m.delete(r.id); else if (r.draft) { drafts.set(r.id, r); m.delete(r.id); } else m.set(r.id, r);
+  S.recipes = m; S.drafts = drafts;
 }
 
 // ---------- settings ----------
@@ -99,7 +100,7 @@ export function brandFor(ref) {
 
 // ---------- recipes ----------
 export const allRecipes = () => [...S.recipes.values()];
-export const getRecipe = id => S.recipes.get(id);
+export const getRecipe = id => S.recipes.get(id) || S.drafts?.get(id);
 export const isFeatured = id => S.featured.some(r => r.id === id);
 export const originalOf = id => S.featured.find(r => r.id === id);
 

@@ -8,6 +8,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 - **Recipes**: the featured collection, *Mat's Kitchen*, plus your own recipes and edits. Search by words or nutrition ("high protein under 300"). Filter by Goo-Meter, heat, cost, allergens and an avoid list.
 - **Cook mode**: one dashboard for several dishes at once, with as many timers as you need. Check ingredients off as you go, record what you actually used, swap ingredients and add notes. When you finish, it logs yield, ratings and photos, and puts portions in the freezer.
 - **Cabinet**: pantry, fridge, freezer, preserved and leftovers. Shows what you can make now or with one or two more items, which meals to eat first, and lets you eat down the freezer.
+- **Wing It**: pick a few things you have. See your recipes that use all (then most) of them, or wing it with one of 18 cooking formulas (soup, chowder, stew, chili, curry, pan sauce, creamy skillet, stir-fry, fried rice, hash, pasta toss, baked pasta, grain bowl, scramble, frittata, quesadillas, sheet-pan roast, big salad). The steps fill in your ingredients, add USDA safe-temperature checks for meat, and run in cook mode. At the end it asks how much you used, so calories and your cabinet catch up, and you can keep it as a recipe.
 - **Numbers**: nutrition calculated from the ingredients, cost per serving from your own price book, and yield measured with a ruler against your pot.
 - **Batch Day**: plan several recipes together. It assigns pots, finds shared ingredients, counts containers and freezer space, and builds one shopping list.
 - **Receipts**: paste a receipt or take a photo of it (read on your device). It learns each store's abbreviations.
@@ -24,6 +25,7 @@ A browser-native cookbook, pantry and freezer tracker for big-batch, budget-frie
 ## Data
 - `data/recipes.json`: the featured collection (schema 2)
 - `data/preserving.json`: tested canning processes, each with its NCHFP source link
+- `data/wingit.json`: Wing It formulas and the USDA safe minimum internal temperatures they check against
 - `data/basics.json`: Mess Kit basics (starter recipes like Scrap-Bag Stock)
 - `data/ingredients/`: the ingredient catalog, one file per aisle (517 items). Each item has nutrition per 100 g, densities, starter prices, aliases, swaps, allergens, how long it keeps, and its form family (e.g. garlic cloves, jarred garlic and garlic powder, with conversions)
 - `data/equipment.json`: the equipment catalog
