@@ -44,8 +44,11 @@ export function formAmountText(ing, toRef, scale = 1) {
 export function haveFor(ing) {
   if (!ing.ref) return { kind: null };
   if (ing.ref === 'water') return { kind: 'have', status: 'have' };
-  const st = stockOf(ing.ref);
+  const wantsCooked = wantsCookedIng(ing);
+  const st = stockOf(ing.ref, { cooked: wantsCooked });
   if (st) return { kind: 'have', status: st };
+  // the recipe wants it dry, you have it cooked: fine for pasta, rice and grains (skip cooking it), never for meat
+  if (!wantsCooked && S.cookedYields?.[ing.ref]) { const cs = stockOf(ing.ref, { cooked: true }); if (cs) return { kind: 'cooked', status: cs, item: S.catalog.byId.get(ing.ref), amount: cookedAmountText(ing) }; }
   if (!ing.exactForm) {
     for (const sib of formSiblings(ing.ref)) { const s2 = stockOf(sib.id); if (s2) return { kind: 'form', status: s2, item: sib, amount: formAmountText(ing, sib.id), how: sib.form.how || '' }; }
   }
@@ -57,11 +60,30 @@ export function haveFor(ing) {
   return { kind: null };
 }
 export const isSpice = item => item?.category === 'spices & seasonings';
+// Does the recipe want this ingredient already cooked? "2 cups cooked rice", "leftover chicken" → yes.
+// "penne, dry, cooked in broth" → no: there the recipe does the cooking.
+export function wantsCookedIng(ing) {
+  const name = String(ing.name || ''), prep = String(ing.prep || '');
+  if (/\b(dry|dried|uncooked|raw)\b/i.test(`${name} ${prep}`)) return false;
+  return /^\s*(cooked|leftover|precooked|already cooked)\b/i.test(name) || /(^|[,;]\s*)(cooked|leftover|precooked|already cooked)\b(?!\s+(in|with|until|for)\b)/i.test(prep);
+}
+// "8 oz penne" → "about 4 cups cooked", using sourced dry-to-cooked yields (data/cooked.json)
+export function cookedAmountText(ing, scale = 1) {
+  const y = S.cookedYields?.[ing.ref]; if (!y || ing.qty == null) return '';
+  const q = (ing.qtyMax ?? ing.qty) * scale, u = String(ing.unit || '').toLowerCase();
+  let cups = null;
+  if (y.cupsPerOz && (u === 'oz' || u === 'ounce' || u === 'ounces')) cups = q * y.cupsPerOz;
+  else if (y.cupsPerOz && (u === 'lb' || u === 'pound' || u === 'pounds')) cups = q * 16 * y.cupsPerOz;
+  else if (y.cupsPerCup && (u === 'cup' || u === 'cups')) cups = q * y.cupsPerCup;
+  if (cups == null) return '';
+  const r = Math.round(cups * 4) / 4;
+  return `about ${fmtNum(r)} cup${r === 1 ? '' : 's'} cooked`;
+}
 
 // ---------- what can I make ----------
 const MINOR_GROUPS = new Set(['spice', 'finish', 'topping']);
 export function makeability(r) {
-  const missing = [], minorMissing = [], subs = [], forms = [], low = [], ahead = [];
+  const missing = [], minorMissing = [], subs = [], forms = [], low = [], ahead = [], cooked = [];
   for (const ing of r.ingredients || []) {
     if (ing.optional || ing.maybe || !ing.ref || ing.ref === 'water') continue;
     const h = haveFor(ing);
@@ -70,6 +92,7 @@ export function makeability(r) {
     if (h.kind === 'form' && h.item?.form?.prep === 'soak') { ahead.push({ ing, item: h.item, amount: h.amount, how: h.how }); continue; }
     if (h.kind === 'form') { forms.push({ ing, item: h.item, amount: h.amount, how: h.how }); continue; }
     if (h.kind === 'swap') { subs.push({ ing, sub: h.item }); continue; }
+    if (h.kind === 'cooked') { cooked.push({ ing, item: h.item, amount: h.amount }); continue; }
     const item = S.catalog.byId.get(ing.ref);
     const minor = MINOR_GROUPS.has(ing.group) || isSpice(item);
     (minor ? minorMissing : missing).push(ing);
@@ -78,8 +101,8 @@ export function makeability(r) {
   const n = missing.length;
   const gear = gearReport(r);
   // food first; then gear you've said you don't have; then prep that fits in today
-  const tier = n === 0 ? (gear.missing.length ? 'gear' : ahead.length ? 'ahead' : subs.length ? 'swap' : 'now') : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
-  return { tier, missing, minorMissing, subs, forms, low, ahead, gear, prepMin: ahead.length ? beanPrepMin() : 0 };
+  const tier = n === 0 ? (gear.missing.length ? 'gear' : ahead.length ? 'ahead' : (subs.length || cooked.length) ? 'swap' : 'now') : n === 1 ? 'one' : n === 2 ? 'two' : 'more';
+  return { tier, missing, minorMissing, subs, forms, low, ahead, cooked, gear, prepMin: ahead.length ? beanPrepMin() : 0 };
 }
 export const TIER_LABEL = { now: 'Make it now', swap: 'Make it now with a swap', ahead: 'Make it today, with bean prep', gear: 'Needs equipment', one: 'Missing 1 thing', two: 'Missing 2 things', more: 'Need a shopping trip' };
 export const TIER_ORDER = ['now', 'swap', 'ahead', 'gear', 'one', 'two', 'more'];

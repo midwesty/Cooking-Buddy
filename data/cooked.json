@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "note": "Dry-to-cooked yields, so cooked leftovers (pasta, rice, grains) can stand in for the dry amount a recipe asks for. Only foods with a sourced yield are listed; cooked meat never stands in for raw.",
+ "items": {
+  "penne": {
+   "cupsPerOz": 0.5,
+   "text": "2 oz dry makes about 1 cup cooked",
+   "source": "Barilla; New Mexico State Extension E-132 (1 lb spaghetti makes 9–10 cups cooked)"
+  },
+  "rotini": {
+   "cupsPerOz": 0.5,
+   "text": "2 oz dry makes about 1 cup cooked",
+   "source": "Barilla; New Mexico State Extension E-132 (1 lb spaghetti makes 9–10 cups cooked)"
+  },
+  "bowtie": {
+   "cupsPerOz": 0.5,
+   "text": "2 oz dry makes about 1 cup cooked",
+   "source": "Barilla; New Mexico State Extension E-132 (1 lb spaghetti makes 9–10 cups cooked)"
+  },
+  "elbow-macaroni": {
+   "cupsPerCup": 2,
+   "cupsPerOz": 0.5,
+   "text": "1 cup dry macaroni makes about 2 cups cooked",
+   "source": "New Mexico State Extension E-132 (1 cup uncooked = 2–2¼ cups cooked)"
+  },
+  "spaghetti": {
+   "cupsPerOz": 0.5,
+   "text": "2 oz dry makes about 1 cup cooked",
+   "source": "Barilla; New Mexico State Extension E-132 (1 lb spaghetti makes 9–10 cups cooked)"
+  },
+  "pasta-shells": {
+   "cupsPerOz": 0.5,
+   "text": "2 oz dry makes about 1 cup cooked",
+   "source": "Barilla; New Mexico State Extension E-132 (1 lb spaghetti makes 9–10 cups cooked)"
+  },
+  "ditalini": {
+   "cupsPerOz": 0.5,
+   "text": "2 oz dry makes about 1 cup cooked",
+   "source": "Barilla; New Mexico State Extension E-132 (1 lb spaghetti makes 9–10 cups cooked)"
+  },
+  "orzo": {
+   "cupsPerOz": 0.5,
+   "text": "2 oz dry makes about 1 cup cooked",
+   "source": "Barilla; New Mexico State Extension E-132 (1 lb spaghetti makes 9–10 cups cooked)"
+  },
+  "lasagna-noodles": {
+   "cupsPerOz": 0.5,
+   "text": "2 oz dry makes about 1 cup cooked",
+   "source": "Barilla; New Mexico State Extension E-132 (1 lb spaghetti makes 9–10 cups cooked)"
+  },
+  "egg-noodles": {
+   "cupsPerCup": 1.75,
+   "text": "1 cup dry noodles makes about 1¾ cups cooked",
+   "source": "New Mexico State Extension E-132"
+  },
+  "white-rice": {
+   "cupsPerCup": 3,
+   "text": "1 cup dry makes about 3 cups cooked",
+   "source": "Missouri Extension MP563; New Mexico State Extension E-132; Maryland Extension"
+  },
+  "basmati-rice": {
+   "cupsPerCup": 3,
+   "text": "1 cup dry makes about 3 cups cooked",
+   "source": "Missouri Extension MP563; New Mexico State Extension E-132; Maryland Extension"
+  },
+  "wild-rice": {
+   "cupsPerCup": 3,
+   "text": "1 cup dry makes about 3 cups cooked",
+   "source": "Missouri Extension MP563; New Mexico State Extension E-132; Maryland Extension"
+  },
+  "brown-rice": {
+   "cupsPerCup": 3,
+   "text": "1 cup dry makes about 3 cups cooked",
+   "source": "Maryland Extension (1 cup uncooked rice = 3 cups cooked)"
+  },
+  "barley": {
+   "cupsPerCup": 4,
+   "text": "1 cup dry pearled barley makes about 4 cups cooked",
+   "source": "New Mexico State Extension E-132"
+  },
+  "rolled-oats": {
+   "cupsPerCup": 1.75,
+   "text": "1 cup dry makes about 1¾ cups cooked",
+   "source": "New Mexico State Extension E-132"
+  }
+ },
+ "sources": [
+  {
+   "label": "Missouri Extension: Food equivalents (MP563)",
+   "url": "https://extension.missouri.edu/publications/mp563"
+  },
+  {
+   "label": "New Mexico State Extension: In a Pinch Food Yields (E-132)",
+   "url": "https://pubs.nmsu.edu/_e/E132/"
+  },
+  {
+   "label": "Maryland Extension: Cooking with rice",
+   "url": "https://extension.umd.edu/resource/cooking-rice"
+  },
+  {
+   "label": "Barilla: Dry & cooked pasta serving size",
+   "url": "https://www.barilla.com/en-ca/help-with/measuring-pasta/pasta-serving-size"
+  }
+ ]
+}

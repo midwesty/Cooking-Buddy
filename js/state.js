@@ -33,7 +33,8 @@ export function emit(what) { for (const fn of listeners) try { fn(what); } catch
 async function getJSON(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
 
 export async function load() {
-  const [idx, rec, eq, safety, basics] = await Promise.all([getJSON('data/ingredients/index.json'), getJSON('data/recipes.json'), getJSON('data/equipment.json'), getJSON('data/food-safety.json'), getJSON('data/basics.json').catch(() => ({ recipes: [] }))]);
+  const [idx, rec, eq, safety, basics, cooked] = await Promise.all([getJSON('data/ingredients/index.json'), getJSON('data/recipes.json'), getJSON('data/equipment.json'), getJSON('data/food-safety.json'), getJSON('data/basics.json').catch(() => ({ recipes: [] })), getJSON('data/cooked.json').catch(() => ({ items: {} }))]);
+  S.cookedYields = cooked?.items || {};
   const aisles = await Promise.all(idx.files.map(f => getJSON('data/ingredients/' + f.file)));
   S.aisles = idx.aisles;
   S.catalog = buildCatalogIndex(aisles.flatMap(a => a.items));
@@ -200,7 +201,9 @@ export async function saveCabinetItem(it) {
   const isNew = !it.id;
   if (!it.id) it.id = newId('c');
   if (!it.addedOn) it.addedOn = today();
-  if (!it.ref && it.name && !it.recipeId) it.ref = resolveRef(it.name, S.catalog);
+  if (isNew && !it.recipeId && it.cooked == null && /^(cooked|leftover)\b/i.test(it.name || '')) it.cooked = true;
+  if (!it.ref && it.name && !it.recipeId) it.ref = resolveRef(String(it.name).replace(/^(cooked|leftover)\s+/i, ''), S.catalog);
+  if (isNew && it.cooked && !it.useBy && (it.zone === 'fridge' || it.zone === 'freezer')) it.useBy = addDaysISO(today(), it.zone === 'fridge' ? (S.safety?.fridgeLeftoverDays || 4) : 90); // cooked food keeps like leftovers
   if (isNew && !it.useBy && !it.recipeId && it.ref) { const k = S.catalog.byId.get(it.ref)?.keepsDays; const z = S.catalog.byId.get(it.ref)?.storage; if (k && (it.zone === 'fridge' || it.zone === 'freezer')) it.useBy = addDays(it.addedOn || today(), it.zone === 'freezer' && z !== 'freezer' ? 120 : k); }
   await db.put('cabinet', it);
   const i = S.cabinet.findIndex(x => x.id === it.id);
@@ -287,10 +290,11 @@ export async function combineDuplicates() {
 
 export async function deleteCabinetItem(id) { await db.del('cabinet', id); S.cabinet = S.cabinet.filter(x => x.id !== id); emit('cabinet'); }
 // Do we have this catalog item? 'have' | 'low' | null
-export function stockOf(ref) {
+export function stockOf(ref, { cooked = false } = {}) {
   if (!ref) return null;
   if (ref === 'water') return 'have';
-  const items = S.cabinet.filter(c => c.ref === ref && !c.recipeId);
+  // cooked pasta in the fridge isn't the dry pasta a recipe boils — unless the recipe wants it cooked
+  const items = S.cabinet.filter(c => c.ref === ref && !c.recipeId && (cooked || !c.cooked));
   if (!items.length) return null;
   if (items.some(c => c.level !== 'out' && c.level !== 'low' && (c.qty == null || c.qty > 0))) return 'have';
   if (items.some(c => c.level === 'low')) return 'low';

@@ -68,7 +68,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
   const itemRow = (c, precise) => {
     const d = daysUntil(c.useBy);
     const lvl = c.level || 'have';
-    return `<div class="citem"><div class="name"><b>${esc(c.name)}</b><small>${zone === 'all' ? esc(zoneName(c.zone)) : ''}${c.qty != null ? `${zone === 'all' ? ' · ' : ''}${fmtNum(c.qty)} ${esc(c.unit && c.unit !== 'whole' ? c.unit : '')}` : ''}${c.useBy ? ` · use ${relDays(c.useBy)}` : ''}${c.note ? ' · ' + esc(c.note) : ''}</small>${d != null && d < 0 ? ' <span class="chip danger">expired</span>' : ''}${c.sealChecked === false ? ' <span class="chip warn">check seals</span>' : ''}${c.jarSize ? ` <span class="small muted">${esc(c.jarSize)}</span>` : ''}</div>
+    return `<div class="citem"><div class="name"><b>${esc(c.name)}${c.cooked ? ' <span class="chip info" style="font-size:.72rem">cooked</span>' : ''}</b><small>${zone === 'all' ? esc(zoneName(c.zone)) : ''}${c.qty != null ? `${zone === 'all' ? ' · ' : ''}${fmtNum(c.qty)} ${esc(c.unit && c.unit !== 'whole' ? c.unit : '')}` : ''}${c.useBy ? ` · use ${relDays(c.useBy)}` : ''}${c.note ? ' · ' + esc(c.note) : ''}</small>${d != null && d < 0 ? ' <span class="chip danger">expired</span>' : ''}${c.sealChecked === false ? ' <span class="chip warn">check seals</span>' : ''}${c.jarSize ? ` <span class="small muted">${esc(c.jarSize)}</span>` : ''}</div>
       ${`<div class="level" role="group" aria-label="How much ${esc(c.name)}">${['have', 'low', 'out'].map(l => `<button class="${l}" aria-pressed="${lvl === l}" data-level="${l}" data-id="${esc(c.id)}">${l === 'have' ? 'Have' : l === 'low' ? 'Low' : 'Out'}</button>`).join('')}</div>`}
       ${c.ref && [...S.recipes.values()].some(r => (r.ingredients || []).some(x => x.ref === c.ref)) ? `<a class="btn small ghost icon" href="#/recipes?uses=${encodeURIComponent(c.ref)}" aria-label="Recipes that use ${esc(c.name)}" title="Recipes with this">${icon('book')}</a>` : ''}<button class="btn small ghost icon" data-edit="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button></div>`;
   };
@@ -197,6 +197,7 @@ async function editItem(c) {
       <div class="grid-2"><label class="field"><span>Added / made on</span><input type="date" name="addedOn" value="${esc(c.addedOn || today())}"></label>
       <label class="field"><span>${c.zone === 'freezer' ? 'Best by' : 'Use by'} <span class="hint">optional</span></span><input type="date" name="useBy" value="${esc(c.useBy || '')}"></label></div>
       <label class="field"><span>Note</span><input type="text" name="note" value="${esc(c.note || '')}"></label>
+      ${!meal && !jar ? `<label class="check"><input type="checkbox" name="cooked" ${c.cooked ? 'checked' : ''}><span><b>Already cooked</b> (like leftover pasta or rice) — keeps a few days in the fridge, and recipes use it as cooked</span></label>` : ''}
       ${meal ? `<p class="tiny muted">Leave "use by" empty and Mess Kit fills it in: ${S.safety.fridgeLeftoverDays} days in the fridge, a few months in the freezer.</p>` : ''}
     </div>`,
     foot: `${!isNew ? `<button class="btn danger" value="delete" formnovalidate>Remove</button><button class="btn" value="toss" formnovalidate>${icon('trash')}<span>Tossed it</span></button>` : ''}<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save</button>`
@@ -225,7 +226,10 @@ async function editItem(c) {
   } else {
     out.name = fd.get('name'); out.level = fd.get('level') || 'have';
     const q = parseFloat(fd.get('qty')); out.qty = isNaN(q) ? null : q; out.unit = fd.get('unit') || '';
-    out.ref = resolveRef(out.name, S.catalog);
+    out.ref = resolveRef(String(out.name).replace(/^(cooked|leftover)\s+/i, ''), S.catalog);
+    const wasCooked = !!c.cooked; out.cooked = fd.get('cooked') === 'on';
+    // just marked cooked with no date: give it a leftover use-by (fridge) or a few months (freezer)
+    if (out.cooked && !wasCooked && !fd.get('useBy') && (out.zone === 'fridge' || out.zone === 'freezer')) out.useBy = addDays(today(), out.zone === 'fridge' ? (S.safety.fridgeLeftoverDays || 4) : 90);
   }
   if (!out.name) { toast('Give it a name'); return; }
   await saveCabinetItem(out);
