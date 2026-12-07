@@ -50,6 +50,13 @@ export async function render(main) {
       <p class="small muted" style="margin-top:1rem">Source: ${esc(d.source)} Last checked ${esc(d.checked)}. More tested recipes at <a href="${esc(d.home)}" target="_blank" rel="noopener">nchfp.uga.edu</a>.</p>`;
   };
   draw();
+  // jump to a section on this page (a plain #anchor would be read as a page address)
+  main.addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]'); if (!j) return;
+    const sec = document.getElementById(j.dataset.jump); if (!sec) return;
+    sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    const h = sec.querySelector('h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  });
   main.addEventListener('change', async e => {
     if (e.target.id === 'pv-alt') { const v = e.target.value === '' ? null : Math.max(0, Math.round(+e.target.value)); await saveSettings({ altitudeFt: v }); draw(); $('#pv-alt', main)?.focus(); }
     if (e.target.id === 'pv-canner') { await saveSettings({ canner: e.target.value }); draw(); $('#pv-canner', main)?.focus(); }
@@ -59,7 +66,7 @@ export async function render(main) {
 function pickling(d) {
   const p = d.pickling; if (!p) return '';
   return `<section class="card stack-sm" aria-labelledby="pk-h"><h2 id="pk-h">${icon('jar')} Pickling</h2><p class="small">${esc(p.intro)}</p>
-    <ul class="small pk-ways">${p.ways.map(w => `<li><b>${w.id ? `<a href="#pv-${esc(w.id)}">${esc(w.name)}</a>` : esc(w.name)}:</b> ${esc(w.what)}${w.url ? ` <a href="${esc(w.url)}" target="_blank" rel="noopener">NCHFP</a>` : ''}</li>`).join('')}</ul></section>`;
+    <ul class="small pk-ways">${p.ways.map(w => `<li><b>${w.id ? `<button type="button" class="linkish" data-jump="pv-${esc(w.id)}">${esc(w.name)}</button>` : esc(w.name)}:</b> ${esc(w.what)}${w.url ? ` <a href="${esc(w.url)}" target="_blank" rel="noopener">NCHFP</a>` : ''}</li>`).join('')}</ul></section>`;
 }
 function section(d, group, title, alt, canner) {
   const list = d.entries.filter(e => (e.group || 'canning') === group);

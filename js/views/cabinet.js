@@ -58,7 +58,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
   const mealRow = c => {
     const d = daysUntil(c.useBy);
     const r = c.recipeId ? getRecipe(c.recipeId) : null;
-    return `<div class="citem"><div class="name"><b>${r ? `<a href="#/recipe/${encodeURIComponent(r.id)}">${esc(c.name || r.title)}</a>` : esc(c.name)}</b>
+    return `<div class="citem meal"><div class="name"><b>${r ? `<a href="#/recipe/${encodeURIComponent(r.id)}">${esc(c.name || r.title)}</a>` : esc(c.name)}</b>
       <small>${esc(zoneName(c.zone))}${c.portionSize ? ' · ' + esc(c.portionSize) + ' each' : ''} · added ${fmtDate(c.addedOn)}${c.useBy ? ` · ${c.zone === 'freezer' ? 'best' : 'use'} ${relDays(c.useBy)}` : ''}</small>
       ${thawStatus(c) === 'thawing' ? `<span class="chip info">${icon('snow')} thawing — ready ${relDays(c.thawingUntil)}</span>` : d != null && d < 0 && c.zone !== 'freezer' ? `<span class="chip danger">past use-by — when in doubt, throw it out</span>` : d != null && d <= 1 && c.zone !== 'freezer' ? `<span class="chip warn">eat soon</span>` : ''}${c.frozenCount ? ` <span class="chip">${c.frozenCount > 1 ? `frozen ${c.frozenCount}×` : 'frozen once'}${c.thawedOn && c.zone === 'fridge' ? ` · thawed ${esc(fmtDate(c.thawedOn))}` : ''}</span>` : ''}</div>
       <div class="qtybtns" role="group" aria-label="Portions of ${esc(c.name)}"><button class="btn small icon" data-dec="${esc(c.id)}" aria-label="Ate one ${esc(c.name)}" title="Ate one">${icon('minus')}</button><output aria-live="polite">${c.portions ?? '—'}</output><button class="btn small icon" data-inc="${esc(c.id)}" aria-label="One more">${icon('plus')}</button></div>
@@ -70,7 +70,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
     const lvl = c.level || 'have';
     return `<div class="citem"><div class="name"><b>${esc(c.name)}</b><small>${zone === 'all' ? esc(zoneName(c.zone)) : ''}${c.qty != null ? `${zone === 'all' ? ' · ' : ''}${fmtNum(c.qty)} ${esc(c.unit && c.unit !== 'whole' ? c.unit : '')}` : ''}${c.useBy ? ` · use ${relDays(c.useBy)}` : ''}${c.note ? ' · ' + esc(c.note) : ''}</small>${d != null && d < 0 ? ' <span class="chip danger">expired</span>' : ''}${c.sealChecked === false ? ' <span class="chip warn">check seals</span>' : ''}${c.jarSize ? ` <span class="small muted">${esc(c.jarSize)}</span>` : ''}</div>
       ${`<div class="level" role="group" aria-label="How much ${esc(c.name)}">${['have', 'low', 'out'].map(l => `<button class="${l}" aria-pressed="${lvl === l}" data-level="${l}" data-id="${esc(c.id)}">${l === 'have' ? 'Have' : l === 'low' ? 'Low' : 'Out'}</button>`).join('')}</div>`}
-      <button class="btn small ghost icon" data-edit="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button></div>`;
+      ${c.ref && [...S.recipes.values()].some(r => (r.ingredients || []).some(x => x.ref === c.ref)) ? `<a class="btn small ghost icon" href="#/recipes?uses=${encodeURIComponent(c.ref)}" aria-label="Recipes that use ${esc(c.name)}" title="Recipes with this">${icon('book')}</a>` : ''}<button class="btn small ghost icon" data-edit="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button></div>`;
   };
   draw();
   if (query.get && query.get('jar')) {
