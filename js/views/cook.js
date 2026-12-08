@@ -515,6 +515,7 @@ async function wrapUp(main) {
     target = await saveRecipe(upd);
   }
   if (wingIngs.length || fd.get('wingsave')) target = await applyWingIt(target, wingIngs, fd);
+  if (r.wingIt?.formula) import('../wingit.js').then(w => w.recordWing(r.wingIt.formula, r.draft ? !!fd.get('wingsave') : true));
   log.recipeId = target.id;
   await saveLog(log);
   // portions

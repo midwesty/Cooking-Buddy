@@ -3,7 +3,7 @@
 // 2) find real recipes that use the picks (all of them first, then most)
 // 3) fit the picks into proven formulas (soup, stir-fry, hash...) and write the steps,
 //    with USDA safe-temperature checks for any raw meat.
-import { S, stockOf, saveRecipe, uniqueId, blankRecipe } from './state.js';
+import { S, stockOf, saveRecipe, uniqueId, blankRecipe, saveSettings } from './state.js';
 import { makeability, TIER_ORDER } from './logic.js';
 
 let DATA = null;
@@ -94,10 +94,30 @@ const familyOf = ref => Object.values(FAMILY).find(f => f.includes(ref));
 // cabinet item you have for this staple (exact, or any oil / broth / vinegar), or the catalog "always on hand" ones
 export function stapleOnHand(ref) {
   const item = S.catalog.byId.get(ref);
-  if (item?.staple) return { ref, name: item.name, assumed: true };
+  if (item?.staple || alwaysHave().has(ref)) return { ref, name: item?.name || ref, assumed: true };
   for (const r of familyOf(ref) || [ref]) if (stockOf(r)) return { ref: r, name: S.catalog.byId.get(r)?.name || r };
   return null;
 }
+
+// Staples you always keep (salt, oil, onions...) without tracking them in the cabinet
+export const alwaysHave = () => new Set(S.settings.alwaysHave || []);
+export async function setAlwaysHave(ref, on) {
+  const set = alwaysHave(); on ? set.add(ref) : set.delete(ref);
+  await saveSettings({ alwaysHave: [...set] });
+}
+// every staple any formula asks for, for the "always have" list
+export const allStaples = () => [...new Set(DATA.formulas.flatMap(f => f.staples))].map(ref => ({ ref, name: S.catalog.byId.get(ref)?.name || ref })).sort((a, b) => a.name.localeCompare(b.name));
+
+// What you've cooked and kept with each formula: the ones you like come first next time
+export async function recordWing(formulaId, saved) {
+  const st = { ...(S.settings.wingStats || {}) };
+  const x = { cooked: 0, saved: 0, ...(st[formulaId] || {}) };
+  x.cooked++; if (saved) x.saved++;
+  st[formulaId] = x;
+  await saveSettings({ wingStats: st });
+}
+const liking = id => { const x = S.settings.wingStats?.[id]; return x ? Math.min(6, x.cooked + x.saved * 2) : 0; };
+export const madeCount = id => S.settings.wingStats?.[id]?.cooked || 0;
 
 // ---------- recipes that use the picks ----------
 export function recipesWith(picks) {
@@ -156,7 +176,7 @@ export function fitFormulas(picks) {
     const broth = (slots.broth || [])[0] || staples.find(s => FAMILY.broth.includes(s.ref));
     const liquid = broth ? broth.name.toLowerCase() : 'water';
     const sig = (f.signature || []).filter(r => used.some(p => p.role === r)).length;
-    out.push({ f, slots, used, unused, helpers, staples, missing, liquid, score: used.length * 10 + sig * 4 - helpers.length * 3 });
+    out.push({ f, slots, used, unused, helpers, staples, missing, liquid, score: used.length * 10 + sig * 4 - helpers.length * 3 + liking(f.id) });
   }
   return out.sort((a, b) => b.score - a.score || a.f.minutes - b.f.minutes);
 }

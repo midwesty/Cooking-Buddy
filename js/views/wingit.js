@@ -5,7 +5,7 @@ import { esc, icon, announce, relDays, daysUntil, toast } from '../ui.js';
 import { go } from '../app.js';
 import { TIER_LABEL } from '../logic.js';
 import { hasAI } from '../ai.js';
-import { loadFormulas, pickInfo, recipesWith, fitFormulas, stepsFor, draftFrom, joinList, ROLE_LABEL } from '../wingit.js';
+import { loadFormulas, pickInfo, recipesWith, fitFormulas, stepsFor, draftFrom, joinList, ROLE_LABEL, allStaples, alwaysHave, setAlwaysHave, madeCount } from '../wingit.js';
 
 const QUIET = new Set(['flavor', 'other']); // seasonings and odds and ends: tucked away in the picker
 
@@ -61,6 +61,10 @@ export async function render(main, params, query) {
       <section aria-labelledby="wi-f-h" class="stack-sm"><h2 id="wi-f-h">Or wing it</h2>
         ${fits.length ? `<p class="small muted" style="margin:0">Proven ways to cook almost anything. Each one fills in your ingredients and adds safe-temperature checks for meat.</p>
         ${fits.map((fit, i) => fitCard(fit, i, ps)).join('')}` : `<p class="muted">Nothing here fits ${ps.length > 1 ? 'these together' : 'that on its own'}. Try adding a vegetable, a protein, or something starchy like pasta, rice or potatoes.</p>`}
+        <details class="card" id="wi-staples"><summary><b>Staples you always keep</b> <span class="small muted">(${alwaysHave().size} marked)</span></summary>
+          <p class="small muted">Tick what's always in your kitchen, even if you don't track it in the cabinet. Wing It will count on these.</p>
+          <div class="wi-grid" role="group" aria-label="Staples you always keep">${allStaples().map(x => `<label class="check"><input type="checkbox" data-always="${esc(x.ref)}" ${alwaysHave().has(x.ref) ? 'checked' : ''}><span>${esc(x.name)}</span></label>`).join('')}</div>
+        </details>
         ${hasAI() ? `<a class="btn" href="#/ai-recipe?with=${encodeURIComponent(ps.map(p => p.name).join(', '))}">${icon('sparkle')}<span>Get creative with AI</span></a>` : ''}
       </section>`;
     out._fits = fits;
@@ -68,7 +72,7 @@ export async function render(main, params, query) {
 
   const fitCard = (fit, i, ps) => {
     const others = fit.unused.filter(p => !QUIET.has(p.role) && p.role !== 'beans_dry');
-    return `<details class="card wi-fit" data-fit="${i}"><summary><span class="wi-sum"><b>${esc(fit.f.name)}</b><span class="small muted">About ${fit.f.minutes} min · uses ${fit.used.length} of ${ps.length}. ${esc(fit.f.blurb)}</span></span></summary>
+    return `<details class="card wi-fit" data-fit="${i}"><summary><span class="wi-sum"><b>${esc(fit.f.name)}</b><span class="small muted">About ${fit.f.minutes} min · uses ${fit.used.length} of ${ps.length}${madeCount(fit.f.id) ? ` · you've made this ${madeCount(fit.f.id)}×` : ''}. ${esc(fit.f.blurb)}</span></span></summary>
       <div class="stack-sm" style="margin-top:.5rem">
         <p class="small" style="margin:0"><b>Your picks:</b> ${esc(joinList(fit.used.map(p => p.name)))}${fit.helpers.length ? `<br><b>Also from your cabinet:</b> ${esc(joinList(fit.helpers.map(p => p.name)))}` : ''}${others.length ? `<br><span class="muted">Not in this one: ${esc(joinList(others.map(p => p.name)))}</span>` : ''}</p>
         ${fit.staples.length ? `<p class="small" style="margin:0"><b>You have:</b> ${esc(joinList(fit.staples.map(s => s.name.toLowerCase())))}</p>` : ''}
@@ -80,7 +84,9 @@ export async function render(main, params, query) {
   };
 
   drawList(); drawOut();
-  main.addEventListener('change', e => {
+  main.addEventListener('change', async e => {
+    const al = e.target.closest('[data-always]');
+    if (al) { await setAlwaysHave(al.dataset.always, al.checked); const open = true; drawOut(); main.querySelector('#wi-staples').open = open; main.querySelector(`[data-always="${al.dataset.always}"]`)?.focus(); announce(al.checked ? 'Marked as always on hand' : 'Unmarked'); return; }
     const cb = e.target.closest('.wi-pick input'); if (!cb) return;
     cb.checked ? picked.add(cb.value) : picked.delete(cb.value);
     drawOut();
