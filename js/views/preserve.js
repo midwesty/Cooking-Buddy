@@ -47,6 +47,7 @@ export async function render(main) {
       ${pickling(d)}
       ${section(d, 'canning', 'Canning: shelf-stable jars', alt, canner)}
       ${section(d, 'fridge', 'Fridge pickles: no canner needed', alt, canner)}
+      ${section(d, 'ferment', 'Fermented: crock dills and sauerkraut', alt, canner)}
       <p class="small muted" style="margin-top:1rem">Source: ${esc(d.source)} Last checked ${esc(d.checked)}. More tested recipes at <a href="${esc(d.home)}" target="_blank" rel="noopener">nchfp.uga.edu</a>.</p>`;
   };
   draw();
@@ -87,11 +88,12 @@ function entryHTML(e, alt, canner) {
       tooHigh ? `<p class="callout warn small">Above 8,000 feet: see the source page.</p>` :
       proc ? `<table class="nutri"><caption class="sr-only">Process for ${esc(e.name)} at ${esc(String(alt))} feet</caption><thead><tr><th scope="col">Jars</th><th scope="col">Time</th>${e.method === 'pressure' ? '<th scope="col">Pressure</th>' : ''}</tr></thead><tbody>${proc.map(p => `<tr><td>${esc(p.size)}</td><td>${p.minutes} min</td>${e.method === 'pressure' ? `<td>${p.psi} lb</td>` : ''}</tr>`).join('')}</tbody></table>
       <p class="tiny muted">In a ${esc(proc[0].how)} at ${esc(String(alt))} ft.</p>` : ''}
+    ${e.ferment ? `<div class="callout small stack-sm" style="margin:0"><p style="margin:0">${icon('timer')} <b>Ferment first, ${esc(e.ferment.weeks)} weeks.</b> ${esc(e.ferment.text)}</p><p style="margin:0">${esc(e.ferment.check)}</p>${e.fridgeKeep ? `<p style="margin:0">${icon('fridge')} <b>Then:</b> ${esc(e.fridgeKeep)} Or can it in jars, using the times ${proc ? 'above' : 'for your elevation'}.</p>` : ''}</div>` : ''}
     ${e.acid ? `<p class="small"><b>Add acid to each jar:</b> pints, ${esc(e.acid.pints)}; quarts, ${esc(e.acid.quarts)}.</p>` : ''}
     ${e.ingredients ? `<details><summary class="small"><b>Ingredients (exactly as tested)</b></summary><ul class="small">${e.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul></details>` : ''}
     <details><summary class="small"><b>Steps (short version)</b></summary><ol class="small">${e.prep.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="tiny muted">Follow the full directions on the source page.</p></details>
     ${e.cautions.length ? `<ul class="small">${e.cautions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
-    <div class="row"><a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">${icon('share')}<span>${esc(e.urlLabel || 'Source: NCHFP')}</span></a><a class="btn small ghost" href="#/cabinet/${fridge ? 'fridge' : 'preserved'}?jar=${esc(e.id)}">${icon('jar')}<span>Log a batch</span></a></div>
+    <div class="row"><a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">${icon('share')}<span>${esc(e.urlLabel || 'Source: NCHFP')}</span></a><a class="btn small ghost" href="#/cabinet/${fridge ? 'fridge' : 'preserved'}?jar=${esc(e.id)}">${icon('jar')}<span>${e.ferment ? 'Log canned jars' : 'Log a batch'}</span></a>${e.fridgeDays ? `<a class="btn small ghost" href="#/cabinet/fridge?jar=${esc(e.id)}&keep=fridge">${icon('fridge')}<span>Log a finished batch in the fridge</span></a>` : ''}</div>
     <p class="tiny muted">${esc(e.secondCheck)}</p>
   </section>`;
 }

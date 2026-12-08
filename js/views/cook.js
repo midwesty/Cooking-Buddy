@@ -125,7 +125,7 @@ function paint(main) {
   const unknownHere = used.filter(i => (i.confidence === 'unknown' || i.confidence === 'approx' || i.maybe) && d.actual[i.id] == null && !d.skipped[i.id]);
   setTopActions(`<button class="btn small" data-act="finish">${icon('check')}<span>Finish</span></button>`);
   main.innerHTML = `
-  <div class="stack">
+  <div class="stack cook-wrap">
     <div class="cook-head">
       <a class="btn ghost small" href="#/recipe/${encodeURIComponent(r.id)}">${icon('left')}<span class="sr-only">Back to recipe</span></a>
       <h1 style="margin:0;flex:1;min-width:12rem">${esc(r.title)}${d.scale !== 1 ? ` <span class="chip">×${fmtNum(d.scale)}</span>` : ''}</h1>
@@ -143,7 +143,7 @@ function paint(main) {
           <p class="steptext" id="steptext">${esc(cur.text)}</p>
           ${used.length ? `<div class="uses" role="group" aria-label="Ingredients for this step">${used.map(i => `<button class="chip ${d.checked[i.id] ? 'ok' : 'accent'}" data-check="${esc(i.id)}" aria-pressed="${!!d.checked[i.id]}">${d.checked[i.id] ? icon('check') : ''}${esc(amountFor(d, i))} ${esc(d.subs[i.id] || i.name)}</button>`).join('')}</div>` : ''}
           ${unknownHere.length && S.settings.detail !== 'easy' ? `<div class="callout warn small stack-sm"><b>${icon('ruler')} Measure while you're here?</b>${unknownHere.map(i => `<div class="row"><span style="flex:1">${esc(i.maybe ? `Did you use ${i.name}?` : `How much ${i.name}?`)} <span class="muted">${esc(fmtIngAmount(i, d.scale) || 'not recorded')}</span></span><button class="btn small" data-adjust="${esc(i.id)}">Record</button></div>`).join('')}</div>` : ''}
-          <div class="row">
+          <div class="row step-nav">
             <button class="btn" data-act="prev" ${d.step === 0 ? 'disabled' : ''}>${icon('left')}<span>Back</span></button>
             ${cur.timerMin ? (mw => `${mw ? `<p class="small callout">${icon('info')} This was written for a ${mw.from} W microwave. Yours is ${mw.to} W, so about <b>${fmtNum(mw.min)} min</b>. Check that it's steaming hot.</p>` : ''}<button class="btn soft" data-act="step-timer">${icon('timer')}<span>Start ${fmtNum(mw ? mw.min : cur.timerMin)}-min timer</span></button>`)(mwAdjust(r, cur)) : ''}
             <button class="btn primary" data-act="next" style="flex:1">${d.step >= steps.length - 1 ? `${icon('check')}<span>Last step done — wrap up</span>` : `<span>Done, next step</span>${icon('right')}`}</button>

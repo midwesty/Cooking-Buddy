@@ -634,3 +634,22 @@ ol.chat { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-dire
 .cab-select .citem { cursor: pointer; }
 .cab-select .citem.sel { outline: 3px solid var(--accent, currentColor); outline-offset: -3px; }
 .selbar { position: sticky; bottom: calc(var(--tabbar-h, 64px) + .5rem); z-index: 5; }
+
+/* Landscape cook mode: a phone or small tablet on its side, propped on the counter.
+   Left: the current step, always on screen. Right: timers, then ingredients and notes (scrolls). */
+@media (orientation: landscape) and (max-height: 600px) {
+  body.cooking .topbar { position: static; padding-top: calc(.25rem + env(safe-area-inset-top)); padding-bottom: .25rem; }
+  body.cooking .brand svg { width: 30px; height: 30px; }
+  body.cooking main { padding-left: max(.75rem, env(safe-area-inset-left)); padding-right: max(.75rem, env(safe-area-inset-right)); padding-top: .5rem; }
+  .cook-wrap { display: grid; grid-auto-flow: row dense; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: .9rem; row-gap: .6rem; align-items: start; }
+  .cook-wrap > * { grid-column: 1 / -1; } /* header, dish tabs, gear question: full width */
+  .cook-wrap > .cook-head h1 { font-size: 1.15rem; }
+  .cook-wrap > .cook { display: contents; }
+  .cook-wrap > .cook > .stack:first-child { grid-column: 1; grid-row: span 2; position: sticky; top: .5rem; max-height: calc(100dvh - 1rem); overflow-y: auto; overscroll-behavior: contain; }
+  .cook-wrap > .timer-sec { grid-column: 2; }
+  .cook-wrap > .cook > .side { grid-column: 2; position: static; }
+  .cook-wrap .timers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); overflow-x: visible; scroll-snap-type: none; }
+  .cook-wrap .timer { min-width: 0; }
+  .cook-wrap .step-nav { position: sticky; bottom: 0; z-index: 1; background: var(--surface); padding: .4rem 0 .1rem; box-shadow: 0 -8px 8px -6px color-mix(in srgb, var(--surface) 80%, transparent); }
+  .cook-wrap .now .steptext { font-size: clamp(1.15rem, .6rem + 4.2vh, 1.9rem); margin: .3rem 0 .75rem; }
+}

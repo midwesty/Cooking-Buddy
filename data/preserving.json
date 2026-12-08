@@ -569,6 +569,164 @@
         "A jar lid that 'pops' down from hot brine is not a canning seal — they still need the fridge."
       ],
       "secondCheck": "Recipe and the 2-week limit from UW Extension (B2267). Other Extension sources give longer times for other recipes; this guide uses the shortest, safest one."
+    },
+    {
+      "id": "fermented-dills",
+      "group": "ferment",
+      "name": "Fermented (crock) dill pickles",
+      "method": "boiling",
+      "pack": "hot",
+      "headspace": "½ inch",
+      "url": "https://nchfp.uga.edu/how/ferment/recipes/dill-pickles",
+      "urlLabel": "Source: NCHFP (USDA)",
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": null
+        },
+        {
+          "size": "quarts",
+          "minutes": null
+        }
+      ],
+      "boiling": {
+        "pints": [
+          [
+            1000,
+            10
+          ],
+          [
+            6000,
+            15
+          ],
+          [
+            null,
+            20
+          ]
+        ],
+        "quarts": [
+          [
+            1000,
+            15
+          ],
+          [
+            6000,
+            20
+          ],
+          [
+            null,
+            25
+          ]
+        ]
+      },
+      "ferment": {
+        "weeks": "3 to 4",
+        "text": "Ferment at 70–75°F for about 3 to 4 weeks. 55–65°F works but takes 5 to 6 weeks. Above 80°F they get too soft.",
+        "check": "Check several times a week and skim off any scum or mold right away."
+      },
+      "fridgeKeep": "Fully fermented, they keep about 4 to 6 months in the fridge in their container, if you keep skimming off any scum or mold. Canning is better for keeping them longer.",
+      "fixed": "Follow the amounts exactly: they are per gallon of container. Use canning or pickling salt and vinegar labeled 5% acidity.",
+      "yield": "Per 1-gallon container (a 5-gallon crock holds about 25 lb of cucumbers)",
+      "ingredients": [
+        "4 lb pickling cucumbers, about 4 inches",
+        "2 tbsp dill seed, or 4 to 5 heads fresh or dry dill",
+        "½ cup canning or pickling salt",
+        "¼ cup vinegar, 5% acidity",
+        "8 cups water",
+        "Optional: 2 cloves garlic, 2 dried red peppers, 2 tsp whole mixed pickling spice"
+      ],
+      "prep": [
+        "Wash the cucumbers. Cut 1/16 inch off the blossom end and throw it away; leave ¼ inch of stem.",
+        "Put half the dill and spices in the bottom of a clean food-grade container (stone crock, glass or food-grade plastic).",
+        "Add the cucumbers, then the rest of the dill and spices.",
+        "Dissolve the salt in the vinegar and water and pour it over the cucumbers.",
+        "Cover with a plate and weigh it down so everything stays under the brine (for example, a sealed food-grade bag of brine). Leave it to ferment.",
+        "To can: pour off the brine, heat it slowly to a boil and simmer 5 minutes. Pack the pickles into jars, cover with the hot brine (strain it through coffee filters if you want it clearer), leave ½-inch headspace and process."
+      ],
+      "cautions": [
+        "Throw them out if they turn soft or slimy, or smell bad.",
+        "Keep them under the brine the whole time."
+      ],
+      "secondCheck": "Recipe, temperatures, the 4 to 6 month fridge time and the 10/15/20 (pints) and 15/20/25 (quarts) minute times are from NCHFP's fermented dill pickle page (from the USDA Complete Guide). NCHFP also gives a low-temperature pasteurization option (180–185°F for 30 minutes) that isn't included here.",
+      "fridgeDays": 120
+    },
+    {
+      "id": "sauerkraut",
+      "group": "ferment",
+      "name": "Sauerkraut",
+      "method": "boiling",
+      "pack": "hot",
+      "headspace": "½ inch",
+      "url": "https://nchfp.uga.edu/how/ferment/recipes/sauerkraut",
+      "urlLabel": "Source: NCHFP (USDA)",
+      "jars": [
+        {
+          "size": "pints",
+          "minutes": null
+        },
+        {
+          "size": "quarts",
+          "minutes": null
+        }
+      ],
+      "boiling": {
+        "pints": [
+          [
+            1000,
+            10
+          ],
+          [
+            6000,
+            15
+          ],
+          [
+            null,
+            20
+          ]
+        ],
+        "quarts": [
+          [
+            1000,
+            15
+          ],
+          [
+            6000,
+            20
+          ],
+          [
+            null,
+            25
+          ]
+        ]
+      },
+      "ferment": {
+        "weeks": "3 to 4",
+        "text": "Ferment at 70–75°F for about 3 to 4 weeks. At 60–65°F it takes 5 to 6 weeks. Below 60°F it may not ferment; above 75°F it may get soft.",
+        "check": "Weighed down with jars? Check 2 or 3 times a week and skim off any scum. Weighed down with a brine-filled bag? Leave it alone until the bubbling stops."
+      },
+      "fridgeKeep": "Fully fermented kraut keeps for several months in the fridge, tightly covered.",
+      "fixed": "Use 3 tablespoons canning or pickling salt for every 5 pounds of cabbage. Don't cut the salt.",
+      "yield": "About 9 quarts from 25 lb cabbage (scale down by 5-lb batches)",
+      "ingredients": [
+        "25 lb firm, fresh cabbage (start within 24 to 48 hours of harvest)",
+        "¾ cup canning or pickling salt (3 tbsp per 5 lb of cabbage)",
+        "If needed, extra brine: 1½ tbsp salt per quart of water, boiled and cooled"
+      ],
+      "prep": [
+        "Work with about 5 lb of cabbage at a time. Remove the outer leaves, rinse the heads and drain.",
+        "Quarter the heads, cut out the cores, and shred about ¼ inch thick.",
+        "Put the cabbage in the container, add 3 tbsp salt, and mix with clean hands. Pack it down firmly until the salt pulls out juice.",
+        "Repeat until all the cabbage is packed. Leave at least 4 to 5 inches between the cabbage and the rim.",
+        "If the juice doesn't cover the cabbage, add the boiled and cooled extra brine.",
+        "Put a plate and weights on top, cover the container with a clean towel, and let it ferment.",
+        "To can (hot pack): heat the kraut and its juice slowly to a boil, stirring often. Pack the jars firmly, leave ½-inch headspace and process."
+      ],
+      "cautions": [
+        "Keep the cabbage under the brine.",
+        "Keep it at the right temperature: too warm makes it soft."
+      ],
+      "secondCheck": "Recipe, temperatures and hot-pack times (10/15/20 for pints, 15/20/25 for quarts) are from NCHFP's sauerkraut page (from the USDA Complete Guide). NCHFP lists the 1,001–3,000 ft and 3,001–6,000 ft hot-pack times as the same, so they're combined here. NCHFP also gives longer raw-pack times; this guide uses hot pack only.",
+      "fridgeDays": 60
     }
   ],
   "pickling": {
@@ -586,8 +744,8 @@
       },
       {
         "name": "Fermented pickles",
-        "what": "Cucumbers or cabbage cured in salt brine for weeks (like crock dills and sauerkraut). Follow a tested NCHFP recipe exactly; not covered here yet.",
-        "url": "https://nchfp.uga.edu/"
+        "what": "Cucumbers or cabbage cured in salt brine for 3 to 4 weeks: crock dills and sauerkraut. Keep them in the fridge for months, or can them.",
+        "id": "fermented-dills"
       }
     ]
   }

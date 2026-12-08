@@ -345,7 +345,7 @@ export function useItUp(days = 3) {
     const left = Math.round((new Date(c.useBy + 'T12:00:00') - new Date(new Date().toDateString())) / 864e5);
     if (left > days) continue;
     const recipes = [...S.recipes.values()].filter(r => (r.ingredients || []).some(i => i.ref === c.ref && !i.optional));
-    if (recipes.length) out.push({ item: c, recipes, left });
+    out.push({ item: c, recipes, left }); // no recipe uses it? Wing It still can
   }
   return out.sort((a, b) => a.item.useBy.localeCompare(b.item.useBy));
 }

@@ -51,6 +51,20 @@ export async function load() {
   S.barcodes = (await db.getKV('barcodes')) || {};
   rebuildRecipes();
   applySettings();
+  fixRawFridgeDates();
+}
+
+// Raw meat used to get its freezer shelf life (months) even in the fridge. USDA fridge times are days
+// (fresh poultry, ground meat and raw sausage 1–2 days; steaks, chops and roasts 3–5). Repair those dates once.
+function fixRawFridgeDates() {
+  if (S.settings.fixedRawFridge) return;
+  for (const c of S.cabinet) {
+    const fd = c.ref && !c.recipeId && !c.cooked && c.zone === 'fridge' && c.useBy && S.catalog.byId.get(c.ref)?.fridgeDays;
+    if (!fd) continue;
+    const from = c.fridgeClockFrom || c.addedOn;
+    if (from && daysBetween(from, c.useBy) > 30) { c.useBy = addDays(from, fd); db.put('cabinet', c); }
+  }
+  S.settings.fixedRawFridge = true; db.setKV('settings', S.settings);
 }
 
 export function rebuildRecipes() {
@@ -205,7 +219,7 @@ export async function saveCabinetItem(it) {
   if (isNew && !it.recipeId && it.cooked == null && /^(cooked|leftover)\b/i.test(it.name || '')) it.cooked = true;
   if (!it.ref && it.name && !it.recipeId) it.ref = resolveRef(String(it.name).replace(/^(cooked|leftover)\s+/i, ''), S.catalog);
   if (isNew && it.cooked && !it.useBy && (it.zone === 'fridge' || it.zone === 'freezer')) it.useBy = addDaysISO(today(), it.zone === 'fridge' ? (S.safety?.fridgeLeftoverDays || 4) : 90); // cooked food keeps like leftovers
-  if (isNew && !it.useBy && !it.recipeId && it.ref) { const k = S.catalog.byId.get(it.ref)?.keepsDays; const z = S.catalog.byId.get(it.ref)?.storage; if (k && (it.zone === 'fridge' || it.zone === 'freezer')) it.useBy = addDays(it.addedOn || today(), it.zone === 'freezer' && z !== 'freezer' ? 120 : k); }
+  if (isNew && !it.useBy && !it.recipeId && it.ref) { const cat = S.catalog.byId.get(it.ref); const k = it.zone === 'fridge' && cat?.fridgeDays || cat?.keepsDays; const z = cat?.storage; if (k && (it.zone === 'fridge' || it.zone === 'freezer')) it.useBy = addDays(it.addedOn || today(), it.zone === 'freezer' && z !== 'freezer' ? 120 : k); }
   await db.put('cabinet', it);
   const i = S.cabinet.findIndex(x => x.id === it.id);
   if (i >= 0) S.cabinet[i] = it; else S.cabinet.push(it);
@@ -218,6 +232,7 @@ export async function saveCabinetItem(it) {
 const THAW_DAYS = 1; // a frozen portion is treated as thawing for its first day in the fridge
 export function fridgeLimit(item) {
   const r = item.recipeId && getRecipe(item.recipeId);
+  if (!r && item.ref && !item.cooked) { const fd = S.catalog.byId.get(item.ref)?.fridgeDays; if (fd) return fd; } // raw meat: USDA fridge days
   return r?.storage?.fridgeDays || S.safety?.fridgeLeftoverDays || 4;
 }
 export function freezerUseBy(item, from = today()) {

@@ -78,7 +78,7 @@ export async function render(main, [zone], query = new URLSearchParams()) {
   draw();
   if (query.get && query.get('jar')) {
     const id = query.get('jar');
-    fetch('data/preserving.json').then(r => r.json()).then(d => { const e = d.entries.find(x => x.id === id); if (e) editItem(e.method === 'fridge' ? { zone: 'fridge', kind: 'jar', level: 'have', method: 'pickled', name: 'Fridge pickles', sourceUrl: e.url, useBy: addDays(today(), e.keepDays || 14) } : { zone: 'preserved', kind: 'jar', level: 'have', method: 'canned', name: e.name, sourceUrl: e.url }); }).catch(() => {});
+    fetch('data/preserving.json').then(r => r.json()).then(d => { const e = d.entries.find(x => x.id === id); if (e && query.get('keep') === 'fridge' && e.fridgeDays) editItem({ zone: 'fridge', kind: 'jar', level: 'have', method: 'fermented', name: e.name, sourceUrl: e.url, useBy: addDays(today(), e.fridgeDays) }); else if (e) editItem(e.method === 'fridge' ? { zone: 'fridge', kind: 'jar', level: 'have', method: 'pickled', name: 'Fridge pickles', sourceUrl: e.url, useBy: addDays(today(), e.keepDays || 14) } : { zone: 'preserved', kind: 'jar', level: 'have', method: 'canned', name: e.name, sourceUrl: e.url }); }).catch(() => {});
   }
   const onQuick = async e => {
     e.preventDefault();

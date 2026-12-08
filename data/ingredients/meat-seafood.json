@@ -99,6 +99,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -133,6 +134,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -167,6 +169,7 @@
     "source": "estimate"
    },
    "note": "Weight includes bone.",
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -201,6 +204,7 @@
     "source": "estimate"
    },
    "note": "For stock. Nutrition is a rough guess for what ends up in the broth.",
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -235,6 +239,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -272,6 +277,7 @@
     "source": "estimate"
    },
    "note": "Weight includes bone.",
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -309,6 +315,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -345,6 +352,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -382,6 +390,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -416,6 +425,7 @@
     "source": "estimate"
    },
    "note": "For stock. Save rotisserie carcasses in the freezer.",
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -456,6 +466,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -493,6 +504,7 @@
     "source": "estimate"
    },
    "note": "Weight includes bone.",
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -563,6 +575,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -600,6 +613,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -665,6 +679,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -696,6 +711,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -728,6 +744,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -764,6 +781,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -835,6 +853,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -870,6 +889,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -971,6 +991,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -1004,6 +1025,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -1035,6 +1057,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -1069,6 +1092,7 @@
     "source": "estimate"
    },
    "note": "Weight includes bone.",
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -1103,6 +1127,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -1179,6 +1204,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -1213,6 +1239,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -1248,6 +1275,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 3,
    "keepsDays": 180
   },
   {
@@ -1428,6 +1456,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -1494,6 +1523,7 @@
     "unit": "lb",
     "source": "estimate"
    },
+   "fridgeDays": 2,
    "keepsDays": 180
   },
   {
@@ -1532,6 +1562,7 @@
     "source": "estimate"
    },
    "note": "Weight includes bone.",
+   "fridgeDays": 2,
    "keepsDays": 180
   }
  ]
