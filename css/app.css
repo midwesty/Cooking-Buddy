@@ -653,3 +653,26 @@ ol.chat { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-dire
   .cook-wrap .step-nav { position: sticky; bottom: 0; z-index: 1; background: var(--surface); padding: .4rem 0 .1rem; box-shadow: 0 -8px 8px -6px color-mix(in srgb, var(--surface) 80%, transparent); }
   .cook-wrap .now .steptext { font-size: clamp(1.15rem, .6rem + 4.2vh, 1.9rem); margin: .3rem 0 .75rem; }
 }
+
+/* Seasonal & holiday looks: decoration on top of any theme (inert unless [data-look] is set) */
+[data-look] .look-surface { background-image: var(--look-pattern); background-size: 180px 180px; }
+.look-strip { display: none; }
+[data-look] .look-strip { display: block; height: 24px; margin: -.35rem 0 .35rem; background: var(--look-strip) repeat-x left center; }
+.look-banner { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; border-left: 5px solid var(--look-1, var(--accent)); }
+.look-banner h2 { margin: 0; font-size: 1.15rem; }
+.look-banner p { margin: .15rem 0 0; }
+.look-banner.quiet { border-left-color: var(--muted); }
+.look-patch { flex: none; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px dashed var(--look-1); box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--look-2) 45%, transparent); }
+.look-empty { position: relative; display: block; }
+.look-topper { position: absolute; top: -4px; left: 50%; transform: translateX(28px) rotate(12deg); display: flex; align-items: flex-end; gap: 1px; }
+.look-fall { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.look-fall > span { position: absolute; top: -48px; opacity: .9; animation: lookfall linear 2 forwards; }
+.look-fall.rise > span { top: auto; bottom: -40px; animation-name: lookrise; }
+@keyframes lookfall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(var(--sway), 52vh) rotate(150deg); } 100% { transform: translate(0, 108vh) rotate(300deg); } }
+@keyframes lookrise { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: .9; } 50% { transform: translate(var(--sway), -45vh); opacity: .4; } 80% { opacity: .9; } 100% { transform: translate(0, -95vh); opacity: 0; } }
+[data-look] main, [data-look] .look-above { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .look-fall { display: none; } }
+[data-motion="reduce"] .look-fall { display: none; }
+body.cooking .look-fall, body.cooking .look-strip { display: none; }
+.empty .look-topper svg { width: auto; height: auto; margin: 0; display: block; }
+.look-topper { top: 2px; transform: translateX(34px) rotate(12deg); }
